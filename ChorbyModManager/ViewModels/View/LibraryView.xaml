@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:ChorbyModManager.Views.View"
+             xmlns:display="clr-namespace:ChorbyModManager.Core.Mods"
              mc:Ignorable="d"
              d:DesignHeight="370" d:DesignWidth="800">
     <Grid>
@@ -44,7 +45,7 @@
         </Grid>
 
         <UniformGrid Columns="5" Grid.Row="1">
-            <ContentControl ContentStringFormat="Title" DataContext="Author" Content="/Assets/Images/Chorby.png" Style="{StaticResource LibraryModTheme}"/>
+            <display:ModDisplay Icon="/Assets/Images/Chorby.png" Title="Title" Author="Author" Style="{StaticResource LibraryModTheme}"/>
         </UniformGrid>
         <!-- downloaded items shown here with their info and such (buttons to enable/disable/pin/delete, icon, title, author, etc..) -->
         <!-- pinned mods also store the icon (not banner) to save on connection when reloading the manager and see the icon even while offline -->

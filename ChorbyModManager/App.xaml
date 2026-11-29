@@ -10,6 +10,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Themes/NavButtonTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/SearchBoxTheme.xaml"/>
+                <ResourceDictionary Source="/Themes/LibraryModTheme.xaml"/>
+                <ResourceDictionary Source="/Themes/BrowseModTheme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <FontFamily x:Key="LogoFont">/Assets/Fonts/#Bebas Neue Regular</FontFamily>

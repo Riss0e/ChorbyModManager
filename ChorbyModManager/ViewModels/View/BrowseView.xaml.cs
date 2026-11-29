@@ -1,4 +1,5 @@
-﻿using System.Windows.Controls;
+﻿using ChorbyModManager.Core;
+using System.Windows.Controls;
 
 namespace ChorbyModManager.Views.View
 {
@@ -10,6 +11,8 @@ namespace ChorbyModManager.Views.View
         public BrowseView()
         {
             InitializeComponent();
+            Fetcher.Initialize();
+            Fetcher.FetchInitial();
         }
     }
 }

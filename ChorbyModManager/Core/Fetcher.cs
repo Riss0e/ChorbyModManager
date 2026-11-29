@@ -1,13 +1,9 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
-using System.Text;
 using System.Threading.Tasks;
-using System.Text.Json;
-using ChorbyModManager.Core.Mods;
 
 namespace ChorbyModManager.Core
 {
@@ -169,6 +165,11 @@ namespace ChorbyModManager.Core
         private async Task FetcherAuthor(string author)
         {
 
+        }
+
+        private bool AlreadyFetched()
+        {
+            return false;
         }
 
         private static readonly HttpClient webRequest = new HttpClient();
