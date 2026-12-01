@@ -11,6 +11,7 @@ namespace ChorbyModManager.Core
     public class Fetcher // cool idea would be to use the content warning loading spinning thing while an item is loading still
     {
         public static Dictionary<int, ModItem> fetchedModData = new Dictionary<int, ModItem>();
+        public static bool fetchedAll;
 
         public enum FetchType
         {
@@ -26,6 +27,7 @@ namespace ChorbyModManager.Core
         { "icon.png", "data.json", "about.txt", "mod.dll" };
 
         public static Fetcher instance;
+        private int fetchedIndex;
         public Queue<Request> fetchQueueMod = new Queue<Request>();
         public Queue<string> fetchQueueAuthor = new Queue<string>();
 
@@ -35,52 +37,38 @@ namespace ChorbyModManager.Core
                 instance = new Fetcher();
         }
 
-        public static void FetchInitial(int count = 6)
+        public static void FetchInitial()
         {
-            instance.fetchQueueMod.Enqueue(new Request(fetchedModData.Count(), count, FetchType.Data, FetchType.Icon));
+            if (instance == null || fetchedAll) return;
+
+            for (int i = instance.fetchedIndex; i < instance.fetchedIndex + 5; i++)
+                instance.fetchQueueMod.Enqueue(new Request(fetchedModData.Count(), FetchType.Data, FetchType.Icon));
+            instance.fetchedIndex += 5;
             instance.FetchModQueue();
         }
 
         public static void FetchBatchPins(params int[] ids)
         {
+            if (instance == null) return;
+
             foreach (int i in ids)
-                instance.fetchQueueMod.Enqueue(new Request(i, 1, FetchType.Data, FetchType.About, FetchType.Icon));
+                instance.fetchQueueMod.Enqueue(new Request(i, FetchType.Data, FetchType.About, FetchType.Icon));
             instance.FetchModQueue();
         }
 
         public static void FetchBatchFull(params int[] ids)
         {
+            if (instance == null) return;
+
             foreach (int i in ids)
-                instance.fetchQueueMod.Enqueue(new Request(i, 1, FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Mod));
-            instance.FetchModQueue();
-        }
-
-        public static void FetchInfo(int id)
-        {
-            instance.fetchQueueMod.Enqueue(new Request(id, 1, FetchType.Data, FetchType.Icon));
-            instance.FetchModQueue();
-        }
-
-        public static void FetchDescription(int id)
-        {
-            instance.fetchQueueMod.Enqueue(new Request(id, 1, FetchType.About));
-            instance.FetchModQueue();
-        }
-
-        public static void FetchMod(int id)
-        {
-            instance.fetchQueueMod.Enqueue(new Request(id, 1, FetchType.Mod));
-            instance.FetchModQueue();
-        }
-
-        public static void FetchPin(int id)
-        {
-            instance.fetchQueueMod.Enqueue(new Request(id, 1, FetchType.Data, FetchType.About, FetchType.Icon));
+                instance.fetchQueueMod.Enqueue(new Request(i, FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Mod));
             instance.FetchModQueue();
         }
 
         public static void FetchAuthor(string tag)
         {
+            if (instance == null) return;
+
             instance.fetchQueueAuthor.Enqueue($"{tag}.json");
             instance.FetchAuthorQueue();
         }
@@ -107,131 +95,126 @@ namespace ChorbyModManager.Core
 
         public class Request
         {
-            public Request(int start, int count = 1, params FetchType[] types)
+            public Request(int id, params FetchType[] types)
             {
-                this.start = start;
-                this.count = count;
+                this.id = id;
                 this.types = types;
             }
 
-            public int start;
-            public int count;
+            public int id;
             public FetchType[] types;
         }
 
-        private async Task FetcherMod(Request request)
+        public async Task FetcherMod(Request request)
         {
-            for (int i = request.start; i < request.start + request.count; i++)
+            string i = request.id.ToString();
+            bool isInstalled = Directory.Exists(Path.Combine(Helpers.cacheModsPath, i)) || request.types.Contains(FetchType.Mod);
+            bool isPinned = Helpers.pinnedMods.Contains(i);
+
+            string mods = Path.Combine(Helpers.cacheModsPath, i);
+            string pins = Path.Combine(Helpers.cachePinnedPath, i);
+            string temp = Path.Combine(Helpers.tempPath, i);
+
+            string checkData = string.Empty;
+            string checkIcon = string.Empty;
+
+            foreach (FetchType item in request.types)
             {
-                string id = i.ToString();
-                bool isInstalled = Directory.Exists(Path.Combine(Helpers.cacheModsPath, id)) || request.types.Contains(FetchType.Mod);
-                bool isPinned = Helpers.pinnedMods.Contains(id);
-
-                string mods = Path.Combine(Helpers.cacheModsPath, id);
-                string pins = Path.Combine(Helpers.cachePinnedPath, id);
-                string temp = Path.Combine(Helpers.tempPath, id);
-
-                string checkData = string.Empty;
-                string checkIcon = string.Empty;
-
-                foreach (FetchType item in request.types)
+                try
                 {
-                    try
+                    string path = string.Empty;
+                    string name = fetchStrings[(int)item];
+
+                    if (stringTypes.Contains(item))
                     {
-                        string path = string.Empty;
-                        string name = fetchStrings[(int)item];
-
-                        if (stringTypes.Contains(item))
-                        {
-                            if (isInstalled && item == FetchType.Data)
-                                path = mods;
-                            else if (isPinned)
-                                path = pins;
-                            else
-                                path = temp;
-
-                            string fullPath = Path.Combine(path, name);
-                            if (item == FetchType.Data) checkData = fullPath;
-
-                            if (File.Exists(fullPath))
-                            {
-                                Logger.Log($"{item} already fetched");
-                                if (!fetchedModData.ContainsKey(i))
-                                    fetchedModData.Add(i, new ModItem());
-                                continue;
-                            }
-
-                            string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, id, name));
-
-                            if (content == string.Empty)
-                            {
-                                Logger.LogError($"{item} not found in Source! File missing?");
-                                continue;
-                            }
-
-                            if (!Directory.Exists(path))
-                            {
-                                Directory.CreateDirectory(path);
-                            }
-
-                            File.WriteAllText(fullPath, content);
-
-                            if (!fetchedModData.ContainsKey(i))
-                            {
-                                fetchedModData.Add(i, new ModItem());
-                            }
-                        }
+                        if (isInstalled && item == FetchType.Data)
+                            path = mods;
+                        else if (isPinned)
+                            path = pins;
                         else
+                            path = temp;
+
+                        string fullPath = Path.Combine(path, name);
+                        if (item == FetchType.Data) checkData = fullPath;
+
+                        if (File.Exists(fullPath))
                         {
-                            if ((isInstalled && item == FetchType.Icon) || item == FetchType.Mod)
-                                path = mods;
-                            else if (isPinned)
-                                path = pins;
-                            else
-                                path = temp;
-
-                            string fullPath = Path.Combine(path, name);
-                            if (item == FetchType.Icon) checkIcon = fullPath;
-
-                            if (File.Exists(fullPath))
-                            {
-                                Logger.Log($"{item} already fetched");
-                                if (!fetchedModData.ContainsKey(i))
-                                    fetchedModData.Add(i, new ModItem());
-                                continue;
-                            }
-
-                            byte[] content = await webRequest.GetByteArrayAsync(Path.Combine(Helpers.storageModsLink, id, name));
-
-                            if (content == null)
-                            {
-                                Logger.LogError($"{item} not found in Source! File missing?");
-                                continue;
-                            }
-
-                            if (!Directory.Exists(path))
-                            {
-                                Directory.CreateDirectory(path);
-                            }
-
-                            File.WriteAllBytes(fullPath, content);
-
-                            if (!fetchedModData.ContainsKey(i))
-                            {
-                                fetchedModData.Add(i, new ModItem());
-                            }
+                            Logger.Log($"{item} already fetched");
+                            if (!fetchedModData.ContainsKey(request.id))
+                                fetchedModData.Add(request.id, new ModItem());
+                            continue;
                         }
 
-                        Logger.Log($"{item} fetched");
-                    }
-                    catch (Exception e) { Logger.LogError($"Fetcher error! {e}"); }
-                }
+                        string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, i, name));
 
-                if (checkData != string.Empty && checkIcon != string.Empty)
-                {
-                    ModDisplayHandler.TryDisplayMod(i, checkData, checkIcon);
-                    Logger.Log($"Displaying fetched mod: {i}");
+                        if (content == string.Empty)
+                        {
+                            Logger.LogError($"{item} not found in Source! File missing?");
+                            continue;
+                        }
+
+                        if (!Directory.Exists(path))
+                        {
+                            Directory.CreateDirectory(path);
+                        }
+
+                        File.WriteAllText(fullPath, content);
+
+                        if (!fetchedModData.ContainsKey(request.id))
+                        {
+                            fetchedModData.Add(request.id, new ModItem());
+                        }
+                    }
+                    else
+                    {
+                        if ((isInstalled && item == FetchType.Icon) || item == FetchType.Mod)
+                            path = mods;
+                        else if (isPinned)
+                            path = pins;
+                        else
+                            path = temp;
+
+                        string fullPath = Path.Combine(path, name);
+                        if (item == FetchType.Icon) checkIcon = fullPath;
+
+                        if (File.Exists(fullPath))
+                        {
+                            Logger.Log($"{item} already fetched");
+                            if (!fetchedModData.ContainsKey(request.id))
+                                fetchedModData.Add(request.id, new ModItem());
+                            continue;
+                        }
+
+                        byte[] content = await webRequest.GetByteArrayAsync(Path.Combine(Helpers.storageModsLink, i, name));
+
+                        if (content == null)
+                        {
+                            Logger.LogError($"{item} not found in Source! File missing?");
+                            continue;
+                        }
+
+                        if (!Directory.Exists(path))
+                        {
+                            Directory.CreateDirectory(path);
+                        }
+
+                        File.WriteAllBytes(fullPath, content);
+
+                        if (!fetchedModData.ContainsKey(request.id))
+                        {
+                            fetchedModData.Add(request.id, new ModItem());
+                        }
+                    }
+
+                    Logger.Log($"{item} fetched");
                 }
+                catch (Exception e) { Logger.LogError($"Fetcher error! {e}"); }
+            }
+
+            if (checkData != string.Empty && checkIcon != string.Empty)
+            {
+                ModDisplayHandler.TryDisplayMod(request.id, checkData, checkIcon);
+                Logger.Log($"Displaying fetched mod: {i}");
             }
         }
 
