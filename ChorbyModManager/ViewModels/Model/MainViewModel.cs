@@ -26,7 +26,6 @@ namespace ChorbyModManager.Views.Model
             }
         }
 
-
         public MainViewModel()
         {
             libraryVM = new LibraryViewModel();

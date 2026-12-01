@@ -2,19 +2,18 @@
 About a month ago the Workshop for Content Warning got disabled. The odds of it coming back online are very low, so I'm making this as an alternative to still access most mods that were once available on the Steam Workshop.
 
 ## How To Use
-Not yet, this is work in progress.  
-There's gonna be pages to the original Github mod pages too by the way, with proper crediting, just wanna put that here.
+Go to the "Browse" tab, download a mod, go to the "Library" tab, enable the mod, press "Start Game" which should then start the game with said mod!  
+There's of course more to this, like pinning which allows you to semi-download a mod for easier access in the future, or uninstall the mod without having it fully stashed in the Browse tab again.  
+Or the info button on every mod, which tells you a bit more about it!  
 
 ## Installation
-No clue yet I'll figure it out.
+No clue yet, I'll figure it out.
 
 ## Extra Information
-If you made one of these mods and you for some reason don't want your mod on this project, let me know on the Content Warning Modding Discord. I'll make sure to remove it then!
+If you made one of these mods and you for some reason don't want your mod on this project, let me know. I'll make sure to remove it then!
 
-### Required
-Some authors don't have proper crediting because it's hard to see who made a mod if the mod is inaccessible:
-- "Skip Intro" Creator: All info missing
-- GingerPheonix10: Steam/Github missing
+### Missing Info
+Some authors don't have proper crediting because it's hard to see who made a mod if the mod is inaccessible. If you know anyone who made a mod that has missing info let me know.
 
 ## Credits
 [Content Warning](https://store.steampowered.com/app/2881650/Content_Warning/) made by [Landfall](https://landfall.se/)  

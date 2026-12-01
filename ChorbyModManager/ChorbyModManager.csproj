@@ -177,7 +177,6 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <Resource Include="Assets\Fonts\BebasNeue-Regular.ttf" />
-    <None Include="Assets\ModTags.json" />
     <None Include="Cache\PinInfo.json" />
     <None Include="Cache\ModInfo.json" />
     <None Include="packages.config" />
