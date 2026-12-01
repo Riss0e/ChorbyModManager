@@ -41,14 +41,13 @@
                 </ToggleButton>
             </Border>
 
-            <TextBlock Foreground="#BBBBBB" Text="0/0 Mods Active" FontSize="16" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center" Margin="12"/>
+            <TextBlock Foreground="#BBBBBB" Text="0 Results" FontSize="16" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center" Margin="12"/>
         </Grid>
 
-        <UniformGrid Columns="5" Grid.Row="1">
-            <display:ModDisplay Icon="/Assets/Images/Chorby.png" Title="Title" Author="Author" Style="{StaticResource BrowseModTheme}"/>
+        <UniformGrid x:Name="Display" Columns="8" Grid.Row="1">
+            <display:ModDisplay Icon="/Assets/Images/Chorby.png" Title="Title" Author="Author" Style="{StaticResource BrowseModTheme}" Height="210"/>
         </UniformGrid>
-        <!-- downloaded items shown here with their info and such (buttons to enable/disable/pin/delete, icon, title, author, etc..) -->
-        <!-- pinned mods also store the icon (not banner) to save on connection when reloading the manager and see the icon even while offline -->
+        
         <ScrollBar Grid.Column="2" Grid.Row="2" Margin="10"></ScrollBar>
     </Grid>
 </UserControl>

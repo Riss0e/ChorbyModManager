@@ -1,26 +1,29 @@
-﻿using System;
+﻿using ChorbyModManager.Core.Mods;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace ChorbyModManager.Core
 {
     public class Fetcher // cool idea would be to use the content warning loading spinning thing while an item is loading still
     {
+        public static Dictionary<int, ModItem> fetchedModData = new Dictionary<int, ModItem>();
+
         public enum FetchType
         {
             Icon,
             Data,
             About,
-            Banner,
             Mod
         }
 
         private static readonly FetchType[] stringTypes = new FetchType[] { FetchType.Data, FetchType.About };
 
-        private static readonly string[] fetchStrings = new string[]
+        internal static readonly string[] fetchStrings = new string[]
         { "icon.png", "data.json", "about.txt", "banner.png", "mod.dll" };
 
         public static Fetcher instance;
@@ -34,7 +37,7 @@ namespace ChorbyModManager.Core
         }
 
         public static int fetchedCount;
-        public static void FetchInitial(int count = 5) // depends on amount of items in a row visually on the ui (3 items = 3 fetches at once) max 5 in a row
+        public static void FetchInitial(int count = 8) // depends on amount of items in a row visually on the ui (3 items = 3 fetches at once) max 5 in a row
         {
             for (int i = fetchedCount; i < fetchedCount + count; i++)
             {
@@ -43,9 +46,9 @@ namespace ChorbyModManager.Core
             instance.FetchModQueue();
         }
 
-        public static void FetchDetailed(int id)
+        public static void FetchDescription(int id)
         {
-            instance.fetchQueueMod.Enqueue(new Request(fetchedCount, id, FetchType.About, FetchType.Banner));
+            instance.fetchQueueMod.Enqueue(new Request(fetchedCount, id, FetchType.About));
             instance.FetchModQueue();
         }
 
@@ -57,7 +60,7 @@ namespace ChorbyModManager.Core
 
         public static void FetchPin(int id)
         {
-            instance.fetchQueueMod.Enqueue(new Request(fetchedCount, id, FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Banner));
+            instance.fetchQueueMod.Enqueue(new Request(fetchedCount, id, FetchType.Data, FetchType.About, FetchType.Icon));
             instance.FetchModQueue();
         }
 
@@ -73,9 +76,7 @@ namespace ChorbyModManager.Core
             {
                 Request current = fetchQueueMod.Dequeue();
                 await FetcherMod(current);
-                // do stuff here (like displaying the item on the ui)
             }
-            // tell code it's done fetching
         }
 
         private async void FetchAuthorQueue()
@@ -84,9 +85,7 @@ namespace ChorbyModManager.Core
             {
                 string current = fetchQueueAuthor.Dequeue();
                 await FetcherAuthor(current);
-                // do stuff here (return the author github link to the mod items for example)
             }
-            // tell code it's done
         }
 
         public class Request
@@ -115,17 +114,18 @@ namespace ChorbyModManager.Core
                 string pins = Path.Combine(Helpers.cachePinnedPath, id);
                 string temp = Path.Combine(Helpers.tempPath, id);
 
+                string checkData = string.Empty;
+                string checkIcon = string.Empty;
+
                 foreach (FetchType item in request.types)
                 {
                     try
                     {
-                        string name = fetchStrings[(int)item];
                         string path = string.Empty;
+                        string name = fetchStrings[(int)item];
 
                         if (stringTypes.Contains(item))
                         {
-                            string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, id, name));
-                            
                             if (isInstalled && item == FetchType.Data)
                                 path = mods;
                             else if (isPinned)
@@ -133,16 +133,29 @@ namespace ChorbyModManager.Core
                             else
                                 path = temp;
 
+                            string fullPath = Path.Combine(path, name);
+                            if (item == FetchType.Data) checkData = fullPath;
+
+                            if (File.Exists(fullPath)) continue;
+
+                            string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, id, name));
+
+                            if (content == string.Empty) return;
+
                             if (!Directory.Exists(path))
                             {
                                 Directory.CreateDirectory(path);
                             }
-                            File.WriteAllText(Path.Combine(path, name), content);
+
+                            File.WriteAllText(fullPath, content);
+
+                            if (!fetchedModData.ContainsKey(i))
+                            {
+                                fetchedModData.Add(i, new ModItem());
+                            }
                         }
                         else
                         {
-                            byte[] content = await webRequest.GetByteArrayAsync(Path.Combine(Helpers.storageModsLink, id, name));
-
                             if ((isInstalled && item == FetchType.Icon) || item == FetchType.Mod)
                                 path = mods;
                             else if (isPinned)
@@ -150,21 +163,51 @@ namespace ChorbyModManager.Core
                             else
                                 path = temp;
 
+                            string fullPath = Path.Combine(path, name);
+                            if (item == FetchType.Icon) checkIcon = fullPath;
+
+                            if (File.Exists(fullPath)) continue;
+
+                            byte[] content = await webRequest.GetByteArrayAsync(Path.Combine(Helpers.storageModsLink, id, name));
+
+                            if (content == null) return;
+
                             if (!Directory.Exists(path))
                             {
                                 Directory.CreateDirectory(path);
                             }
-                            File.WriteAllBytes(Path.Combine(path, name), content);
+
+                            File.WriteAllBytes(fullPath, content);
+
+                            if (!fetchedModData.ContainsKey(i))
+                            {
+                                fetchedModData.Add(i, new ModItem());
+                            }
                         }
                     }
                     catch { }
+                }
+
+                if (checkData != string.Empty && checkIcon != string.Empty)
+                {
+                    ModDisplayHandler.TryDisplayMod(i, checkIcon, checkIcon);
                 }
             }
         }
 
         private async Task FetcherAuthor(string author)
         {
+            string json = $"{author}.json";
+            string full = Path.Combine(Helpers.tempPath, json);
 
+            if (File.Exists(full)) return;
+
+            string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageAuthorsLink, json));
+
+            if (content == string.Empty) return;
+
+            File.WriteAllText(full, content);
+            // TBA: Author profile picture fetching
         }
 
         private bool AlreadyFetched()

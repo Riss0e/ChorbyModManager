@@ -19,6 +19,18 @@
             <DataTemplate DataType="{x:Type viewModel:LibraryViewModel}">
                 <view:LibraryView/>
             </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModel:BrowseViewModel}">
+                <view:BrowseView/>
+            </DataTemplate>
+            
+            <DataTemplate DataType="{x:Type viewModel:OptionsViewModel}">
+                <view:OptionsView/>
+            </DataTemplate>
+            
+            <DataTemplate DataType="{x:Type viewModel:AboutViewModel}">
+                <view:AboutView/>
+            </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

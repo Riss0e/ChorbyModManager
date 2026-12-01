@@ -6,7 +6,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="local:ModDisplay">
-                        <Border Background="#5A5A5A" CornerRadius="8" Margin="8" Height="200" Padding="6,2">
+                        <Border Background="#5A5A5A" CornerRadius="8" Margin="4" Padding="6,2">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="70*"/>
@@ -16,8 +16,8 @@
                                 </Grid.RowDefinitions>
 
                                 <Image Source="{TemplateBinding Icon}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
-                                <TextBlock Grid.Row="1" Text="{TemplateBinding Title}" VerticalAlignment="Center" FontSize="18" Foreground="#BBBBBB"/>
-                                <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="10" Foreground="#333333"/>
+                                <TextBlock Grid.Row="1" Text="{TemplateBinding Title}" VerticalAlignment="Center" FontSize="15" TextTrimming="WordEllipsis" Foreground="#BBBBBB"/>
+                                <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="10" Foreground="#1F1F1F"/>
                                 <Grid Grid.Row="3" Margin="2">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="50*"/>
@@ -25,17 +25,17 @@
                                         <ColumnDefinition Width="20*"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <Border CornerRadius="4" Background="White">
-                                        <TextBlock Text="Ena/Dis"></TextBlock>
+                                    <Border CornerRadius="4" Background="#BB3333">
+                                        <TextBlock Text="Disabled" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource LogoFont}"></TextBlock>
                                     </Border>
 
-                                    <Border Grid.Column="1" CornerRadius="4" Background="#FDD700" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                                    <Border Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Center" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
                                         <ToggleButton Background="Transparent" BorderThickness="0">
-                                            <Image Source="/Assets/Images/pin.png" Margin="2"/>
+                                            <Image Source="/Assets/Images/info.png" Margin="2"/>
                                         </ToggleButton>
                                     </Border>
 
-                                    <Border Grid.Column="2" CornerRadius="4" Background="#CC3333" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                                    <Border Grid.Column="2" CornerRadius="4" Background="#7F2B2B" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
                                         <ToggleButton Background="Transparent" BorderThickness="0">
                                             <Image Source="/Assets/Images/trash.png" Margin="2"/>
                                         </ToggleButton>

@@ -40,13 +40,13 @@
 
             <UniformGrid Rows="1" Grid.Column="1">
                 <RadioButton Content="Library" Style="{StaticResource NavButtonTheme}" IsChecked="True" Checked="RadioButton_Checked_2"/>
-                <RadioButton Content="Browser" Style="{StaticResource NavButtonTheme}"/>
-                <RadioButton Content="Options" Style="{StaticResource NavButtonTheme}"/>
-                <RadioButton Content="About" Style="{StaticResource NavButtonTheme}"/>
+                <RadioButton Content="Browser" Style="{StaticResource NavButtonTheme}" Checked="RadioButton_Checked_3"/>
+                <RadioButton Content="Options" Style="{StaticResource NavButtonTheme}" Checked="RadioButton_Checked"/>
+                <RadioButton Content="About" Style="{StaticResource NavButtonTheme}" Checked="RadioButton_Checked_1"/>
             </UniformGrid>
 
             <Border Grid.Column="2" CornerRadius="10" Margin="8" Background="#00B107" HorizontalAlignment="Right">
-                <Button Background="Transparent" BorderThickness="0">
+                <Button Background="Transparent" BorderThickness="0" Click="Button_Click">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <Image Source="/Assets/Images/start.png" Margin="12,15" Height="36" VerticalAlignment="Center"/>
                         <TextBlock Text="Start Game&#x0a;0 Mods" TextAlignment="Center" Margin="12,0" VerticalAlignment="Center" FontSize="24" FontFamily="{DynamicResource LogoFont}"/>
@@ -54,7 +54,7 @@
                 </Button>
             </Border>
 
-            <ContentControl Content="{Binding CurrentView}" Grid.Row="1" Grid.ColumnSpan="3" Margin="12"/>
+            <ContentControl Grid.Row="1" Grid.ColumnSpan="3" Margin="12" Content="{Binding CurrentView}"/>
         </Grid>
     </Border>
 </Window>

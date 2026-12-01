@@ -6,20 +6,37 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="local:ModDisplay">
-                        <Border Background="#5A5A5A" CornerRadius="8" Margin="8">
+                        <Border Background="#5A5A5A" CornerRadius="8" Margin="4" Padding="6,2">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="70*"/>
-                                    <RowDefinition Height="20*"/>
-                                    <RowDefinition Height="10*"/>
+                                    <RowDefinition Height="8*"/>
+                                    <RowDefinition Height="8*"/>
+                                    <RowDefinition Height="14*"/>
                                 </Grid.RowDefinitions>
 
                                 <Image Source="{TemplateBinding Icon}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
-                                <TextBlock Grid.Row="1" Text="{TemplateBinding Title}" VerticalAlignment="Center" Padding="16" FontSize="18" Foreground="#BBBBBB"/>
-                                <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" Padding="16" FontSize="10" Foreground="#333333"/>
-                                <Border Grid.Row="1" Grid.RowSpan="2" CornerRadius="8" Background="White" HorizontalAlignment="Right">
-                                    <TextBlock Text="Get"></TextBlock>
-                                </Border>
+                                <TextBlock Grid.Row="1" Text="{TemplateBinding Title}" VerticalAlignment="Center" FontSize="15" TextTrimming="WordEllipsis" Foreground="#BBBBBB"/>
+                                <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="10" Foreground="#1F1F1F"/>
+                                <Grid Grid.Row="3" Margin="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="75*"/>
+                                        <ColumnDefinition Width="25*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border CornerRadius="4" Background="#55CF55">
+                                        <Button Background="Transparent" BorderThickness="0">
+                                            <Image Source="/Assets/Images/download.png"/>
+                                            <!--replace with another more visible icon-->
+                                        </Button>
+                                    </Border>
+                                    
+                                    <Border Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                                        <Button Background="Transparent" BorderThickness="0">
+                                            <Image Source="/Assets/Images/info.png" Margin="3"/>
+                                        </Button>
+                                    </Border>
+                                </Grid>
                             </Grid>
                         </Border>
                     </ControlTemplate>

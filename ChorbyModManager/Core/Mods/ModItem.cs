@@ -2,8 +2,8 @@
 {
     public class ModItem
     {
-        public ModData dataMod;
-        public AuthorData dataAuthor;
-        public string dataDescription;
+        public ModData dataMod = new ModData();
+        public AuthorData dataAuthor = new AuthorData();
+        public string dataDescription = "";
     }
 }

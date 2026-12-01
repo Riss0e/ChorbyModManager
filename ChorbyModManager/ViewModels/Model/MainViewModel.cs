@@ -4,15 +4,15 @@ namespace ChorbyModManager.Views.Model
 {
     public class MainViewModel : ObservableObject
     {
-        public RelayCommand GoToLibrary { get; set; }
-        public RelayCommand GoToBrowse { get; set; }
-        public RelayCommand GoToOptions { get; set; }
-        public RelayCommand GoToAbout { get; set; }
+        public static RelayCommand GoToLibrary { get; set; }
+        public static RelayCommand GoToBrowse { get; set; }
+        public static RelayCommand GoToOptions { get; set; }
+        public static RelayCommand GoToAbout { get; set; }
 
-        public LibraryViewModel libraryVM;
-        public BrowseViewModel browseVM;
-        public OptionsViewModel optionsVM;
-        public AboutViewModel aboutVM;
+        public static LibraryViewModel libraryVM;
+        public static BrowseViewModel browseVM;
+        public static OptionsViewModel optionsVM;
+        public static AboutViewModel aboutVM;
 
         private object _currentView;
 

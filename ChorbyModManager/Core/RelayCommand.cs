@@ -25,7 +25,7 @@ namespace ChorbyModManager.Core
             return canExecute == null || canExecute(parameter);
         }
 
-        public void Execute(object parameter)
+        public void Execute(object parameter = null)
         {
             execute(parameter);
         }
