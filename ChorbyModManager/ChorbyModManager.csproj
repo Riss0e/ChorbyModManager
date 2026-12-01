@@ -87,9 +87,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="Core\DescriptionParser.cs" />
     <Compile Include="Core\Fetcher.cs" />
     <Compile Include="Core\Helpers.cs" />
+    <Compile Include="Core\Logger.cs" />
     <Compile Include="Core\Mods\ModDisplay.cs" />
     <Compile Include="Core\Mods\ModItem.cs" />
     <Compile Include="ViewModels\Model\AboutViewModel.cs" />
@@ -191,7 +191,8 @@
   <ItemGroup>
     <Folder Include="Cache\Mods\" />
     <Folder Include="Cache\Pinned\" />
-    <Folder Include="temp\" />
+    <Folder Include="_logs\" />
+    <Folder Include="_temp\" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\Images\Chorby.png" />
@@ -200,26 +201,23 @@
     <Resource Include="Assets\Images\ChorbyTransparent.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\filter.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\sort_a.png" />
-    <Resource Include="Assets\Images\sort_d.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Assets\Images\start.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\pin.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\trash.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\download.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Assets\Images\info.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Images\remove.png" />
+    <Resource Include="Assets\Images\add.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Images\settings.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Images\play.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Images\favorite.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />

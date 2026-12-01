@@ -37,7 +37,7 @@
 
                                     <Border Grid.Column="2" CornerRadius="4" Background="#7F2B2B" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
                                         <ToggleButton Background="Transparent" BorderThickness="0">
-                                            <Image Source="/Assets/Images/trash.png" Margin="2"/>
+                                            <Image Source="/Assets/Images/remove.png" Margin="2"/>
                                         </ToggleButton>
                                     </Border>
                                 </Grid>

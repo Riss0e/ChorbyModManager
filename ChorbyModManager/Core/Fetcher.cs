@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
-using System.Xml.Linq;
 
 namespace ChorbyModManager.Core
 {
@@ -24,7 +23,7 @@ namespace ChorbyModManager.Core
         private static readonly FetchType[] stringTypes = new FetchType[] { FetchType.Data, FetchType.About };
 
         internal static readonly string[] fetchStrings = new string[]
-        { "icon.png", "data.json", "about.txt", "banner.png", "mod.dll" };
+        { "icon.png", "data.json", "about.txt", "mod.dll" };
 
         public static Fetcher instance;
         public Queue<Request> fetchQueueMod = new Queue<Request>();
@@ -36,31 +35,47 @@ namespace ChorbyModManager.Core
                 instance = new Fetcher();
         }
 
-        public static int fetchedCount;
-        public static void FetchInitial(int count = 8) // depends on amount of items in a row visually on the ui (3 items = 3 fetches at once) max 5 in a row
+        public static void FetchInitial(int count = 6)
         {
-            for (int i = fetchedCount; i < fetchedCount + count; i++)
-            {
-                instance.fetchQueueMod.Enqueue(new Request(fetchedCount, i, FetchType.Data, FetchType.Icon));
-            }
+            instance.fetchQueueMod.Enqueue(new Request(fetchedModData.Count(), count, FetchType.Data, FetchType.Icon));
+            instance.FetchModQueue();
+        }
+
+        public static void FetchBatchPins(params int[] ids)
+        {
+            foreach (int i in ids)
+                instance.fetchQueueMod.Enqueue(new Request(i, 1, FetchType.Data, FetchType.About, FetchType.Icon));
+            instance.FetchModQueue();
+        }
+
+        public static void FetchBatchFull(params int[] ids)
+        {
+            foreach (int i in ids)
+                instance.fetchQueueMod.Enqueue(new Request(i, 1, FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Mod));
+            instance.FetchModQueue();
+        }
+
+        public static void FetchInfo(int id)
+        {
+            instance.fetchQueueMod.Enqueue(new Request(id, 1, FetchType.Data, FetchType.Icon));
             instance.FetchModQueue();
         }
 
         public static void FetchDescription(int id)
         {
-            instance.fetchQueueMod.Enqueue(new Request(fetchedCount, id, FetchType.About));
+            instance.fetchQueueMod.Enqueue(new Request(id, 1, FetchType.About));
             instance.FetchModQueue();
         }
 
         public static void FetchMod(int id)
         {
-            instance.fetchQueueMod.Enqueue(new Request(fetchedCount, id, FetchType.Mod));
+            instance.fetchQueueMod.Enqueue(new Request(id, 1, FetchType.Mod));
             instance.FetchModQueue();
         }
 
         public static void FetchPin(int id)
         {
-            instance.fetchQueueMod.Enqueue(new Request(fetchedCount, id, FetchType.Data, FetchType.About, FetchType.Icon));
+            instance.fetchQueueMod.Enqueue(new Request(id, 1, FetchType.Data, FetchType.About, FetchType.Icon));
             instance.FetchModQueue();
         }
 
@@ -77,6 +92,7 @@ namespace ChorbyModManager.Core
                 Request current = fetchQueueMod.Dequeue();
                 await FetcherMod(current);
             }
+            Logger.LogTime("Done fetching mods queue");
         }
 
         private async void FetchAuthorQueue()
@@ -86,6 +102,7 @@ namespace ChorbyModManager.Core
                 string current = fetchQueueAuthor.Dequeue();
                 await FetcherAuthor(current);
             }
+            Logger.LogTime("Done fetching authors queue");
         }
 
         public class Request
@@ -136,11 +153,21 @@ namespace ChorbyModManager.Core
                             string fullPath = Path.Combine(path, name);
                             if (item == FetchType.Data) checkData = fullPath;
 
-                            if (File.Exists(fullPath)) continue;
+                            if (File.Exists(fullPath))
+                            {
+                                Logger.Log($"{item} already fetched");
+                                if (!fetchedModData.ContainsKey(i))
+                                    fetchedModData.Add(i, new ModItem());
+                                continue;
+                            }
 
                             string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, id, name));
 
-                            if (content == string.Empty) return;
+                            if (content == string.Empty)
+                            {
+                                Logger.LogError($"{item} not found in Source! File missing?");
+                                continue;
+                            }
 
                             if (!Directory.Exists(path))
                             {
@@ -166,11 +193,21 @@ namespace ChorbyModManager.Core
                             string fullPath = Path.Combine(path, name);
                             if (item == FetchType.Icon) checkIcon = fullPath;
 
-                            if (File.Exists(fullPath)) continue;
+                            if (File.Exists(fullPath))
+                            {
+                                Logger.Log($"{item} already fetched");
+                                if (!fetchedModData.ContainsKey(i))
+                                    fetchedModData.Add(i, new ModItem());
+                                continue;
+                            }
 
                             byte[] content = await webRequest.GetByteArrayAsync(Path.Combine(Helpers.storageModsLink, id, name));
 
-                            if (content == null) return;
+                            if (content == null)
+                            {
+                                Logger.LogError($"{item} not found in Source! File missing?");
+                                continue;
+                            }
 
                             if (!Directory.Exists(path))
                             {
@@ -184,13 +221,16 @@ namespace ChorbyModManager.Core
                                 fetchedModData.Add(i, new ModItem());
                             }
                         }
+
+                        Logger.Log($"{item} fetched");
                     }
-                    catch { }
+                    catch (Exception e) { Logger.LogError($"Fetcher error! {e}"); }
                 }
 
                 if (checkData != string.Empty && checkIcon != string.Empty)
                 {
-                    ModDisplayHandler.TryDisplayMod(i, checkIcon, checkIcon);
+                    ModDisplayHandler.TryDisplayMod(i, checkData, checkIcon);
+                    Logger.Log($"Displaying fetched mod: {i}");
                 }
             }
         }
@@ -208,11 +248,6 @@ namespace ChorbyModManager.Core
 
             File.WriteAllText(full, content);
             // TBA: Author profile picture fetching
-        }
-
-        private bool AlreadyFetched()
-        {
-            return false;
         }
 
         private static readonly HttpClient webRequest = new HttpClient();

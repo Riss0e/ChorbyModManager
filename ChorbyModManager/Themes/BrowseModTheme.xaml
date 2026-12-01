@@ -6,7 +6,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="local:ModDisplay">
-                        <Border Background="#5A5A5A" CornerRadius="8" Margin="4" Padding="6,2">
+                        <Border Background="#555555" CornerRadius="8" Margin="4" Padding="6">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="70*"/>
@@ -16,8 +16,8 @@
                                 </Grid.RowDefinitions>
 
                                 <Image Source="{TemplateBinding Icon}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
-                                <TextBlock Grid.Row="1" Text="{TemplateBinding Title}" VerticalAlignment="Center" FontSize="15" TextTrimming="WordEllipsis" Foreground="#BBBBBB"/>
-                                <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="10" Foreground="#1F1F1F"/>
+                                <TextBlock Grid.Row="1" Text="{TemplateBinding Title}" VerticalAlignment="Center" FontSize="18" TextTrimming="WordEllipsis" Foreground="#C5C5C5"/>
+                                <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="12" Foreground="#AEAEAE"/>
                                 <Grid Grid.Row="3" Margin="2">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="75*"/>
@@ -26,8 +26,7 @@
 
                                     <Border CornerRadius="4" Background="#55CF55">
                                         <Button Background="Transparent" BorderThickness="0">
-                                            <Image Source="/Assets/Images/download.png"/>
-                                            <!--replace with another more visible icon-->
+                                            <Image Source="/Assets/Images/add.png" Margin="2"/>
                                         </Button>
                                     </Border>
                                     

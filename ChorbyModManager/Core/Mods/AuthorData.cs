@@ -1,12 +1,10 @@
-﻿using System;
-
-namespace ChorbyModManager.Core.Mods
+﻿namespace ChorbyModManager.Core.Mods
 {
     public class AuthorData
     {
-        public string authorTag;
-        public string name;
-        public string steamID;
-        public string githubID;
+        public string authorTag { get; set; }
+        public string name { get; set; }
+        public string steamID { get; set; }
+        public string githubID { get; set; }
     }
 }

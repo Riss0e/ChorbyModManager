@@ -44,7 +44,7 @@
             <TextBlock Foreground="#BBBBBB" Text="0/0 Mods Active" FontSize="16" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center" Margin="12"/>
         </Grid>
 
-        <UniformGrid Columns="8" Grid.Row="1">
+        <UniformGrid Columns="6" Grid.Row="1">
             <display:ModDisplay Icon="/Assets/Images/Chorby.png" Title="Testmod" Author="Someone" Style="{StaticResource LibraryModTheme}" Height="210"/>
             <display:ModDisplay Icon="/Assets/Images/Chorby.png" Title="Mod with a long name" Author="Author" Style="{StaticResource LibraryModTheme}" Height="210"/>
             <display:ModDisplay Icon="/Assets/Images/Chorby.png" Title="aaa" Author="Author" Style="{StaticResource LibraryModTheme}" Height="210"/>

@@ -17,42 +17,42 @@ namespace ChorbyModManager.Core.Mods
 {
     public static class ModDisplayHandler
     {
-        public static HashSet<string> modsDisplayed = new HashSet<string>();
+        public static HashSet<int> modsDisplayed = new HashSet<int>();
+        public static event Action<ModItem> onModReady;
 
         public static void TryDisplayMod(int id, string pathData, string pathIcon)
         {
-            if (modsDisplayed.Contains(id.ToString())) return;
+            if (modsDisplayed.Contains(id)) return;
 
-            string dataPath = Path.Combine(pathData, "data.json");
-            string iconPath = Path.Combine(pathIcon, "icon.png");
-
-            if (File.Exists(iconPath) && File.Exists(dataPath))
+            if (File.Exists(pathData) && File.Exists(pathIcon))
             {
-                ModData data = JsonSerializer.Deserialize<ModData>(File.ReadAllText(dataPath));
+                ModData data = JsonSerializer.Deserialize<ModData>(File.ReadAllText(pathData));
                 if (data != null)
                 {
-                    Fetcher.fetchedModData[id].dataMod = data;
+                    ModItem item = Fetcher.fetchedModData[id];
+                    item.dataMod = data;
+                    item.dataIcon = LoadIcon(pathIcon);
 
-                    ModDisplay displayer = new ModDisplay
-                    {
-                        Title = data.title,
-                        Author = data.author,
-                        Icon = new BitmapImage(new Uri(iconPath)),
-                        Style = Application.Current.FindResource("BrowseModTheme") as Style,
-                        Height = 210.0
-                    };
-
-                    BrowseView.display.Children.Add(displayer);
-                    modsDisplayed.Add(data.modID);
+                    modsDisplayed.Add(id);
+                    onModReady?.Invoke(item);
                 }
             }
+        }
+
+        private static ImageSource LoadIcon(string path)
+        {
+            BitmapImage image = new BitmapImage();
+            image.BeginInit();
+            image.UriSource = new Uri(path);
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.EndInit();
+            image.Freeze();
+            return image;
         }
     }
 
     public class ModDisplay : Control
     {
-        public static readonly int modID = -1;
-
         static ModDisplay()
         {
             DefaultStyleKeyProperty.OverrideMetadata(

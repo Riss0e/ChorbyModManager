@@ -1,13 +1,11 @@
-﻿using System;
-
-namespace ChorbyModManager.Core.Mods
+﻿namespace ChorbyModManager.Core.Mods
 {
     public class ModData
     {
-        public string modID;
-        public string title;
-        public string version;
-        public string author;
-        public string authorID;
+        public int modID { get; set; }
+        public string title { get; set; }
+        public string version { get; set; }
+        public string author { get; set; }
+        public string authorID { get; set; }
     }
 }

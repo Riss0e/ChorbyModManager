@@ -7,8 +7,8 @@
              d:DesignHeight="370" d:DesignWidth="800">
     <StackPanel Margin="10">
         <TextBlock Text="General" FontSize="28" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
-        <TextBlock Text="Path to game: set and view in explorer | open program path in explorer"/>
-        <TextBlock Text="Modpack" FontSize="28" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
+        <TextBlock Text="Path to game: set and view in explorer | open program path in explorer | toggle debug logging | don't clear temp on close"/>
+        <TextBlock Text="Collection" FontSize="28" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
         <TextBlock Text="export enabled mods as modpack (.cmp) | import modpack (.cmp)"/>
         <TextBlock Text="Manage" FontSize="28" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
         <TextBlock Text="clear pins | delete all installed mods | delete all disabled mods | extract/delete mods from old workshop folder (with note that if certain mods aren't in the manager yet they can be sent to me)"/>
