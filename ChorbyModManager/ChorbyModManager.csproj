@@ -91,6 +91,7 @@
     <Compile Include="Core\Helpers.cs" />
     <Compile Include="Core\Logger.cs" />
     <Compile Include="Core\Mods\ModDisplay.cs" />
+    <Compile Include="Core\Mods\ModInfo.cs" />
     <Compile Include="Core\Mods\ModItem.cs" />
     <Compile Include="ViewModels\Model\AboutViewModel.cs" />
     <Compile Include="ViewModels\Model\OptionsViewModel.cs" />
@@ -176,9 +177,13 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <Resource Include="Assets\Fonts\BebasNeue-Regular.ttf" />
-    <None Include="Cache\PinInfo.json" />
+    <Content Include="Assets\Fonts\BebasNeue-Regular.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="Cache\ModInfo.json" />
+    <Content Include="Assets\ModInfoServer.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -190,42 +195,56 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Cache\Mods\" />
-    <Folder Include="Cache\Pinned\" />
     <Folder Include="_logs\" />
     <Folder Include="_temp\" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Images\Chorby.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\ChorbyTransparent.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\start.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\info.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\remove.png" />
-    <Resource Include="Assets\Images\add.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\settings.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\play.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\favorite.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Images\done.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\Videos\load.webm">
+    <Content Include="Assets\Images\Chorby.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Images\ChorbyTransparent.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Images\start.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Images\info.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Images\remove.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Images\add.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Images\settings.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Images\play.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Images\favorite.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Images\done.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />

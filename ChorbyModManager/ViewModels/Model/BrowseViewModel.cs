@@ -26,12 +26,13 @@ namespace ChorbyModManager.Views.Model
 
         private async Task Download(ModItem item)
         {
-            if (item.State == DownloadState.Loading) return;
+            if (item.State != ModState.None) return;
 
             Logger.LogTime($"Started downloading {item.dataMod.title}");
-            item.State = DownloadState.Loading;
-            await Fetcher.instance.FetcherMod(new Fetcher.Request(item.dataMod.modID, Fetcher.FetchType.Mod));
-            item.State = DownloadState.Done;
+            item.State = ModState.Loading;
+            await Fetcher.instance.FetcherMod(new Fetcher.Request(item, true, Fetcher.FetchType.Mod));
+            Helpers.ToggleModAdded(item, true);
+            item.State = ModState.Installed;
             Logger.LogTime($"Finished downloading {item.dataMod.title}");
         }
     }

@@ -1,4 +1,5 @@
 ﻿using ChorbyModManager.Core;
+using ChorbyModManager.Core.Mods;
 using Microsoft.Win32;
 using System.IO;
 using System.Windows;
@@ -13,6 +14,7 @@ namespace ChorbyModManager
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            Directory.Delete(Helpers.tempPath, true);
             Logger.Initializer();
 
             SystemEvents.SessionEnding += (s, args) =>
@@ -29,11 +31,11 @@ namespace ChorbyModManager
 
         private void OnClose()
         {
+            ModInfoHandler.Save();
             Logger.Cleanup();
             
-            // ENABLE ONCE NEEDED!!!
-            //Directory.Delete(Helpers.tempPath, true);
-            //Directory.CreateDirectory(Helpers.tempPath);
+            Directory.Delete(Helpers.tempPath, true);
+            Directory.CreateDirectory(Helpers.tempPath);
         }
     }
 }

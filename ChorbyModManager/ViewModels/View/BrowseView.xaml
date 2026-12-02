@@ -41,7 +41,10 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}" State="Loading" Command="{Binding DataContext.DownloadCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Style="{StaticResource BrowseModTheme}"/>
+                        <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}"
+                                            State="{Binding State}" Progress="{Binding Progress}"
+                                            Command="{Binding DataContext.DownloadCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
+                                            Style="{StaticResource BrowseModTheme}"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

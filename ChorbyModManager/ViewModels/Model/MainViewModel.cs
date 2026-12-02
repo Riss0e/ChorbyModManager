@@ -1,4 +1,5 @@
 ﻿using ChorbyModManager.Core;
+using ChorbyModManager.Core.Mods;
 
 namespace ChorbyModManager.Views.Model
 {
@@ -28,6 +29,9 @@ namespace ChorbyModManager.Views.Model
 
         public MainViewModel()
         {
+            ModInfoHandler.Initializer();
+            Helpers.InitializeModSearch();
+
             libraryVM = new LibraryViewModel();
             browseVM = new BrowseViewModel();
             optionsVM = new OptionsViewModel();

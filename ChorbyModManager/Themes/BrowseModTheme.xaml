@@ -26,7 +26,11 @@
 
                                     <Border x:Name="ButtonBackground" CornerRadius="4" Background="#55CF55" Opacity="0.5">
                                         <Button Background="Transparent" BorderThickness="0" Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}">
-                                            <Image x:Name="ButtonIcon" Source="/Assets/Images/add.png" Margin="2"/>
+                                            <Grid>
+                                                <Image x:Name="ButtonNone" Source="/Assets/Images/add.png" Margin="2"/>
+                                                <Image x:Name="ButtonInstalled" Source="/Assets/Images/done.png" Margin="2" Visibility="Collapsed"/>
+                                                <TextBlock x:Name="ButtonLoading" Text="{Binding Progress, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0}%}" Visibility="Collapsed" FontSize="26" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource LogoFont}"/>
+                                            </Grid>
                                         </Button>
                                     </Border>
 
@@ -38,6 +42,25 @@
                                 </Grid>
                             </Grid>
                         </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="State" Value="None">
+                                <Setter TargetName="ButtonBackground" Property="Opacity" Value="1"/>
+                                <Setter TargetName="ButtonNone" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="ButtonInstalled" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="ButtonLoading" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                            <Trigger Property="State" Value="Installed">
+                                <Setter TargetName="ButtonNone" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="ButtonInstalled" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="ButtonLoading" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                            <Trigger Property="State" Value="Loading">
+                                <Setter TargetName="ButtonNone" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="ButtonInstalled" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="ButtonLoading" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>

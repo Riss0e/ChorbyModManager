@@ -1,12 +1,6 @@
-﻿using ChorbyModManager.Properties;
-using ChorbyModManager.Views.Model;
-using ChorbyModManager.Views.View;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Net;
-using System.Security.Policy;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,46 +12,34 @@ namespace ChorbyModManager.Core.Mods
 {
     public static class ModDisplayHandler
     {
-        public static HashSet<int> modsDisplayed = new HashSet<int>();
         public static event Action<ModItem> onModReady;
 
-        public static void TryDisplayMod(int id, string pathData, string pathIcon)
-        {
-            if (modsDisplayed.Contains(id)) return;
+        public static HashSet<int> displayedMods = new HashSet<int>();
 
-            if (File.Exists(pathData) && File.Exists(pathIcon))
+        public static void TryDisplayMod(ModItem mod)
+        {
+            if (!displayedMods.Contains(mod.id))
             {
-                ModData data = JsonSerializer.Deserialize<ModData>(File.ReadAllText(pathData));
-                if (data != null)
+                string path;
+                if (mod.infoMod.isAdded || mod.infoMod.isLiked)
+                    path = Path.Combine(Helpers.cachePath, mod.id.ToString());
+                else
+                    path = Path.Combine(Helpers.tempPath, mod.id.ToString());
+
+                if (mod.infoMod.isAdded)
                 {
-                    ModItem item = Fetcher.fetchedModData[id];
-                    item.dataMod = data;
-                    item.dataIcon = LoadIcon(pathIcon);
-                    
-                    if (false) // if the mod is already installed in Mods
-                    {
-                        item.State = DownloadState.Done;
-                    }
-                    else
-                    {
-                        item.State = DownloadState.Ready;
-                    }
-
-                    modsDisplayed.Add(id);
-                    onModReady?.Invoke(item);
+                    mod.State = ModState.Installed;
                 }
-            }
-        }
+                else
+                {
+                    mod.State = ModState.None;
+                }
 
-        private static ImageSource LoadIcon(string path)
-        {
-            BitmapImage image = new BitmapImage();
-            image.BeginInit();
-            image.UriSource = new Uri(path);
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.EndInit();
-            image.Freeze();
-            return image;
+                displayedMods.Add(mod.id);
+
+                Logger.Log($"Displaying mod {mod.id}");
+                onModReady?.Invoke(mod);
+            }
         }
     }
 
@@ -93,6 +75,14 @@ namespace ChorbyModManager.Core.Mods
             set => SetValue(AuthorProperty, value);
         }
 
+        public static readonly DependencyProperty ProgressProperty =
+            DependencyProperty.Register(nameof(Progress), typeof(int), typeof(ModDisplay), new PropertyMetadata(0));
+        public int Progress
+        {
+            get => (int)GetValue(ProgressProperty);
+            set => SetValue(ProgressProperty, value);
+        }
+
         public static readonly DependencyProperty CommandProperty =
             DependencyProperty.Register(nameof(Command), typeof(ICommand), typeof(ModDisplay));
         public ICommand Command
@@ -110,10 +100,10 @@ namespace ChorbyModManager.Core.Mods
         }
 
         public static readonly DependencyProperty StateProperty =
-            DependencyProperty.Register(nameof(State), typeof(DownloadState), typeof(ModDisplay), new PropertyMetadata(DownloadState.Ready));
-        public DownloadState State
+            DependencyProperty.Register(nameof(State), typeof(ModState), typeof(ModDisplay), new PropertyMetadata(ModState.None));
+        public ModState State
         {
-            get => (DownloadState)GetValue(StateProperty);
+            get => (ModState)GetValue(StateProperty);
             set => SetValue(StateProperty, value);
         }
     }
