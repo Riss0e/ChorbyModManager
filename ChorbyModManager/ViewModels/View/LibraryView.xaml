@@ -44,6 +44,22 @@
             <TextBlock Foreground="#BBBBBB" Text="0/0 Mods Active" FontSize="16" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center" Margin="12"/>
         </Grid>
 
-        <!--scrollview updated for library here-->
+        <ScrollViewer Grid.Row="1" Margin="0,10,0,0" Loaded="ScrollViewer_Loaded">
+            <ItemsControl ItemsSource="{Binding DisplayedMods}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" ItemWidth="260" ItemHeight="360"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}"
+                                            Enabled="{Binding Enabled}"
+                                            Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
+                                            Style="{StaticResource LibraryModTheme}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
     </Grid>
 </UserControl>

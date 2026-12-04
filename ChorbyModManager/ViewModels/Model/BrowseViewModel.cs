@@ -1,6 +1,7 @@
 ﻿using ChorbyModManager.Core;
 using ChorbyModManager.Core.Mods;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Threading.Tasks;
 
 namespace ChorbyModManager.Views.Model
@@ -12,7 +13,7 @@ namespace ChorbyModManager.Views.Model
 
         public BrowseViewModel()
         {
-            ModDisplayHandler.onModReady += OnModReady;
+            ModDisplayHandler.onModReadyBrowse += OnModReady;
             DownloadCommand = new RelayCommand(async o => await Download(o as ModItem));
 
             Fetcher.Initialize();
@@ -31,9 +32,13 @@ namespace ChorbyModManager.Views.Model
             Logger.LogTime($"Started downloading {item.dataMod.title}");
             item.State = ModState.Loading;
             await Fetcher.instance.FetcherMod(new Fetcher.Request(item, true, Fetcher.FetchType.Mod));
-            Helpers.ToggleModAdded(item, true);
+            item.infoMod.isAdded = true;
+            if (!ModInfoHandler.downloadedMods.ContainsKey(item.id))
+                ModInfoHandler.downloadedMods.Add(item.id, item);
             item.State = ModState.Installed;
             Logger.LogTime($"Finished downloading {item.dataMod.title}");
+            Helpers.CopyMod(item, Path.Combine(Helpers.tempPath, item.id.ToString()), Path.Combine(Helpers.cachePath, item.id.ToString()), false);
+            ModDisplayHandler.TryDisplayModLibrary(item);
         }
     }
 }

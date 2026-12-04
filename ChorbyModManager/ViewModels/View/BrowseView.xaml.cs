@@ -1,5 +1,7 @@
 ﻿using ChorbyModManager.Core;
 using ChorbyModManager.Views.Model;
+using System;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 
@@ -20,15 +22,35 @@ namespace ChorbyModManager.Views.View
 
         }
 
-        private void ScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        private void ScrollViewer_Loaded(object sender, EventArgs e)
         {
-            var scrollViewer = (ScrollViewer)sender;
+            ScrollViewer scroll = (ScrollViewer)sender;
 
-            double threshold = 400; // pixels from bottom to trigger early
-            if (scrollViewer.VerticalOffset + scrollViewer.ViewportHeight > scrollViewer.ExtentHeight - threshold)
+            if (scroll.ExtentHeight <= scroll.ViewportHeight)
             {
                 Fetcher.FetchInitial();
             }
+        }
+
+        private void ScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        {
+            if (cooldowned) return;
+
+            ScrollViewer scroll = (ScrollViewer)sender;
+
+            if (scroll.VerticalOffset + scroll.ViewportHeight > scroll.ExtentHeight - 180.0)
+            {
+                Fetcher.FetchInitial();
+                Cooldown();
+            }
+        }
+
+        private bool cooldowned;
+        private async void Cooldown()
+        {
+            cooldowned = true;
+            await Task.Delay(1000);
+            cooldowned = false;
         }
     }
 }

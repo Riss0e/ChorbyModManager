@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 
 namespace ChorbyModManager.Core
@@ -31,34 +32,24 @@ namespace ChorbyModManager.Core
             }
         }
 
-        public static void ToggleModAdded(ModItem item, bool added)
+        public static void CopyMod(ModItem mod, string pathFrom, string pathTo, bool loadData = false)
         {
-            string id = item.id.ToString();
-            string pathAdd = Path.Combine(cachePath, id);
-            string pathRemove = Path.Combine(tempPath, id);
-
-            if (added)
+            if (Directory.Exists(pathFrom) && !Directory.Exists(pathTo))
             {
-                if (!Directory.Exists(pathRemove) || Directory.Exists(pathAdd))
+                Directory.CreateDirectory(pathTo);
+
+                Queue<Fetcher.FetchType> load = new Queue<Fetcher.FetchType>();
+                List<string> temp = Fetcher.fetchStrings.ToList();
+                foreach (string path in Directory.GetFiles(pathFrom))
                 {
-                    Logger.LogWarning("Mod does not exist, or already exists");
-                    return;
+                    File.Copy(path, Path.Combine(pathTo, Path.GetFileName(path)));
+
+                    load.Enqueue((Fetcher.FetchType)temp.IndexOf(Path.GetFileName(path)));
                 }
 
-                Directory.Move(pathRemove, pathAdd);
-            }
-            else
-            {
-                if (!Directory.Exists(pathAdd))
-                {
-                    Logger.LogWarning("Mod does not exist");
-                    return;
-                }
-
-                if (!Directory.Exists(pathRemove))
-                    Directory.Delete(pathAdd, true);
-                else
-                    Directory.Move(pathAdd, pathRemove);
+                Logger.Log(loadData.ToString() + load.Count.ToString());
+                if (loadData)
+                    Fetcher.LoadData(mod, load.ToArray());
             }
         }
     }

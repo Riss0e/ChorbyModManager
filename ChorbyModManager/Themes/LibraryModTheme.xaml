@@ -20,30 +20,42 @@
                                 <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="16" Foreground="#AEAEAE"/>
                                 <Grid Grid.Row="3" Margin="2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="50*"/>
-                                        <ColumnDefinition Width="30*"/>
+                                        <ColumnDefinition Width="60*"/>
+                                        <ColumnDefinition Width="20*"/>
                                         <ColumnDefinition Width="20*"/>
                                     </Grid.ColumnDefinitions>
 
-
-                                    <Border CornerRadius="4" Background="#BB3333">
-                                        <TextBlock Text="Disabled" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource LogoFont}"></TextBlock>
+                                    <Border x:Name="ButtonBackground" CornerRadius="4" Background="#CF5555">
+                                        <Button Background="Transparent" BorderThickness="0" Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}">
+                                            <TextBlock x:Name="ButtonToggle" Text="Enabled" Visibility="Collapsed" FontSize="26" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource LogoFont}"/>
+                                        </Button>
                                     </Border>
 
-                                    <Border Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                                    <Border Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Center" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
                                         <Button Background="Transparent" BorderThickness="0">
-                                            <Image Source="/Assets/Images/info.png" Margin="3"/>
+                                            <Image Source="/Assets/Images/info.png" Margin="5"/>
                                         </Button>
                                     </Border>
 
                                     <Border Grid.Column="2" CornerRadius="4" Background="#A02B2B" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-                                        <ToggleButton Background="Transparent" BorderThickness="0">
-                                            <Image Source="/Assets/Images/remove.png" Margin="3"/>
-                                        </ToggleButton>
+                                        <Button Background="Transparent" BorderThickness="0">
+                                            <Image Source="/Assets/Images/remove.png" Margin="5"/>
+                                        </Button>
                                     </Border>
                                 </Grid>
                             </Grid>
                         </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Enabled" Value="1">
+                                <Setter TargetName="ButtonBackground" Property="Background" Value="#55CF55"/>
+                                <Setter TargetName="ButtonToggle" Property="Text" Value="Enabled"/>
+                            </Trigger>
+                            <Trigger Property="Enabled" Value="0">
+                                <Setter TargetName="ButtonBackground" Property="Background" Value="#CF5555"/>
+                                <Setter TargetName="ButtonToggle" Property="Text" Value="Disabled"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>

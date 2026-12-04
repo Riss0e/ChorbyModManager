@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ChorbyModManager.Views.Model;
+using ChorbyModManager.Views.View;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
@@ -12,20 +14,16 @@ namespace ChorbyModManager.Core.Mods
 {
     public static class ModDisplayHandler
     {
-        public static event Action<ModItem> onModReady;
+        public static event Action<ModItem> onModReadyLibrary;
+        public static event Action<ModItem> onModReadyBrowse;
 
-        public static HashSet<int> displayedMods = new HashSet<int>();
+        public static HashSet<int> displayedModsLibrary = new HashSet<int>();
+        public static HashSet<int> displayedModsBrowse = new HashSet<int>();
 
-        public static void TryDisplayMod(ModItem mod)
+        public static void TryDisplayModBrowse(ModItem mod)
         {
-            if (!displayedMods.Contains(mod.id))
+            if (!displayedModsBrowse.Contains(mod.id))
             {
-                string path;
-                if (mod.infoMod.isAdded || mod.infoMod.isLiked)
-                    path = Path.Combine(Helpers.cachePath, mod.id.ToString());
-                else
-                    path = Path.Combine(Helpers.tempPath, mod.id.ToString());
-
                 if (mod.infoMod.isAdded)
                 {
                     mod.State = ModState.Installed;
@@ -35,10 +33,25 @@ namespace ChorbyModManager.Core.Mods
                     mod.State = ModState.None;
                 }
 
-                displayedMods.Add(mod.id);
+                displayedModsBrowse.Add(mod.id);
 
-                Logger.Log($"Displaying mod {mod.id}");
-                onModReady?.Invoke(mod);
+                Logger.Log($"Displaying mod Browse: {mod.id}");
+                onModReadyBrowse?.Invoke(mod);
+            }
+        }
+
+        public static void TryDisplayModLibrary(ModItem mod)
+        {
+            if (!displayedModsLibrary.Contains(mod.id))
+            {
+                if (mod.infoMod.isAdded || mod.infoMod.isLiked)
+                {
+                    mod.Enabled = mod.infoMod.isActive;
+                    displayedModsLibrary.Add(mod.id);
+
+                    Logger.Log($"Displaying mod Library: {mod.id}");
+                    onModReadyLibrary?.Invoke(mod);
+                }
             }
         }
     }
@@ -81,6 +94,14 @@ namespace ChorbyModManager.Core.Mods
         {
             get => (int)GetValue(ProgressProperty);
             set => SetValue(ProgressProperty, value);
+        }
+
+        public static readonly DependencyProperty EnabledProperty =
+            DependencyProperty.Register(nameof(Enabled), typeof(int), typeof(ModDisplay));
+        public int Enabled
+        {
+            get => (int)GetValue(EnabledProperty);
+            set => SetValue(EnabledProperty, value);
         }
 
         public static readonly DependencyProperty CommandProperty =

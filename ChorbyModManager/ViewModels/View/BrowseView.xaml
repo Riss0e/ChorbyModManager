@@ -32,7 +32,7 @@
             <TextBlock Foreground="#BBBBBB" Text="0 Results" FontSize="16" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center" Margin="12"/>
         </Grid>
 
-        <ScrollViewer Grid.Row="1" Margin="0,10,0,0" ScrollChanged="ScrollViewer_ScrollChanged">
+        <ScrollViewer Grid.Row="1" Margin="0,10,0,0" Loaded="ScrollViewer_Loaded" ScrollChanged="ScrollViewer_ScrollChanged">
             <ItemsControl ItemsSource="{Binding DisplayedMods}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>

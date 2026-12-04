@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Xml.Linq;
+using static ChorbyModManager.Core.Fetcher;
 
 namespace ChorbyModManager.Core
 {
@@ -40,7 +41,7 @@ namespace ChorbyModManager.Core
 
         public static void FetchInitial()
         {
-            if (instance == null || fetchedAll) return;
+            if (instance == null || fetchedAll || Helpers.modNames == null) return;
 
             for (int i = instance.fetchedIndex; i < instance.fetchedIndex + 5; i++)
             {
@@ -111,9 +112,17 @@ namespace ChorbyModManager.Core
 
         public async Task FetcherMod(Request request)
         {
-            if (request.mod.id < 0)
+            if (request.mod.id < 0 || (Helpers.modNames != null && request.mod.id >= Helpers.modNames.Length))
             {
-                Logger.LogWarning("Mod id is negative! Did you forget to set the id?");
+                Logger.LogWarning("Mod id out of range!");
+                fetchedAll = true;
+                return;
+            }
+
+            if (ModInfoHandler.downloadedMods.ContainsKey(request.mod.id))
+            {
+                LoadData(request.mod, request.types);
+                ModDisplayHandler.TryDisplayModBrowse(request.mod);
                 return;
             }
 
@@ -196,27 +205,33 @@ namespace ChorbyModManager.Core
                         Logger.Log($"{item} fetched");
                     }
 
-                    if (File.Exists(fullPath))
-                    {
-                        switch (item)
-                        {
-                            case FetchType.Data: request.mod.dataMod = JsonSerializer.Deserialize<ModData>(File.ReadAllText(fullPath)); break;
-                            case FetchType.About: request.mod.dataDescription = File.ReadAllText(fullPath); break;
-                            case FetchType.Icon: request.mod.dataIcon = LoadIcon(fullPath); break;
-                        }
-                    }
+                    LoadData(request.mod, request.types);
                 }
                 catch (Exception e)
                 {
-                    if (fetchedAll)
-                        Logger.LogError($"Fetcher error! {e}");
-                    else
-                        fetchedAll = true;
-                    return;
+                    Logger.LogError($"Fetcher error! {e}");
                 }
             }
 
-            ModDisplayHandler.TryDisplayMod(request.mod);
+            ModDisplayHandler.TryDisplayModBrowse(request.mod);
+        }
+
+        public static void LoadData(ModItem mod, params FetchType[] types)
+        {
+            foreach (FetchType type in types)
+            {
+                string path = Path.Combine(Helpers.tempPath, mod.id.ToString(), fetchStrings[(int)type]);
+
+                if (File.Exists(path))
+                {
+                    switch (type)
+                    {
+                        case FetchType.Data: mod.dataMod = JsonSerializer.Deserialize<ModData>(File.ReadAllText(path)); break;
+                        case FetchType.About: mod.dataDescription = File.ReadAllText(path); break;
+                        case FetchType.Icon: mod.dataIcon = LoadIcon(path); break;
+                    }
+                }
+            }
         }
 
         private async Task FetcherAuthor(string author)

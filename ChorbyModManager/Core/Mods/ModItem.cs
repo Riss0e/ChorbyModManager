@@ -15,6 +15,9 @@ namespace ChorbyModManager.Core.Mods
         public ImageSource dataIcon { get; set; }
         public string dataDescription { get; set; }
 
+        private bool enabled;
+        public bool Enabled { get => enabled; set { enabled = value; OnPropertyChanged(); } }
+
         private ModState state;
         public ModState State { get => state; set { state = value; OnPropertyChanged(); } }
 

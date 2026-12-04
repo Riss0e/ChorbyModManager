@@ -1,4 +1,6 @@
-﻿using System.Windows.Controls;
+﻿using ChorbyModManager.Core;
+using System;
+using System.Windows.Controls;
 
 namespace ChorbyModManager.Views.View
 {
@@ -10,6 +12,16 @@ namespace ChorbyModManager.Views.View
         public LibraryView()
         {
             InitializeComponent();
+        }
+
+        private void ScrollViewer_Loaded(object sender, EventArgs e)
+        {
+            ScrollViewer scroll = (ScrollViewer)sender;
+
+            if (scroll.ExtentHeight <= scroll.ViewportHeight)
+            {
+                Fetcher.FetchInitial();
+            }
         }
     }
 }
