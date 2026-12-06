@@ -130,11 +130,7 @@ namespace ChorbyModManager.Core
             bool isInstalled = request.mod.infoMod.isAdded;
             bool isLiked = request.mod.infoMod.isLiked;
 
-            string path;
-            if (isInstalled || isLiked)
-                path = Path.Combine(Helpers.cachePath, id);
-            else
-                path = Path.Combine(Helpers.tempPath, id);
+            string path = Path.Combine(Helpers.tempPath, id);
 
             if (!Directory.Exists(path))
             {
@@ -249,7 +245,7 @@ namespace ChorbyModManager.Core
             // TBA: Author profile picture fetching
         }
 
-        private static ImageSource LoadIcon(string path)
+        internal static ImageSource LoadIcon(string path)
         {
             BitmapImage image = new BitmapImage();
             image.BeginInit();

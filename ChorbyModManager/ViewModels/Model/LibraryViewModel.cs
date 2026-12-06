@@ -13,6 +13,8 @@ namespace ChorbyModManager.Views.Model
         {
             ModDisplayHandler.onModReadyLibrary += OnModReady;
             ToggleCommand = new RelayCommand(o => Toggle(o as ModItem));
+
+            ModInfoHandler.Initializer();
         }
 
         private void OnModReady(ModItem item)

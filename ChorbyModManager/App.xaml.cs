@@ -14,7 +14,14 @@ namespace ChorbyModManager
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            Directory.Delete(Helpers.tempPath, true);
+
+            if (Directory.Exists(Helpers.tempPath))
+                Directory.Delete(Helpers.tempPath, true);
+            Directory.CreateDirectory(Helpers.tempPath);
+
+            if (!Directory.Exists(Helpers.cachePath))
+                Directory.CreateDirectory(Helpers.cachePath);
+
             Logger.Initializer();
 
             SystemEvents.SessionEnding += (s, args) =>

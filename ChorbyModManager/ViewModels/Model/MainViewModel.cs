@@ -29,7 +29,6 @@ namespace ChorbyModManager.Views.Model
 
         public MainViewModel()
         {
-            ModInfoHandler.Initializer();
             Helpers.InitializeModSearch();
 
             libraryVM = new LibraryViewModel();

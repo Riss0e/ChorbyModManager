@@ -20,24 +20,24 @@
                                 <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="16" Foreground="#AEAEAE"/>
                                 <Grid Grid.Row="3" Margin="2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="60*"/>
+                                        <ColumnDefinition Width="55*"/>
                                         <ColumnDefinition Width="20*"/>
                                         <ColumnDefinition Width="20*"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <Border x:Name="ButtonBackground" CornerRadius="4" Background="#CF5555">
+                                    <Border x:Name="ButtonBackground" CornerRadius="4" Background="#CF5555" Margin="0,0,5,0" Opacity="0.8">
                                         <Button Background="Transparent" BorderThickness="0" Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}">
-                                            <TextBlock x:Name="ButtonToggle" Text="Enabled" Visibility="Collapsed" FontSize="26" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource LogoFont}"/>
+                                            <TextBlock x:Name="ButtonToggle" Text="Disabled" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource LogoFont}"/>
                                         </Button>
                                     </Border>
 
-                                    <Border Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Center" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                                    <Border x:Name="ButtonInfo" Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Center" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.8">
                                         <Button Background="Transparent" BorderThickness="0">
                                             <Image Source="/Assets/Images/info.png" Margin="5"/>
                                         </Button>
                                     </Border>
 
-                                    <Border Grid.Column="2" CornerRadius="4" Background="#A02B2B" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                                    <Border x:Name="ButtonRemove" Grid.Column="2" CornerRadius="4" Background="#B12A2A" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.8">
                                         <Button Background="Transparent" BorderThickness="0">
                                             <Image Source="/Assets/Images/remove.png" Margin="5"/>
                                         </Button>
@@ -51,9 +51,15 @@
                                 <Setter TargetName="ButtonBackground" Property="Background" Value="#55CF55"/>
                                 <Setter TargetName="ButtonToggle" Property="Text" Value="Enabled"/>
                             </Trigger>
-                            <Trigger Property="Enabled" Value="0">
-                                <Setter TargetName="ButtonBackground" Property="Background" Value="#CF5555"/>
-                                <Setter TargetName="ButtonToggle" Property="Text" Value="Disabled"/>
+
+                            <Trigger SourceName="ButtonBackground" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBackground" Property="Opacity" Value="1"/>
+                            </Trigger>
+                            <Trigger SourceName="ButtonInfo" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonInfo" Property="Opacity" Value="1"/>
+                            </Trigger>
+                            <Trigger SourceName="ButtonRemove" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonRemove" Property="Opacity" Value="1"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

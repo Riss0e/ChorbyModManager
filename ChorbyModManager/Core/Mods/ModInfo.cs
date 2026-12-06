@@ -22,15 +22,23 @@ namespace ChorbyModManager.Core.Mods
                     {
                         ModItem item;
                         if (Fetcher.fetchedModData.ContainsKey(info.idInfo))
+                        {
                             item = Fetcher.fetchedModData[info.idInfo];
+                            item.infoMod = info;
+                        }
                         else
                         {
                             item = new ModItem() { id = info.idInfo, infoMod = info };
+                            Fetcher.fetchedModData.Add(item.id, item);
                         }
 
                         downloadedMods.Add(item.id, item);
 
-                        Helpers.CopyMod(item, Path.Combine(Helpers.cachePath, item.id.ToString()), Path.Combine(Helpers.tempPath, item.id.ToString()), true);
+                        string path = Path.Combine(Helpers.cachePath, item.id.ToString());
+                        Helpers.CopyMod(item, Path.Combine(Helpers.cachePath, Helpers.tempPath, item.id.ToString()), Path.Combine(Helpers.tempPath, item.id.ToString()));
+                        item.dataMod = JsonSerializer.Deserialize<ModData>(File.ReadAllText(Path.Combine(path, "data.json")));
+                        item.dataIcon = Fetcher.LoadIcon(Path.Combine(path, "icon.png"));
+
                         ModDisplayHandler.TryDisplayModLibrary(item);
                     }
                 }

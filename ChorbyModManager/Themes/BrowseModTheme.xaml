@@ -24,7 +24,7 @@
                                         <ColumnDefinition Width="25*"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <Border x:Name="ButtonBackground" CornerRadius="4" Background="#55CF55" Opacity="0.5">
+                                    <Border x:Name="ButtonBackground" CornerRadius="4" Background="#55CF55" Opacity="1">
                                         <Button Background="Transparent" BorderThickness="0" Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}">
                                             <Grid>
                                                 <Image x:Name="ButtonNone" Source="/Assets/Images/add.png" Margin="2"/>
@@ -44,18 +44,14 @@
                         </Border>
 
                         <ControlTemplate.Triggers>
-                            <Trigger Property="State" Value="None">
-                                <Setter TargetName="ButtonBackground" Property="Opacity" Value="1"/>
-                                <Setter TargetName="ButtonNone" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="ButtonInstalled" Property="Visibility" Value="Collapsed"/>
-                                <Setter TargetName="ButtonLoading" Property="Visibility" Value="Collapsed"/>
-                            </Trigger>
                             <Trigger Property="State" Value="Installed">
+                                <Setter TargetName="ButtonBackground" Property="Opacity" Value="0.5"/>
                                 <Setter TargetName="ButtonNone" Property="Visibility" Value="Collapsed"/>
                                 <Setter TargetName="ButtonInstalled" Property="Visibility" Value="Visible"/>
                                 <Setter TargetName="ButtonLoading" Property="Visibility" Value="Collapsed"/>
                             </Trigger>
                             <Trigger Property="State" Value="Loading">
+                                <Setter TargetName="ButtonBackground" Property="Opacity" Value="0.5"/>
                                 <Setter TargetName="ButtonNone" Property="Visibility" Value="Collapsed"/>
                                 <Setter TargetName="ButtonInstalled" Property="Visibility" Value="Collapsed"/>
                                 <Setter TargetName="ButtonLoading" Property="Visibility" Value="Visible"/>

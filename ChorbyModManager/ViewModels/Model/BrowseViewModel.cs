@@ -37,7 +37,7 @@ namespace ChorbyModManager.Views.Model
                 ModInfoHandler.downloadedMods.Add(item.id, item);
             item.State = ModState.Installed;
             Logger.LogTime($"Finished downloading {item.dataMod.title}");
-            Helpers.CopyMod(item, Path.Combine(Helpers.tempPath, item.id.ToString()), Path.Combine(Helpers.cachePath, item.id.ToString()), false);
+            Helpers.CopyMod(item, Path.Combine(Helpers.tempPath, item.id.ToString()), Path.Combine(Helpers.cachePath, item.id.ToString()));
             ModDisplayHandler.TryDisplayModLibrary(item);
         }
     }
