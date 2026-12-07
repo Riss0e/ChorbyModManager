@@ -27,7 +27,7 @@ namespace ChorbyModManager.Views.Model
 
         private async Task Download(ModItem item)
         {
-            if (item.State != ModState.None) return;
+            if (item.infoMod.isAdded) return;
 
             Logger.LogTime($"Started downloading {item.dataMod.title}");
             item.State = ModState.Loading;

@@ -1,6 +1,16 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:ChorbyModManager.Core.Mods">
+    <Style TargetType="Button">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ContentPresenter/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style TargetType="{x:Type local:ModDisplay}" x:Key="BrowseModTheme">
         <Style.Setters>
             <Setter Property="Template">
@@ -24,9 +34,10 @@
                                         <ColumnDefinition Width="25*"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <Border x:Name="ButtonBackground" CornerRadius="4" Background="#55CF55" Opacity="1">
-                                        <Button Background="Transparent" BorderThickness="0" Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}">
+                                    <Border x:Name="ButtonBackground" CornerRadius="4" Background="#55CF55" Opacity="0.85">
+                                        <Button Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}">
                                             <Grid>
+                                                <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
                                                 <Image x:Name="ButtonNone" Source="/Assets/Images/add.png" Margin="2"/>
                                                 <Image x:Name="ButtonInstalled" Source="/Assets/Images/done.png" Margin="2" Visibility="Collapsed"/>
                                                 <TextBlock x:Name="ButtonLoading" Text="{Binding Progress, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0}%}" Visibility="Collapsed" FontSize="26" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource LogoFont}"/>
@@ -34,9 +45,12 @@
                                         </Button>
                                     </Border>
 
-                                    <Border Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-                                        <Button Background="Transparent" BorderThickness="0">
-                                            <Image Source="/Assets/Images/info.png" Margin="5"/>
+                                    <Border x:Name="ButtonInfo" Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.85">
+                                        <Button>
+                                            <Grid>
+                                                <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                                <Image Source="/Assets/Images/info.png" Margin="5"/>
+                                            </Grid>
                                         </Button>
                                     </Border>
                                 </Grid>
@@ -44,6 +58,13 @@
                         </Border>
 
                         <ControlTemplate.Triggers>
+                            <Trigger SourceName="ButtonBackground" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBackground" Property="Opacity" Value="1"/>
+                            </Trigger>
+                            <Trigger SourceName="ButtonInfo" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonInfo" Property="Opacity" Value="1"/>
+                            </Trigger>
+
                             <Trigger Property="State" Value="Installed">
                                 <Setter TargetName="ButtonBackground" Property="Opacity" Value="0.5"/>
                                 <Setter TargetName="ButtonNone" Property="Visibility" Value="Collapsed"/>

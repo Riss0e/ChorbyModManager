@@ -4,13 +4,66 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
-             d:DesignHeight="370" d:DesignWidth="800">
-    <StackPanel Margin="10">
-        <TextBlock Text="General" FontSize="28" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
-        <TextBlock Text="Path to game: set and view in explorer | open program path in explorer | toggle debug logging | don't clear temp on close"/>
-        <TextBlock Text="Collection" FontSize="28" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
-        <TextBlock Text="export enabled mods as modpack (.cmp) | import modpack (.cmp)"/>
-        <TextBlock Text="Manage" FontSize="28" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
-        <TextBlock Text="clear pins | delete all installed mods | delete all disabled mods | extract/delete mods from old workshop folder (with note that if certain mods aren't in the manager yet they can be sent to me)"/>
-    </StackPanel>
+             d:DesignHeight="370" d:DesignWidth="860">
+    <ScrollViewer Style="{StaticResource ScrollBarTheme}" Margin="0,4,16,-12">
+        <StackPanel>
+            <TextBlock Text="General" FontSize="42" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
+            <TextBlock Text="Game path" VerticalAlignment="Center" Margin="12,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <Grid Height="42">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60*"/>
+                    <ColumnDefinition Width="10*"/>
+                    <ColumnDefinition Width="30*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Text="" DataContext="Game path not set!" Margin="12,0" Style="{StaticResource SearchBoxTheme}" FontSize="18" Foreground="#EEEEEE" CaretBrush="#EEEEEE"/>
+                <Button Content="Find" Margin="12,0" Grid.Column="1" Style="{StaticResource SettingButtonTheme}"/>
+            </Grid>
+            <TextBlock Text="Explorer" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <StackPanel Orientation="Horizontal" Height="42">
+                <Button Content="Open game folder" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="Open app folder" Style="{StaticResource SettingButtonTheme}"/>
+            </StackPanel>
+            <TextBlock Text="Collection" FontSize="42" Padding="0,16,0,0" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
+            <TextBlock Text="Exporting" VerticalAlignment="Center" Margin="12,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <StackPanel Orientation="Horizontal" Height="42">
+                <Button Content="Export enabled as Collection" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="Export installed as Collection" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="Export favorites as Collection" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+            </StackPanel>
+            <!-- Pack extension = .cmp-->
+            <TextBlock Text="Importing" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <StackPanel Orientation="Horizontal" Height="42">
+                <Button Content="Favorite Collection" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="Install Collection" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="Enable Collection" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="Enable only Collection" Style="{StaticResource SettingButtonTheme}"/>
+            </StackPanel>
+            <TextBlock Text="Manage" FontSize="42" Padding="0,16,0,0" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
+            <TextBlock Text="Mods" VerticalAlignment="Center" Margin="12,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <StackPanel Orientation="Horizontal" Height="42">
+                <Button Content="Enable all" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="Disable all" Style="{StaticResource SettingButtonTheme}"/>
+            </StackPanel>
+            <TextBlock Padding="0,12,0,0" Text="Warning: There is no confirmation! These immediately remove said content!" VerticalAlignment="Center" Margin="12,0" FontSize="28" Foreground="#B73A3A" FontFamily="{DynamicResource LogoFont}"/>
+            <StackPanel Orientation="Horizontal" Height="42">
+                <Button Content="Unfavorite all mods" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="Remove all disabled Mods" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="remove all installed Mods" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+            </StackPanel>
+            <TextBlock Text="Debug" FontSize="42" Padding="0,16,0,0" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
+            <TextBlock Text="Developer" VerticalAlignment="Center" Margin="12,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <StackPanel Orientation="Horizontal" Height="42">
+                <Button Height="42" HorizontalAlignment="Left" Content="Clear Temp on app close" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Height="42" HorizontalAlignment="Left" Content="Clear Plugins on app close" Style="{StaticResource SettingButtonTheme}"/>
+            </StackPanel>
+            <TextBlock Text="Logging" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <Button Height="42" HorizontalAlignment="Left" Content="Log Session (Logs can be sent along issue reports)" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+            <TextBlock Text="Workshop (Extract first if you want to keep the mods as a backup!)" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <StackPanel Orientation="Horizontal" Height="42">
+                <Button Content="Extract Mods from Steam Workshop folder" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
+                <Button Content="Delete Mods from Steam Workshop folder" Style="{StaticResource SettingButtonTheme}"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

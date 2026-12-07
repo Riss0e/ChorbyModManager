@@ -14,14 +14,9 @@ namespace ChorbyModManager.Views.View
             InitializeComponent();
         }
 
-        private void ScrollViewer_Loaded(object sender, EventArgs e)
+        private void Button_Click(object sender, System.Windows.RoutedEventArgs e)
         {
-            ScrollViewer scroll = (ScrollViewer)sender;
 
-            if (scroll.ExtentHeight <= scroll.ViewportHeight)
-            {
-                Fetcher.FetchInitial();
-            }
         }
     }
 }

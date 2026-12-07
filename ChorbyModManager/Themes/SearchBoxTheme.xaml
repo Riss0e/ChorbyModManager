@@ -5,9 +5,9 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
-                        <Border Background="#3F3F3F" CornerRadius="8">
+                        <Border Background="#3F3F3F" CornerRadius="6">
                             <Grid>
-                                <TextBlock Name="SearchText" Text="Search Mods..." FontSize="16" Visibility="Collapsed" Foreground="#8F8F8F" VerticalAlignment="Center" Margin="8"/>
+                                <TextBlock Name="SearchText" Text="{TemplateBinding DataContext}" FontSize="16" Visibility="Collapsed" Foreground="#8F8F8F" VerticalAlignment="Center" Margin="8"/>
                                 <ScrollViewer x:Name="PART_ContentHost" Margin="8" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>

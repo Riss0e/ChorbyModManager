@@ -22,7 +22,10 @@ namespace ChorbyModManager
             if (!Directory.Exists(Helpers.cachePath))
                 Directory.CreateDirectory(Helpers.cachePath);
 
-            Logger.Initializer();
+            ConfigHandler.Initializer();
+
+            if (ConfigHandler.config.ShouldLog)
+                Logger.Initializer();
 
             SystemEvents.SessionEnding += (s, args) =>
             {
@@ -39,10 +42,17 @@ namespace ChorbyModManager
         private void OnClose()
         {
             ModInfoHandler.Save();
+            ConfigHandler.Save();
             Logger.Cleanup();
             
             Directory.Delete(Helpers.tempPath, true);
             Directory.CreateDirectory(Helpers.tempPath);
+
+            //if (Helpers.pluginPath != null) maybe add a check for Content Warning.exe around here so it does not delete random folders if it gets the wrong one
+            //{
+            //    Directory.Delete(Helpers.tempPath, true);
+            //    Directory.CreateDirectory(Helpers.tempPath);
+            //}
         }
     }
 }

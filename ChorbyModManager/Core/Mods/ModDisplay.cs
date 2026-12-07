@@ -42,16 +42,25 @@ namespace ChorbyModManager.Core.Mods
 
         public static void TryDisplayModLibrary(ModItem mod)
         {
-            if (!displayedModsLibrary.Contains(mod.id))
+            if (!displayedModsLibrary.Contains(mod.id) && (mod.infoMod.isAdded || mod.infoMod.isLiked))
             {
-                if (mod.infoMod.isAdded || mod.infoMod.isLiked)
-                {
-                    mod.Enabled = mod.infoMod.isActive;
-                    displayedModsLibrary.Add(mod.id);
+                mod.Enabled = mod.infoMod.isActive;
+                displayedModsLibrary.Add(mod.id);
 
-                    Logger.Log($"Displaying mod Library: {mod.id}");
-                    onModReadyLibrary?.Invoke(mod);
-                }
+                Logger.Log($"Displaying mod Library: {mod.id}");
+                onModReadyLibrary?.Invoke(mod);
+            }
+        }
+
+        public static void TryRemoveModLibrary(ModItem mod)
+        {
+            mod.Enabled = false;
+            if (!mod.infoMod.isLiked && displayedModsLibrary.Contains(mod.id))
+            {
+                displayedModsLibrary.Remove(mod.id);
+
+                Logger.Log($"Removing mod Library: {mod.id}");
+                onModReadyLibrary?.Invoke(mod);
             }
         }
     }
@@ -110,6 +119,22 @@ namespace ChorbyModManager.Core.Mods
         {
             get => (ICommand)GetValue(CommandProperty);
             set => SetValue(CommandProperty, value);
+        }
+
+        public static readonly DependencyProperty Command1Property =
+            DependencyProperty.Register(nameof(Command1), typeof(ICommand), typeof(ModDisplay));
+        public ICommand Command1
+        {
+            get => (ICommand)GetValue(Command1Property);
+            set => SetValue(Command1Property, value);
+        }
+
+        public static readonly DependencyProperty Command2Property =
+            DependencyProperty.Register(nameof(Command2), typeof(ICommand), typeof(ModDisplay));
+        public ICommand Command2
+        {
+            get => (ICommand)GetValue(Command2Property);
+            set => SetValue(Command2Property, value);
         }
 
         public static readonly DependencyProperty CommandParameterProperty =

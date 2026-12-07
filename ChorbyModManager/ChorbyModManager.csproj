@@ -87,6 +87,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Core\Config.cs" />
     <Compile Include="Core\Fetcher.cs" />
     <Compile Include="Core\Helpers.cs" />
     <Compile Include="Core\Logger.cs" />
@@ -131,6 +132,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Themes\LibraryModTheme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\ScrollBarTheme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\SettingButtonTheme.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -180,7 +189,6 @@
     <Content Include="Assets\Fonts\BebasNeue-Regular.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="Cache\ModInfo.json" />
     <Content Include="Assets\ModInfoServer.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -193,11 +201,7 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Cache\Mods\" />
-    <Folder Include="_logs\" />
-    <Folder Include="_temp\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="Assets\Images\Chorby.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

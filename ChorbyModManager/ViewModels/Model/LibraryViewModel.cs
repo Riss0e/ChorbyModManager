@@ -1,6 +1,7 @@
 ﻿using ChorbyModManager.Core;
 using ChorbyModManager.Core.Mods;
 using System.Collections.ObjectModel;
+using System.IO;
 
 namespace ChorbyModManager.Views.Model
 {
@@ -8,30 +9,43 @@ namespace ChorbyModManager.Views.Model
     {
         public ObservableCollection<ModItem> DisplayedMods { get; set; } = new ObservableCollection<ModItem>();
         public RelayCommand ToggleCommand { get; set; }
+        public RelayCommand RemoveCommand { get; set; }
 
         public LibraryViewModel()
         {
             ModDisplayHandler.onModReadyLibrary += OnModReady;
             ToggleCommand = new RelayCommand(o => Toggle(o as ModItem));
+            RemoveCommand = new RelayCommand(o => Remove(o as ModItem));
 
             ModInfoHandler.Initializer();
         }
 
         private void OnModReady(ModItem item)
         {
-            DisplayedMods.Add(item);
+            if (item.infoMod.isAdded)
+                DisplayedMods.Add(item);
+            else
+                DisplayedMods.Remove(item);
         }
 
         private void Toggle(ModItem item)
         {
             item.infoMod.isActive = !item.infoMod.isActive;
             item.Enabled = item.infoMod.isActive;
-            // does not get moved here. when play gets pressed, it makes the Plugins folder, copies all active mods there and then launches the game
-            // then it deletes the Plugins folder in these moments:
-            // - if the game is closed
-            // - if the manager is closed and the game is closed (just in case)
-            // - if the manager is opened and the game is closed
-            // Helpers has a nice function for this
+        }
+
+        private void Remove(ModItem item)
+        {
+            if (!item.infoMod.isAdded) return;
+
+            Directory.Delete(Path.Combine(Helpers.cachePath, item.id.ToString()), true);
+            item.infoMod.isAdded = false;
+            item.infoMod.isActive = false;
+            if (!item.infoMod.isLiked && ModInfoHandler.downloadedMods.ContainsKey(item.id))
+                ModInfoHandler.downloadedMods.Remove(item.id);
+            item.State = ModState.None;
+
+            ModDisplayHandler.TryRemoveModLibrary(item);
         }
     }
 }

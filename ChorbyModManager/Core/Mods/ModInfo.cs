@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -45,7 +44,7 @@ namespace ChorbyModManager.Core.Mods
             }
             else
             {
-                File.Create(Helpers.modsFile);
+                File.WriteAllText(Helpers.modsFile, "[]");
             }
         }
 
