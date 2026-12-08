@@ -52,18 +52,18 @@
                 <Button Content="remove all installed Mods" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
             </StackPanel>
             <TextBlock Text="Debug" FontSize="42" Padding="0,16,0,0" Foreground="White" FontFamily="{DynamicResource LogoFont}"/>
-            <TextBlock Text="Developer" VerticalAlignment="Center" Margin="12,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
-            <StackPanel Orientation="Horizontal" Height="42">
-                <Button Height="42" HorizontalAlignment="Left" Content="Clear Temp on app close" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
-                <Button Height="42" HorizontalAlignment="Left" Content="Clear Plugins on app close" Style="{StaticResource SettingButtonTheme}"/>
-            </StackPanel>
-            <TextBlock Text="Logging" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
-            <Button Height="42" HorizontalAlignment="Left" Content="Log Session (Logs can be sent along issue reports)" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
-            <TextBlock Text="Workshop (Extract first if you want to keep the mods as a backup!)" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <TextBlock Text="Workshop (Extract first if you want to keep the mods as a backup!)" VerticalAlignment="Center" Margin="12,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
             <StackPanel Orientation="Horizontal" Height="42">
                 <Button Content="Extract Mods from Steam Workshop folder" Margin="12,0" Style="{StaticResource SettingButtonTheme}"/>
                 <Button Content="Delete Mods from Steam Workshop folder" Style="{StaticResource SettingButtonTheme}"/>
             </StackPanel>
+            <TextBlock Text="Developer" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <StackPanel Orientation="Horizontal" Height="42">
+                <ToggleButton Height="42" HorizontalAlignment="Left" Content="Clear Temp on app close" Margin="12,0" Style="{StaticResource SettingToggleTheme}"/>
+                <ToggleButton Height="42" HorizontalAlignment="Left" Content="Clear Plugins on app close" Style="{StaticResource SettingToggleTheme}"/>
+            </StackPanel>
+            <TextBlock Text="Logging" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
+            <ToggleButton Height="42" HorizontalAlignment="Left" Content="Log Session (Logs can be sent along issue reports)" Margin="12,0" Style="{StaticResource SettingToggleTheme}"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

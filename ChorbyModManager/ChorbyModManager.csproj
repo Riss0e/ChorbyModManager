@@ -94,6 +94,7 @@
     <Compile Include="Core\Mods\ModDisplay.cs" />
     <Compile Include="Core\Mods\ModInfo.cs" />
     <Compile Include="Core\Mods\ModItem.cs" />
+    <Compile Include="Core\Mods\TextDisplay.cs" />
     <Compile Include="ViewModels\Model\AboutViewModel.cs" />
     <Compile Include="ViewModels\Model\OptionsViewModel.cs" />
     <Compile Include="ViewModels\Model\LibraryViewModel.cs" />
@@ -132,6 +133,18 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Themes\LibraryModTheme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\PlayButtonTheme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\SettingToggleTheme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\TextTheme.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

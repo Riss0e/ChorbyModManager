@@ -1,14 +1,9 @@
-﻿using ChorbyModManager.Views.Model;
-using ChorbyModManager.Views.View;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace ChorbyModManager.Core.Mods
 {

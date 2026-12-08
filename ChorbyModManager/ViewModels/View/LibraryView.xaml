@@ -32,7 +32,7 @@
                 </Button>
             </Border>
 
-            <TextBlock x:Name="InfoText" Text="0/0 Active" Foreground="#BBBBBB" FontSize="16" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center" Margin="12"/>
+            <display:TextDisplay Contents="{Binding InfoText.Contents}" Grid.Row="0" Grid.Column="3" Style="{StaticResource TextDisplay}"/>
         </Grid>
 
         <ScrollViewer Style="{StaticResource ScrollBarTheme}" Grid.Row="1" Margin="0,10,16,-12">

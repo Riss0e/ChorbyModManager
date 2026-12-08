@@ -1,0 +1,2 @@
+Disables game achievements and achievement progress
+Intended for if you want to play modded without accidentally unlocking stuff

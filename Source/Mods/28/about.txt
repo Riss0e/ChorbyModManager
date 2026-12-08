@@ -1,0 +1,3 @@
+Replaces the drone with a blue variant with custom faces (one being :3, that's why the mod is called that)
+
+Behaves exactly the same, this mod is purely visual

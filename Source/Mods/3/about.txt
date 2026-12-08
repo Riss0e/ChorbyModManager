@@ -1,3 +1,5 @@
-Press C (Rebindable in Options -> Mods) to zoom!
+Adds a zoom button! (Default is C)
 
-Scroll to zoom in even more!
+Scrolling while zoomed lets you zoom in even more!
+
+2.0.0 adds a smooth zoom setting for the original intended behavior of the mod I had all the way back in early 2025!

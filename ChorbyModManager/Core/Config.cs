@@ -39,8 +39,11 @@ namespace ChorbyModManager.Core
             {
                 Helpers.pluginPath = Path.Combine(config.GamePath, "Plugins");
 
-                if (!Directory.Exists(Helpers.pluginPath))
-                    Directory.CreateDirectory(Helpers.pluginPath);
+                if (Directory.Exists(Helpers.pluginPath))
+                {
+                    MainWindow.ResetPlugins();
+                } 
+                else Directory.CreateDirectory(Helpers.pluginPath);
             }
         }
 
@@ -75,21 +78,18 @@ namespace ChorbyModManager.Core
         {
             try
             {
-                // 64-bit OS: Steam (32-bit app) registers under WOW6432Node
                 using (RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\WOW6432Node\Valve\Steam"))
                 {
                     if (key?.GetValue("InstallPath") is string path64 && Directory.Exists(path64))
                         return path64;
                 }
 
-                // 32-bit OS fallback
                 using (RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Valve\Steam"))
                 {
                     if (key?.GetValue("InstallPath") is string path32 && Directory.Exists(path32))
                         return path32;
                 }
 
-                // Last resort: current user hive (set once Steam has run at least once)
                 using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam"))
                 {
                     if (key?.GetValue("SteamPath") is string pathCu && Directory.Exists(pathCu))
@@ -98,7 +98,7 @@ namespace ChorbyModManager.Core
             }
             catch
             {
-                // Registry access can throw on locked-down systems; treat as "not found"
+                Logger.LogError("Steam not found! Could not set Content Warning path");
             }
 
             return null;
@@ -106,37 +106,34 @@ namespace ChorbyModManager.Core
 
         private static List<string> GetLibraryFolders(string steamPath)
         {
-            var libraries = new List<string> { steamPath };
+            List<string> libs = new List<string> { steamPath };
 
             string vdfPath = Path.Combine(steamPath, "steamapps", "libraryfolders.vdf");
-            if (!File.Exists(vdfPath))
-                return libraries;
+            if (!File.Exists(vdfPath)) return libs;
 
             try
             {
                 foreach (string line in File.ReadAllLines(vdfPath))
                 {
-                    // Lines look like:   "path"        "D:\\SteamLibrary"
                     string trimmed = line.Trim();
                     if (!trimmed.StartsWith("\"path\""))
                         continue;
 
                     string[] parts = trimmed.Split('"');
-                    // parts: ["", "path", "        ", "D:\\SteamLibrary", ""]
                     if (parts.Length >= 4)
                     {
                         string rawPath = parts[3].Replace(@"\\", @"\");
-                        if (Directory.Exists(rawPath) && !libraries.Contains(rawPath))
-                            libraries.Add(rawPath);
+                        if (Directory.Exists(rawPath) && !libs.Contains(rawPath))
+                            libs.Add(rawPath);
                     }
                 }
             }
             catch
             {
-                // Malformed or unreadable VDF: fall back to just the main Steam path
+                Logger.LogError("VDF error! Falling back to default Steam path..");
             }
 
-            return libraries;
+            return libs;
         }
 
         private static string ParseInstallDirFromManifest(string manifestPath)
@@ -150,24 +147,13 @@ namespace ChorbyModManager.Core
                         continue;
 
                     string[] parts = trimmed.Split('"');
-                    // parts: ["", "installdir", "        ", "Content Warning", ""]
                     if (parts.Length >= 4)
                         return parts[3];
                 }
             }
-            catch
-            {
-                // ignore, caller falls back to the constant
-            }
+            catch { }
 
             return null;
-        }
-
-        public static bool LooksLikeGameFolder(string folderPath)
-        {
-            return !string.IsNullOrWhiteSpace(folderPath)
-                && Directory.Exists(folderPath)
-                && File.Exists(Path.Combine(folderPath, "Content Warning.exe"));
         }
     }
 

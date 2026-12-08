@@ -9,11 +9,14 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Themes/SettingButtonTheme.xaml"/>
+                <ResourceDictionary Source="/Themes/SettingToggleTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/NavButtonTheme.xaml"/>
+                <ResourceDictionary Source="/Themes/PlayButtonTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/SearchBoxTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/LibraryModTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/BrowseModTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/ScrollBarTheme.xaml"/>
+                <ResourceDictionary Source="/Themes/TextTheme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <FontFamily x:Key="LogoFont">/Assets/Fonts/#Bebas Neue Regular</FontFamily>

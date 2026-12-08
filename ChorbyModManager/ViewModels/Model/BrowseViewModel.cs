@@ -8,11 +8,14 @@ namespace ChorbyModManager.Views.Model
 {
     public class BrowseViewModel : ObservableObject
     {
+        public TextItem InfoText { get; set; }
         public ObservableCollection<ModItem> DisplayedMods { get; set; } = new ObservableCollection<ModItem>();
         public RelayCommand DownloadCommand { get; set; }
 
         public BrowseViewModel()
         {
+            InfoText = new TextItem();
+
             ModDisplayHandler.onModReadyBrowse += OnModReady;
             DownloadCommand = new RelayCommand(async o => await Download(o as ModItem));
 
@@ -23,6 +26,7 @@ namespace ChorbyModManager.Views.Model
         private void OnModReady(ModItem item)
         {
             DisplayedMods.Add(item);
+            InfoText.Contents = $"{DisplayedMods.Count} Results";
         }
 
         private async Task Download(ModItem item)

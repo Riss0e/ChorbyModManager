@@ -1,0 +1,5 @@
+Replaces the NORF guns with actual ones! (suggested to get a shop expansion mod to be able to buy them)
+
+Has keybinds, various weapon modes, and killable monsters. Or players if you're that guy.
+
+(As of writing this description there are no shop expansion mods on the manager yet, and the original required a dependency, which the manager does not support. I'll make one at some point but for now just spawn in the item or something)

@@ -1,9 +1,7 @@
 ﻿using ChorbyModManager.Core;
-using ChorbyModManager.Views.Model;
 using System;
 using System.Threading.Tasks;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 
 namespace ChorbyModManager.Views.View
 {

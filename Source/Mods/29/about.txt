@@ -1,0 +1,5 @@
+Lets you change your in-game name color! Supports gradients, custom color, or default color
+
+This name will show up colored for other players, and on various places like the bell player list, pause menu, and some mods too! (Nametags for example)
+
+More explanation on how to apply colors in the settings tab

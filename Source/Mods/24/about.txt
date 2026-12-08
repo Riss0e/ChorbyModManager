@@ -1,0 +1,3 @@
+Adds nametags above players!
+
+Color of nametag changes depending on visor color (or if you have a special nametag)

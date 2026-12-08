@@ -1,0 +1,14 @@
+Adds 6 new maps to the rotation!
+
+cw_battlefield: a familiar battlefield a certain plumber got smacked into
+cw_tunnels: a bunch of tight corridors, also features the void pit!
+cw_parking: it's like some kind of mall parking.. (gm)
+cw_islands: my wonderful creation
+cw_rig: an oil rig suspended above the endless abyss of the old world
+cw_construct: ok this one is literally gm_construct lol
+
+Unused maps:
+cw_stronghold: unfinished/scrapped map
+ :
+
+Can be force loaded in the settings!

@@ -1,0 +1,15 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:ChorbyModManager.Core.Mods">
+    <Style TargetType="{x:Type local:TextDisplay}" x:Key="TextDisplay">
+        <Style.Setters>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="local:TextDisplay">
+                        <TextBlock Text="{TemplateBinding Contents}" Foreground="#BBBBBB" FontSize="16" VerticalAlignment="Center" Margin="12"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style.Setters>
+    </Style>
+</ResourceDictionary>

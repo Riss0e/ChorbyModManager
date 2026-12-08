@@ -48,11 +48,8 @@ namespace ChorbyModManager
             Directory.Delete(Helpers.tempPath, true);
             Directory.CreateDirectory(Helpers.tempPath);
 
-            //if (Helpers.pluginPath != null) maybe add a check for Content Warning.exe around here so it does not delete random folders if it gets the wrong one
-            //{
-            //    Directory.Delete(Helpers.tempPath, true);
-            //    Directory.CreateDirectory(Helpers.tempPath);
-            //}
+            Logger.LogTime("App closed!");
+            ChorbyModManager.MainWindow.ResetPlugins();
         }
     }
 }

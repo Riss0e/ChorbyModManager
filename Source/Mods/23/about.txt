@@ -1,0 +1,5 @@
+replaces ALL emotes with upgrades! These are mainly for the players, but there's also camera and bell upgrades!
+
+Upgrades are locked to a save slot, but do carry over between saves for clients!
+
+STRONGLY SUGGESSTED TO TURN ON SHARED UPGRADES!!!
