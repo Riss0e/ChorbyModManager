@@ -5,6 +5,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -50,10 +51,12 @@ namespace ChorbyModManager
             MainViewModel.GoToAbout.Execute();
         }
 
+        private static bool isLaunching;
         private void Button_Click(object sender, RoutedEventArgs e) // PLAY
         {
-            if (Helpers.pluginPath == null || !Directory.Exists(Helpers.pluginPath)) return;
+            if (Helpers.pluginPath == null || !Directory.Exists(Helpers.pluginPath) || isLaunching) return;
 
+            isLaunching = true;
             Logger.LogTime("Launching game!");
             foreach (ModItem item in ModInfoHandler.downloadedMods.Values.Where(x => x.infoMod.isActive))
             {
@@ -65,6 +68,20 @@ namespace ChorbyModManager
                     Directory.CreateDirectory(path);
 
                 File.Copy(Path.Combine(Helpers.cachePath, id, "mod.dll"), Path.Combine(path, "mod.dll"));
+            }
+
+            int i = 0;
+            foreach (string local in Directory.GetDirectories(Helpers.localPath))
+            {
+                string dir = Path.Combine(Path.Combine(Helpers.pluginPath, $"0local_{i}"));
+                Directory.CreateDirectory(dir);
+
+                foreach (string mod in Directory.GetFiles(local, "*", SearchOption.AllDirectories))
+                {
+                    File.Copy(mod, Path.Combine(dir, Path.GetFileName(mod)));
+                }
+
+                i++;
             }
 
             try
@@ -81,6 +98,7 @@ namespace ChorbyModManager
             catch (Exception er)
             {
                 Logger.LogError($"Game failed to launch: {er}");
+                isLaunching = false;
             }
         }
 
@@ -96,6 +114,8 @@ namespace ChorbyModManager
                 if (game != null) break;
             }
 
+            isLaunching = false;
+
             if (game == null)
             {
                 Logger.LogWarning("Game did not launch!");
@@ -110,7 +130,15 @@ namespace ChorbyModManager
 
         public static void ResetPlugins()
         {
-            if (Helpers.pluginPath == null || !Directory.Exists(Helpers.pluginPath)) return;
+            if (Helpers.pluginPath == null || !Directory.Exists(Helpers.pluginPath) || Helpers.localPath == null || !Directory.Exists(Helpers.localPath)) return;
+
+            foreach (string path in Directory.GetDirectories(Helpers.pluginPath))
+            {
+                if (!char.IsDigit(path[0]) && !char.IsDigit(path[path.Length - 1]))
+                {
+                    Directory.Move(path, Path.Combine(Helpers.localPath, Path.GetFileName(path)));
+                }
+            }
 
             Directory.Delete(Helpers.pluginPath, true);
             Directory.CreateDirectory(Helpers.pluginPath);

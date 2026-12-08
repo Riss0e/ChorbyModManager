@@ -46,9 +46,9 @@ namespace ChorbyModManager.Core
             for (int i = instance.fetchedIndex; i < instance.fetchedIndex + 5; i++)
             {
                 if (fetchedModData.ContainsKey(i))
-                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], false, FetchType.Data, FetchType.Icon));
+                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], FetchType.Data, FetchType.Icon));
                 else
-                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, false, FetchType.Data, FetchType.Icon));
+                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, FetchType.Data, FetchType.Icon));
             }
                 
             instance.fetchedIndex += 5;
@@ -63,9 +63,9 @@ namespace ChorbyModManager.Core
             foreach (int i in ids)
             {
                 if (fetchedModData.ContainsKey(i))
-                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], false, FetchType.Data, FetchType.About, FetchType.Icon));
+                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], FetchType.Data, FetchType.About, FetchType.Icon));
                 else
-                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, false, FetchType.Data, FetchType.About, FetchType.Icon));
+                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, FetchType.Data, FetchType.About, FetchType.Icon));
             }
             instance.FetchModQueue();
         }
@@ -77,9 +77,9 @@ namespace ChorbyModManager.Core
             foreach (int i in ids)
             {
                 if (fetchedModData.ContainsKey(i))
-                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], false, FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Mod));
+                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Mod));
                 else
-                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, false, FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Mod));
+                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Mod));
             }
 
             instance.FetchModQueue();
@@ -98,10 +98,9 @@ namespace ChorbyModManager.Core
 
         public class Request
         {
-            public Request(ModItem mod, bool loadIcon, params FetchType[] types)
+            public Request(ModItem mod, params FetchType[] types)
             {
                 this.mod = mod;
-                load = loadIcon;
                 this.types = types;
             }
 

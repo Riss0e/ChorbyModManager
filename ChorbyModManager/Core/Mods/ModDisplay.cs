@@ -92,6 +92,14 @@ namespace ChorbyModManager.Core.Mods
             set => SetValue(AuthorProperty, value);
         }
 
+        public static readonly DependencyProperty DescProperty =
+            DependencyProperty.Register(nameof(Desc), typeof(string), typeof(ModDisplay));
+        public string Desc
+        {
+            get => (string)GetValue(DescProperty);
+            set => SetValue(DescProperty, value);
+        }
+
         public static readonly DependencyProperty ProgressProperty =
             DependencyProperty.Register(nameof(Progress), typeof(int), typeof(ModDisplay), new PropertyMetadata(0));
         public int Progress

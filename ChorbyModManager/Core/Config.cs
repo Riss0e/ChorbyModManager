@@ -38,6 +38,10 @@ namespace ChorbyModManager.Core
             if (config.GamePath != null && Directory.Exists(config.GamePath))
             {
                 Helpers.pluginPath = Path.Combine(config.GamePath, "Plugins");
+                Helpers.localPath = Path.Combine(config.GamePath, "Locals");
+
+                if (!Directory.Exists(Helpers.localPath))
+                    Directory.CreateDirectory(Helpers.localPath);
 
                 if (Directory.Exists(Helpers.pluginPath))
                 {

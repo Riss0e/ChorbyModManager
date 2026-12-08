@@ -35,7 +35,7 @@ namespace ChorbyModManager.Views.Model
 
             Logger.LogTime($"Started downloading {item.dataMod.title}");
             item.State = ModState.Loading;
-            await Fetcher.instance.FetcherMod(new Fetcher.Request(item, true, Fetcher.FetchType.Mod));
+            await Fetcher.instance.FetcherMod(new Fetcher.Request(item, Fetcher.FetchType.Mod));
             item.infoMod.isAdded = true;
             if (!ModInfoHandler.downloadedMods.ContainsKey(item.id))
                 ModInfoHandler.downloadedMods.Add(item.id, item);

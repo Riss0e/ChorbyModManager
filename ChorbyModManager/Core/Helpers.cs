@@ -18,6 +18,7 @@ namespace ChorbyModManager.Core
         public static readonly string modsFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cache", "ModInfo.json");
         public static readonly string configFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cache", "Config.json");
         public static string pluginPath;
+        public static string localPath;
 
         public static string[] modNames;
         public static void InitializeModSearch()
