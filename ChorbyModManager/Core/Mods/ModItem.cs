@@ -17,6 +17,9 @@ namespace ChorbyModManager.Core.Mods
         private string description = "Loading...";
         public string Description { get => description; set { description = value; OnPropertyChanged(); } }
 
+        private bool favorite;
+        public bool Favorite { get => favorite; set { favorite = value; OnPropertyChanged(); } }
+
         private bool info;
         public bool Info { get => info; set { info = value; OnPropertyChanged(); } }
 

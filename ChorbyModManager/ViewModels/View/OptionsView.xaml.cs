@@ -11,5 +11,10 @@ namespace ChorbyModManager.Views.View
         {
             InitializeComponent();
         }
+
+        private void Button_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            // also save moddata json when launching game just in case
+        }
     }
 }

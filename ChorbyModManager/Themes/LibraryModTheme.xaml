@@ -50,7 +50,7 @@
                                             <Button Command="{TemplateBinding Command2}" CommandParameter="{TemplateBinding CommandParameter}">
                                                 <Grid>
                                                     <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-                                                    <Image Source="/Assets/Images/favorite.png" Margin="5"/>
+                                                    <Image x:Name="FavoriteIcon" Source="/Assets/Images/favorite.png" Margin="5"/>
                                                 </Grid>
                                             </Button>
                                         </Border>
@@ -117,6 +117,10 @@
                             <Trigger Property="Enabled" Value="True">
                                 <Setter TargetName="ButtonBackground" Property="Background" Value="#55CF55"/>
                                 <Setter TargetName="ButtonToggle" Property="Text" Value="Enabled"/>
+                            </Trigger>
+
+                            <Trigger Property="Favorite" Value="True">
+                                <Setter TargetName="MainMod" Property="Background" Value="#000000"/>
                             </Trigger>
 
                             <Trigger SourceName="ButtonBackground" Property="IsMouseOver" Value="True">

@@ -85,7 +85,16 @@ namespace ChorbyModManager.Views.Model
 
             if (item.Info)
             {
+                string pTo = Path.Combine(Helpers.tempPath, item.id.ToString(), "about.txt");
+                string pFrom = Path.Combine(Helpers.cachePath, item.id.ToString(), "about.txt");
+
+                item.Favorite = item.infoMod.isLiked;
                 item.infoMod.isLiked = !item.infoMod.isLiked;
+
+                if (item.Favorite && File.Exists(pTo))
+                    File.Copy(pTo, pFrom);
+                else if (!item.Favorite && File.Exists(pFrom))
+                    File.Delete(pFrom);
             }
             else
             {

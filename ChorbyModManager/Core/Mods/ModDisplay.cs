@@ -99,6 +99,14 @@ namespace ChorbyModManager.Core.Mods
             set => SetValue(AuthorProperty, value);
         }
 
+        public static readonly DependencyProperty FavoriteProperty =
+            DependencyProperty.Register(nameof(Favorite), typeof(bool), typeof(ModDisplay));
+        public bool Favorite
+        {
+            get => (bool)GetValue(FavoriteProperty);
+            set => SetValue(FavoriteProperty, value);
+        }
+
         public static readonly DependencyProperty InfoProperty =
             DependencyProperty.Register(nameof(Info), typeof(bool), typeof(ModDisplay));
         public bool Info
