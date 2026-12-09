@@ -13,7 +13,12 @@ namespace ChorbyModManager.Core.Mods
         public AuthorData dataAuthor { get; set; } = new AuthorData();
 
         public ImageSource dataIcon { get; set; }
-        public string dataDescription { get; set; }
+
+        private string description = "Loading...";
+        public string Description { get => description; set { description = value; OnPropertyChanged(); } }
+
+        private bool info;
+        public bool Info { get => info; set { info = value; OnPropertyChanged(); } }
 
         private bool enabled;
         public bool Enabled { get => enabled; set { enabled = value; OnPropertyChanged(); } }
@@ -23,5 +28,10 @@ namespace ChorbyModManager.Core.Mods
 
         private int progress;
         public int Progress { get => progress; set { progress = value; OnPropertyChanged(); } }
+
+        internal void PageSwitched()
+        {
+            Info = false;
+        }
     }
 }

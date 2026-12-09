@@ -5,6 +5,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Threading.Tasks;
+using System.Windows;
 
 namespace ChorbyModManager.Views.Model
 {
@@ -13,10 +16,13 @@ namespace ChorbyModManager.Views.Model
         public TextItem InfoText { get; set; }
         public ObservableCollection<ModItem> DisplayedMods { get; set; } = new ObservableCollection<ModItem>();
         public RelayCommand ToggleCommand { get; set; }
-        public RelayCommand RemoveCommand { get; set; }
+        public RelayCommand InfoCommand { get; set; }
+        public RelayCommand RemoveCommand { get; set; } // likes if info menu is open
 
         public int activeMods;
         public event Action UpdateMainProperties;
+
+        ModItem lastInteractedInfo;
 
         public LibraryViewModel()
         {
@@ -24,7 +30,8 @@ namespace ChorbyModManager.Views.Model
 
             ModDisplayHandler.onModReadyLibrary += OnModReady;
             ToggleCommand = new RelayCommand(o => Toggle(o as ModItem));
-            RemoveCommand = new RelayCommand(o => Remove(o as ModItem));
+            InfoCommand = new RelayCommand(async o => await Info(o as ModItem));
+            RemoveCommand = new RelayCommand(o => RemoveOrLike(o as ModItem));
 
             ModInfoHandler.Initializer();
         }
@@ -56,18 +63,41 @@ namespace ChorbyModManager.Views.Model
             UpdateMainProperties?.Invoke();
         }
 
-        private void Remove(ModItem item)
+        private async Task Info(ModItem item)
+        {
+            if (lastInteractedInfo != item && lastInteractedInfo != null)
+                lastInteractedInfo.Info = false;
+
+            item.Info = !item.Info;
+
+            if (item.Description == "Loading...")
+            {
+                await Fetcher.instance.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
+            }
+
+            if (item.Info)
+                lastInteractedInfo = item;
+        }
+
+        private void RemoveOrLike(ModItem item)
         {
             if (!item.infoMod.isAdded) return;
 
-            Directory.Delete(Path.Combine(Helpers.cachePath, item.id.ToString()), true);
-            item.infoMod.isAdded = false;
-            item.infoMod.isActive = false;
-            if (!item.infoMod.isLiked && ModInfoHandler.downloadedMods.ContainsKey(item.id))
-                ModInfoHandler.downloadedMods.Remove(item.id);
-            item.State = ModState.None;
+            if (item.Info)
+            {
+                item.infoMod.isLiked = !item.infoMod.isLiked;
+            }
+            else
+            {
+                Directory.Delete(Path.Combine(Helpers.cachePath, item.id.ToString()), true);
+                item.infoMod.isAdded = false;
+                item.infoMod.isActive = false;
+                if (!item.infoMod.isLiked && ModInfoHandler.downloadedMods.ContainsKey(item.id))
+                    ModInfoHandler.downloadedMods.Remove(item.id);
+                item.State = ModState.None;
 
-            ModDisplayHandler.TryRemoveModLibrary(item);
+                ModDisplayHandler.TryRemoveModLibrary(item);
+            }
         }
     }
 }

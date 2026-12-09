@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ChorbyModManager.Views.Model;
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,6 +20,8 @@ namespace ChorbyModManager.Core.Mods
         {
             if (!displayedModsBrowse.Contains(mod.id))
             {
+                MainViewModel.OnPageSwitch += mod.PageSwitched;
+
                 if (mod.infoMod.isAdded)
                 {
                     mod.State = ModState.Installed;
@@ -39,6 +42,8 @@ namespace ChorbyModManager.Core.Mods
         {
             if (!displayedModsLibrary.Contains(mod.id) && (mod.infoMod.isAdded || mod.infoMod.isLiked))
             {
+                MainViewModel.OnPageSwitch += mod.PageSwitched;
+
                 mod.Enabled = mod.infoMod.isActive;
                 displayedModsLibrary.Add(mod.id);
 
@@ -52,6 +57,8 @@ namespace ChorbyModManager.Core.Mods
             mod.Enabled = false;
             if (!mod.infoMod.isLiked && displayedModsLibrary.Contains(mod.id))
             {
+                MainViewModel.OnPageSwitch -= mod.PageSwitched;
+
                 displayedModsLibrary.Remove(mod.id);
 
                 Logger.Log($"Removing mod Library: {mod.id}");
@@ -92,6 +99,14 @@ namespace ChorbyModManager.Core.Mods
             set => SetValue(AuthorProperty, value);
         }
 
+        public static readonly DependencyProperty InfoProperty =
+            DependencyProperty.Register(nameof(Info), typeof(bool), typeof(ModDisplay));
+        public bool Info
+        {
+            get => (bool)GetValue(InfoProperty);
+            set => SetValue(InfoProperty, value);
+        }
+
         public static readonly DependencyProperty DescProperty =
             DependencyProperty.Register(nameof(Desc), typeof(string), typeof(ModDisplay));
         public string Desc
@@ -109,10 +124,10 @@ namespace ChorbyModManager.Core.Mods
         }
 
         public static readonly DependencyProperty EnabledProperty =
-            DependencyProperty.Register(nameof(Enabled), typeof(int), typeof(ModDisplay));
-        public int Enabled
+            DependencyProperty.Register(nameof(Enabled), typeof(bool), typeof(ModDisplay));
+        public bool Enabled
         {
-            get => (int)GetValue(EnabledProperty);
+            get => (bool)GetValue(EnabledProperty);
             set => SetValue(EnabledProperty, value);
         }
 

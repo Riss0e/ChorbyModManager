@@ -45,8 +45,10 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}"
+                                            Info="{Binding Info}" Desc="{Binding Description}"
                                             Enabled="{Binding Enabled}"
                                             Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            Command1="{Binding DataContext.InfoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             Command2="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
                                             Style="{StaticResource LibraryModTheme}"/>
                     </DataTemplate>

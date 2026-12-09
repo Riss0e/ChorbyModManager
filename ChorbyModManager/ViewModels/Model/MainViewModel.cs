@@ -1,4 +1,5 @@
 ﻿using ChorbyModManager.Core;
+using System;
 
 namespace ChorbyModManager.Views.Model
 {
@@ -15,6 +16,8 @@ namespace ChorbyModManager.Views.Model
         public static BrowseViewModel browseVM;
         public static OptionsViewModel optionsVM;
         public static AboutViewModel aboutVM;
+
+        public static event Action OnPageSwitch;
 
         private object _currentView;
 
@@ -40,10 +43,10 @@ namespace ChorbyModManager.Views.Model
             libraryVM.UpdateMainProperties += UpdatePlayButton;
             UpdatePlayButton();
 
-            GoToLibrary = new RelayCommand(o => { CurrentView = libraryVM; });
-            GoToBrowse = new RelayCommand(o => { CurrentView = browseVM; });
-            GoToOptions = new RelayCommand(o => { CurrentView = optionsVM; });
-            GoToAbout = new RelayCommand(o => { CurrentView = aboutVM; });
+            GoToLibrary = new RelayCommand(o => { if (CurrentView != libraryVM) { CurrentView = libraryVM; OnPageSwitch?.Invoke(); } });
+            GoToBrowse = new RelayCommand(o => { if (CurrentView != browseVM) { CurrentView = browseVM; OnPageSwitch?.Invoke(); } });
+            GoToOptions = new RelayCommand(o => { if (CurrentView != optionsVM) { CurrentView = optionsVM; OnPageSwitch?.Invoke(); } });
+            GoToAbout = new RelayCommand(o => { if (CurrentView != aboutVM) { CurrentView = aboutVM; OnPageSwitch?.Invoke(); } });
 
             CurrentView = libraryVM;
         }

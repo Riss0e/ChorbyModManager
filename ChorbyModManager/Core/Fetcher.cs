@@ -46,45 +46,14 @@ namespace ChorbyModManager.Core
             for (int i = instance.fetchedIndex; i < instance.fetchedIndex + 5; i++)
             {
                 if (fetchedModData.ContainsKey(i))
-                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], FetchType.Data, FetchType.Icon));
+                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], false, FetchType.Data, FetchType.Icon));
                 else
-                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, FetchType.Data, FetchType.Icon));
+                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, false, FetchType.Data, FetchType.Icon));
             }
                 
             instance.fetchedIndex += 5;
             instance.FetchModQueue();
         }
-
-        // UNUSED STILL
-        public static void FetchBatchLike(params int[] ids)
-        {
-            if (instance == null) return;
-
-            foreach (int i in ids)
-            {
-                if (fetchedModData.ContainsKey(i))
-                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], FetchType.Data, FetchType.About, FetchType.Icon));
-                else
-                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, FetchType.Data, FetchType.About, FetchType.Icon));
-            }
-            instance.FetchModQueue();
-        }
-
-        public static void FetchBatchFull(params int[] ids)
-        {
-            if (instance == null) return;
-
-            foreach (int i in ids)
-            {
-                if (fetchedModData.ContainsKey(i))
-                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Mod));
-                else
-                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, FetchType.Data, FetchType.About, FetchType.Icon, FetchType.Mod));
-            }
-
-            instance.FetchModQueue();
-        }
-        // UNUSED ENDS HERE
 
         private async void FetchModQueue()
         {
@@ -98,9 +67,10 @@ namespace ChorbyModManager.Core
 
         public class Request
         {
-            public Request(ModItem mod, params FetchType[] types)
+            public Request(ModItem mod, bool loadAnim, params FetchType[] types)
             {
                 this.mod = mod;
+                load = loadAnim;
                 this.types = types;
             }
 
@@ -115,6 +85,29 @@ namespace ChorbyModManager.Core
             {
                 Logger.LogWarning("Mod id out of range!");
                 fetchedAll = true;
+                return;
+            }
+
+            if (request.types[0] == FetchType.About && request.types.Length == 1)
+            {
+                string about = request.mod.id.ToString();
+
+                string tempDesc = Path.Combine(Helpers.tempPath, about);
+                if (!Directory.Exists(tempDesc))
+                {
+                    Directory.CreateDirectory(tempDesc);
+                }
+                tempDesc = Path.Combine(tempDesc, "about.txt");
+
+                if (!File.Exists(tempDesc))
+                {
+                    string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, about, "about.txt"));
+
+                    File.WriteAllText(tempDesc, content);
+                    Logger.Log($"Description fetched");
+                }
+
+                LoadData(request.mod, FetchType.About);
                 return;
             }
 
@@ -222,7 +215,7 @@ namespace ChorbyModManager.Core
                     switch (type)
                     {
                         case FetchType.Data: mod.dataMod = JsonSerializer.Deserialize<ModData>(File.ReadAllText(path)); break;
-                        case FetchType.About: mod.dataDescription = File.ReadAllText(path); break;
+                        case FetchType.About: mod.Description = File.ReadAllText(path); break;
                         case FetchType.Icon: mod.dataIcon = LoadIcon(path); break;
                     }
                 }

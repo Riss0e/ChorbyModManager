@@ -16,57 +16,105 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="local:ModDisplay">
-                        <Border Background="#555555" CornerRadius="8" Margin="4" Padding="6">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="70*"/>
-                                    <RowDefinition Height="8*"/>
-                                    <RowDefinition Height="8*"/>
-                                    <RowDefinition Height="14*"/>
-                                </Grid.RowDefinitions>
+                        <Grid>
+                            <Border x:Name="InfoMod" Background="#434343" CornerRadius="8" Margin="4" Padding="6" Visibility="Collapsed"> <!--INFO-->
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="8*"/>
+                                        <RowDefinition Height="78*"/>
+                                        <RowDefinition Height="14*"/>
+                                    </Grid.RowDefinitions>
 
-                                <Image Source="{TemplateBinding Icon}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
-                                <TextBlock Grid.Row="1" Text="{TemplateBinding Title}" VerticalAlignment="Center" FontSize="20" TextTrimming="WordEllipsis" Foreground="#C5C5C5"/>
-                                <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="16" Foreground="#AEAEAE"/>
-                                <Grid Grid.Row="3" Margin="2">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="55*"/>
-                                        <ColumnDefinition Width="20*"/>
-                                        <ColumnDefinition Width="20*"/>
-                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{TemplateBinding Title}" TextAlignment="Center" FontSize="18" TextTrimming="WordEllipsis" Foreground="#C5C5C5"/>
+                                    <TextBlock Grid.Row="1" Foreground="#AEAEAE" Text="{TemplateBinding Desc}" FontSize="14" TextWrapping="WrapWithOverflow" TextTrimming="WordEllipsis"/>
 
-                                    <Border x:Name="ButtonBackground" CornerRadius="4" Background="#CF5555" Margin="0,0,5,0" Opacity="0.85">
-                                        <Button Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}">
-                                            <Grid>
-                                                <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-                                                <TextBlock x:Name="ButtonToggle" Text="Disabled" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource LogoFont}"/>
-                                            </Grid>
-                                        </Button>
-                                    </Border>
+                                    <Grid Grid.Row="3" Margin="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55*"/>
+                                            <ColumnDefinition Width="20*"/>
+                                            <ColumnDefinition Width="20*"/>
+                                        </Grid.ColumnDefinitions>
 
-                                    <Border x:Name="ButtonInfo" Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Center" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.85">
-                                        <Button Command="{TemplateBinding Command1}" CommandParameter="{TemplateBinding CommandParameter}">
-                                            <Grid>
-                                                <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-                                                <Image Source="/Assets/Images/info.png" Margin="5"/>
-                                            </Grid>
-                                        </Button>
-                                    </Border>
+                                        <TextBlock Text="Author here"></TextBlock>
 
-                                    <Border x:Name="ButtonRemove" Grid.Column="2" CornerRadius="4" Background="#B12A2A" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.85">
-                                        <Button Command="{TemplateBinding Command2}" CommandParameter="{TemplateBinding CommandParameter}">
-                                            <Grid>
-                                                <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-                                                <Image Source="/Assets/Images/remove.png" Margin="5"/>
-                                            </Grid>
-                                        </Button>
-                                    </Border>
+                                        <Border x:Name="ButtonInfo2" Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Center" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.85">
+                                            <Button Command="{TemplateBinding Command1}" CommandParameter="{TemplateBinding CommandParameter}">
+                                                <Grid>
+                                                    <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                                    <Image Source="/Assets/Images/info.png" Margin="5"/>
+                                                </Grid>
+                                            </Button>
+                                        </Border>
+
+                                        <Border x:Name="ButtonFavorite" Grid.Column="2" CornerRadius="4" Background="#5050CC" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.85">
+                                            <Button Command="{TemplateBinding Command2}" CommandParameter="{TemplateBinding CommandParameter}">
+                                                <Grid>
+                                                    <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                                    <Image Source="/Assets/Images/favorite.png" Margin="5"/>
+                                                </Grid>
+                                            </Button>
+                                        </Border>
+                                    </Grid>
                                 </Grid>
-                            </Grid>
-                        </Border>
+                            </Border>
 
+                            <Border x:Name="MainMod" Background="#555555" CornerRadius="8" Margin="4" Padding="6"> <!--MAIN-->
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="70*"/>
+                                        <RowDefinition Height="8*"/>
+                                        <RowDefinition Height="8*"/>
+                                        <RowDefinition Height="14*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Image Source="{TemplateBinding Icon}" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="1" Text="{TemplateBinding Title}" VerticalAlignment="Center" FontSize="20" TextTrimming="WordEllipsis" Foreground="#C5C5C5"/>
+                                    <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="16" Foreground="#AEAEAE"/>
+                                    <Grid Grid.Row="3" Margin="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="55*"/>
+                                            <ColumnDefinition Width="20*"/>
+                                            <ColumnDefinition Width="20*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border x:Name="ButtonBackground" CornerRadius="4" Background="#CF5555" Margin="0,0,5,0" Opacity="0.85">
+                                            <Button Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}">
+                                                <Grid>
+                                                    <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                                    <TextBlock x:Name="ButtonToggle" Text="Disabled" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource LogoFont}"/>
+                                                </Grid>
+                                            </Button>
+                                        </Border>
+
+                                        <Border x:Name="ButtonInfo" Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Center" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.85">
+                                            <Button Command="{TemplateBinding Command1}" CommandParameter="{TemplateBinding CommandParameter}">
+                                                <Grid>
+                                                    <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                                    <Image Source="/Assets/Images/info.png" Margin="5"/>
+                                                </Grid>
+                                            </Button>
+                                        </Border>
+
+                                        <Border x:Name="ButtonRemove" Grid.Column="2" CornerRadius="4" Background="#B12A2A" HorizontalAlignment="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.85">
+                                            <Button Command="{TemplateBinding Command2}" CommandParameter="{TemplateBinding CommandParameter}">
+                                                <Grid>
+                                                    <TextBlock HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                                    <Image Source="/Assets/Images/remove.png" Margin="5"/>
+                                                </Grid>
+                                            </Button>
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        
                         <ControlTemplate.Triggers>
-                            <Trigger Property="Enabled" Value="1">
+                            <Trigger Property="Info" Value="True">
+                                <Setter TargetName="InfoMod" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="MainMod" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                            
+                            <Trigger Property="Enabled" Value="True">
                                 <Setter TargetName="ButtonBackground" Property="Background" Value="#55CF55"/>
                                 <Setter TargetName="ButtonToggle" Property="Text" Value="Enabled"/>
                             </Trigger>
@@ -77,8 +125,14 @@
                             <Trigger SourceName="ButtonInfo" Property="IsMouseOver" Value="True">
                                 <Setter TargetName="ButtonInfo" Property="Opacity" Value="1"/>
                             </Trigger>
+                            <Trigger SourceName="ButtonInfo2" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonInfo2" Property="Opacity" Value="1"/>
+                            </Trigger>
                             <Trigger SourceName="ButtonRemove" Property="IsMouseOver" Value="True">
                                 <Setter TargetName="ButtonRemove" Property="Opacity" Value="1"/>
+                            </Trigger>
+                            <Trigger SourceName="ButtonFavorite" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonFavorite" Property="Opacity" Value="1"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
