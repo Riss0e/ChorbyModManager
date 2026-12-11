@@ -15,7 +15,12 @@ namespace ChorbyModManager.Core.Mods
             if (File.Exists(Helpers.modsFile))
             {
                 string data = File.ReadAllText(Helpers.modsFile);
-                ModInfo[] check = JsonSerializer.Deserialize<ModInfo[]>(data);
+                ModInfo[] check = null;
+                try
+                {
+                    check = JsonSerializer.Deserialize<ModInfo[]>(data);
+                }
+                catch { }
                 if (check != null)
                 {
                     foreach (ModInfo info in check)
@@ -36,22 +41,20 @@ namespace ChorbyModManager.Core.Mods
                         {
                             string path = Path.Combine(Helpers.cachePath, item.id.ToString());
 
-                            if (info.isAdded)
+                            if (info.isAdded || info.isLiked)
                             {
                                 item.dataMod = JsonSerializer.Deserialize<ModData>(File.ReadAllText(Path.Combine(path, "data.json")));
                                 item.dataIcon = Fetcher.LoadIcon(Path.Combine(path, "icon.png"));
 
-                                Helpers.CopyMod(item, Path.Combine(Helpers.cachePath, Helpers.tempPath, item.id.ToString()), Path.Combine(Helpers.tempPath, item.id.ToString()));
+                                string desc = Path.Combine(path, "about.txt");
+                                if (File.Exists(desc))
+                                    item.Description = File.ReadAllText(desc);
+
+                                downloadedMods.Add(item.id, item);
                             }
 
-                            if (info.isLiked)
-                            {
-                                File.Copy(Path.Combine(Helpers.cachePath, item.id.ToString(), "about.txt"), Path.Combine(Helpers.tempPath, item.id.ToString(), "about.txt"));
+                            Helpers.CopyMod(item, Path.Combine(Helpers.cachePath, item.id.ToString()), Path.Combine(Helpers.tempPath, item.id.ToString()), item.infoMod.isLiked);
 
-                                item.Favorite = true;
-                            }
-
-                            downloadedMods.Add(item.id, item);
                             ModDisplayHandler.TryDisplayModLibrary(item);
                         }
                         catch
@@ -79,8 +82,12 @@ namespace ChorbyModManager.Core.Mods
                         }
                     }
                 }
+                else
+                {
+                    File.WriteAllText(Helpers.modsFile, "[]");
+                }
 
-                if (downloadedMods.Count < check.Length)
+                if (check == null || downloadedMods.Count < check.Length)
                 {
                     Save();
                 }

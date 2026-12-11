@@ -1,23 +1,21 @@
 ﻿using ChorbyModManager.Core;
 using ChorbyModManager.Core.Mods;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using System.Windows;
 
 namespace ChorbyModManager.Views.Model
 {
     public class LibraryViewModel : ObservableObject
     {
         public TextItem InfoText { get; set; }
+        public ObservableCollection<ModItem> DisplayedModsLiked { get; set; } = new ObservableCollection<ModItem>();
         public ObservableCollection<ModItem> DisplayedMods { get; set; } = new ObservableCollection<ModItem>();
         public RelayCommand ToggleCommand { get; set; }
         public RelayCommand InfoCommand { get; set; }
-        public RelayCommand RemoveCommand { get; set; } // likes if info menu is open
+        public RelayCommand RemoveLikeCommand { get; set; }
 
         public int activeMods;
         public event Action UpdateMainProperties;
@@ -30,18 +28,26 @@ namespace ChorbyModManager.Views.Model
 
             ModDisplayHandler.onModReadyLibrary += OnModReady;
             ToggleCommand = new RelayCommand(o => Toggle(o as ModItem));
-            InfoCommand = new RelayCommand(async o => await Info(o as ModItem));
-            RemoveCommand = new RelayCommand(o => RemoveOrLike(o as ModItem));
+            InfoCommand = new RelayCommand(o => Info(o as ModItem));
+            RemoveLikeCommand = new RelayCommand(o => RemoveOrLike(o as ModItem));
 
             ModInfoHandler.Initializer();
         }
 
         private void OnModReady(ModItem item)
         {
-            if (item.infoMod.isAdded)
-                DisplayedMods.Add(item);
-            else
+            if (!item.infoMod.isAdded) return;
+
+            if (item.infoMod.isLiked)
+            {
                 DisplayedMods.Remove(item);
+                DisplayedModsLiked.Add(item);
+            }
+            else
+            {
+                DisplayedModsLiked.Remove(item);
+                DisplayedMods.Add(item);
+            }
 
             UpdateInfo();
         }
@@ -56,57 +62,91 @@ namespace ChorbyModManager.Views.Model
 
         private void UpdateInfo()
         {
-            activeMods = DisplayedMods.Count(x => x.infoMod.isActive);
+            activeMods = DisplayedMods.Count(x => x.infoMod.isActive) + DisplayedModsLiked.Count(x => x.infoMod.isActive);
 
             InfoText.Contents = $"{activeMods}/{DisplayedMods.Count} Enabled";
 
             UpdateMainProperties?.Invoke();
         }
 
-        private async Task Info(ModItem item)
+        private void Info(ModItem item)
         {
-            if (lastInteractedInfo != item && lastInteractedInfo != null)
+            if (lastInteractedInfo != null && lastInteractedInfo != item)
                 lastInteractedInfo.Info = false;
 
             item.Info = !item.Info;
 
-            if (item.Description == "Loading...")
-            {
-                await Fetcher.instance.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
-            }
-
             if (item.Info)
                 lastInteractedInfo = item;
+
+            if (item.Description == "Loading...")
+            {
+                _ = Fetcher.instance.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
+            }
         }
 
         private void RemoveOrLike(ModItem item)
         {
-            if (!item.infoMod.isAdded) return;
-
             if (item.Info)
             {
-                string pTo = Path.Combine(Helpers.tempPath, item.id.ToString(), "about.txt");
-                string pFrom = Path.Combine(Helpers.cachePath, item.id.ToString(), "about.txt");
-
-                item.Favorite = item.infoMod.isLiked;
                 item.infoMod.isLiked = !item.infoMod.isLiked;
+                item.Favorite = item.infoMod.isLiked;
 
-                if (item.Favorite && File.Exists(pTo))
-                    File.Copy(pTo, pFrom);
-                else if (!item.Favorite && File.Exists(pFrom))
-                    File.Delete(pFrom);
+                if (item.Favorite)
+                {
+                    DisplayedMods.Remove(item);
+                    DisplayedModsLiked.Add(item);
+                }
+                else
+                {
+                    DisplayedModsLiked.Remove(item);
+                    DisplayedMods.Add(item);
+                }
+
+                string pathFrom = Path.Combine(Helpers.tempPath, item.id.ToString(), "about.txt");
+
+                if (File.Exists(pathFrom))
+                {
+                    AddDescription(item, pathFrom);
+                }
+                else
+                {
+                    _ = DelayAddDescription(item, pathFrom);
+                }
+
+                ModDisplayHandler.RefreshMod(item, true);
             }
             else
             {
-                Directory.Delete(Path.Combine(Helpers.cachePath, item.id.ToString()), true);
                 item.infoMod.isAdded = false;
                 item.infoMod.isActive = false;
-                if (!item.infoMod.isLiked && ModInfoHandler.downloadedMods.ContainsKey(item.id))
-                    ModInfoHandler.downloadedMods.Remove(item.id);
+                if (item.Favorite || ModInfoHandler.downloadedMods.ContainsKey(item.id))
+                {
+                    File.Delete(Path.Combine(Helpers.cachePath, item.id.ToString(), "mod.dll"));
+                }
+                else Directory.Delete(Path.Combine(Helpers.cachePath, item.id.ToString()), true);
+                ModInfoHandler.downloadedMods.Remove(item.id);
                 item.State = ModState.None;
 
                 ModDisplayHandler.TryRemoveModLibrary(item);
             }
+        }
+
+        private async Task DelayAddDescription(ModItem item, string source)
+        {
+            await Fetcher.instance.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
+
+            AddDescription(item, source);
+        }
+
+        private void AddDescription(ModItem item, string source)
+        {
+            string pathTo = Path.Combine(Helpers.cachePath, item.id.ToString(), "about.txt");
+
+            if (item.Favorite && File.Exists(source))
+                File.Copy(source, pathTo);
+            else if (!item.Favorite && File.Exists(pathTo))
+                File.Delete(pathTo);
         }
     }
 }

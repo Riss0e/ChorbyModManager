@@ -17,7 +17,7 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBox Text="" DataContext="Game path not set!" Margin="12,0" Style="{StaticResource SearchBoxTheme}" FontSize="18" Foreground="#EEEEEE" CaretBrush="#EEEEEE"/>
-                <Button Content="Find" Margin="12,0" Grid.Column="1" Style="{StaticResource SettingButtonTheme}" Click="Button_Click"/>
+                <Button Content="Find" Grid.Column="1" Style="{StaticResource SettingButtonTheme}" Click="Button_Click" Height="42" VerticalAlignment="Top"/>
             </Grid>
             <TextBlock Text="Explorer" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
             <StackPanel Orientation="Horizontal" Height="42">

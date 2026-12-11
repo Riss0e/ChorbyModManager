@@ -34,7 +34,7 @@ namespace ChorbyModManager.Core
             }
         }
 
-        public static void CopyMod(ModItem mod, string pathFrom, string pathTo)
+        public static void CopyMod(ModItem mod, string pathFrom, string pathTo, bool copyDesc = false)
         {
             if (Directory.Exists(pathFrom) && !Directory.Exists(pathTo))
             {
@@ -44,11 +44,8 @@ namespace ChorbyModManager.Core
                 List<string> temp = Fetcher.fetchStrings.ToList();
                 foreach (string path in Directory.GetFiles(pathFrom))
                 {
-                    File.Copy(path, Path.Combine(pathTo, Path.GetFileName(path)));
-
-                    Fetcher.FetchType fetchType = (Fetcher.FetchType)temp.IndexOf(Path.GetFileName(path));
-                    if (fetchType != Fetcher.FetchType.Mod)
-                        load.Add(fetchType);
+                    if (copyDesc || Path.GetFileName(path) != "about.txt")
+                        File.Copy(path, Path.Combine(pathTo, Path.GetFileName(path)));
                 }
             }
         }

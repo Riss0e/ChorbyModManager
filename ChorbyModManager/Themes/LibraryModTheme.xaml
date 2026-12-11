@@ -17,7 +17,8 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="local:ModDisplay">
                         <Grid>
-                            <Border x:Name="InfoMod" Background="#434343" CornerRadius="8" Margin="4" Padding="6" Visibility="Collapsed"> <!--INFO-->
+                            <Border x:Name="InfoMod" Background="#434343" CornerRadius="8" Margin="4" Padding="6" Visibility="Collapsed">
+                                <!--INFO-->
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="8*"/>
@@ -30,7 +31,7 @@
 
                                     <Grid Grid.Row="3" Margin="2">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="55*"/>
+                                            <ColumnDefinition Width="60*"/>
                                             <ColumnDefinition Width="20*"/>
                                             <ColumnDefinition Width="20*"/>
                                         </Grid.ColumnDefinitions>
@@ -58,7 +59,8 @@
                                 </Grid>
                             </Border>
 
-                            <Border x:Name="MainMod" Background="#555555" CornerRadius="8" Margin="4" Padding="6"> <!--MAIN-->
+                            <Border x:Name="MainMod" Background="#565656" CornerRadius="8" Margin="4" Padding="6">
+                                <!--MAIN-->
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="70*"/>
@@ -72,7 +74,7 @@
                                     <TextBlock Grid.Row="2" Text="{TemplateBinding Author}" VerticalAlignment="Center" FontSize="16" Foreground="#AEAEAE"/>
                                     <Grid Grid.Row="3" Margin="2">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="55*"/>
+                                            <ColumnDefinition Width="60*"/>
                                             <ColumnDefinition Width="20*"/>
                                             <ColumnDefinition Width="20*"/>
                                         </Grid.ColumnDefinitions>
@@ -107,20 +109,19 @@
                                 </Grid>
                             </Border>
                         </Grid>
-                        
+
                         <ControlTemplate.Triggers>
-                            <Trigger Property="Info" Value="True">
-                                <Setter TargetName="InfoMod" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="MainMod" Property="Visibility" Value="Collapsed"/>
-                            </Trigger>
-                            
                             <Trigger Property="Enabled" Value="True">
                                 <Setter TargetName="ButtonBackground" Property="Background" Value="#55CF55"/>
                                 <Setter TargetName="ButtonToggle" Property="Text" Value="Enabled"/>
                             </Trigger>
-
+                            <Trigger Property="Info" Value="True">
+                                <Setter TargetName="InfoMod" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="MainMod" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
                             <Trigger Property="Favorite" Value="True">
-                                <Setter TargetName="MainMod" Property="Background" Value="#000000"/>
+                                <Setter TargetName="MainMod" Property="Background" Value="#333377"/>
+                                <Setter TargetName="FavoriteIcon" Property="Source" Value="/Assets/Images/favoriteOn.png"/>
                             </Trigger>
 
                             <Trigger SourceName="ButtonBackground" Property="IsMouseOver" Value="True">

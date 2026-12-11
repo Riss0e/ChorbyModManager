@@ -36,24 +36,44 @@
         </Grid>
 
         <ScrollViewer Style="{StaticResource ScrollBarTheme}" Grid.Row="1" Margin="0,10,16,-12">
-            <ItemsControl ItemsSource="{Binding DisplayedMods}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel Orientation="Horizontal" ItemWidth="260" ItemHeight="360"/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}"
-                                            Info="{Binding Info}" Desc="{Binding Description}"
-                                            Enabled="{Binding Enabled}"
-                                            Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                            Command1="{Binding DataContext.InfoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                            Command2="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
-                                            Style="{StaticResource LibraryModTheme}"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <StackPanel>
+                <ItemsControl ItemsSource="{Binding DisplayedModsLiked}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" ItemWidth="260" ItemHeight="360"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}"
+                                Info="{Binding Info}" Desc="{Binding Description}"
+                                Enabled="{Binding Enabled}" Favorite="{Binding Favorite}"
+                                Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                Command1="{Binding DataContext.InfoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                Command2="{Binding DataContext.RemoveLikeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
+                                Style="{StaticResource LibraryModTheme}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding DisplayedMods}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" ItemWidth="260" ItemHeight="360"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}"
+                                Info="{Binding Info}" Desc="{Binding Description}"
+                                Enabled="{Binding Enabled}" Favorite="{Binding Favorite}"
+                                Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                Command1="{Binding DataContext.InfoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                Command2="{Binding DataContext.RemoveLikeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
+                                Style="{StaticResource LibraryModTheme}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
         </ScrollViewer>
     </Grid>
 </UserControl>

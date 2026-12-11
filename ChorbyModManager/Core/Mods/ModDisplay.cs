@@ -23,13 +23,10 @@ namespace ChorbyModManager.Core.Mods
                 MainViewModel.OnPageSwitch += mod.PageSwitched;
 
                 if (mod.infoMod.isAdded)
-                {
                     mod.State = ModState.Installed;
-                }
                 else
-                {
                     mod.State = ModState.None;
-                }
+                mod.Favorite = mod.infoMod.isLiked;
 
                 displayedModsBrowse.Add(mod.id);
 
@@ -40,12 +37,14 @@ namespace ChorbyModManager.Core.Mods
 
         public static void TryDisplayModLibrary(ModItem mod)
         {
-            if (!displayedModsLibrary.Contains(mod.id) && (mod.infoMod.isAdded || mod.infoMod.isLiked))
+            if (mod.infoMod.isAdded || mod.infoMod.isLiked)
             {
-                MainViewModel.OnPageSwitch += mod.PageSwitched;
-
                 mod.Enabled = mod.infoMod.isActive;
+                mod.Favorite = mod.infoMod.isLiked;
+
                 displayedModsLibrary.Add(mod.id);
+
+                MainViewModel.OnPageSwitch += mod.PageSwitched;
 
                 Logger.Log($"Displaying mod Library: {mod.id}");
                 onModReadyLibrary?.Invoke(mod);
@@ -55,15 +54,23 @@ namespace ChorbyModManager.Core.Mods
         public static void TryRemoveModLibrary(ModItem mod)
         {
             mod.Enabled = false;
-            if (!mod.infoMod.isLiked && displayedModsLibrary.Contains(mod.id))
+            if (displayedModsLibrary.Contains(mod.id))
             {
-                MainViewModel.OnPageSwitch -= mod.PageSwitched;
-
                 displayedModsLibrary.Remove(mod.id);
+
+                MainViewModel.OnPageSwitch -= mod.PageSwitched;
 
                 Logger.Log($"Removing mod Library: {mod.id}");
                 onModReadyLibrary?.Invoke(mod);
             }
+        }
+
+        internal static void RefreshMod(ModItem mod, bool browser)
+        {
+            if (browser)
+                onModReadyBrowse?.Invoke(mod);
+            else
+                onModReadyLibrary?.Invoke(mod);
         }
     }
 
