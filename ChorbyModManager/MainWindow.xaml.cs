@@ -78,10 +78,17 @@ namespace ChorbyModManager
                 string dir = Path.Combine(Path.Combine(Helpers.pluginPath, $"0local_{i}"));
                 Directory.CreateDirectory(dir);
 
+                //if (local.EndsWith("_BEPINEX")) // temp contentloader code for loading bepinex mods. will be implemented for downloadable items too eventually without content loader (built-in)
+                //{
+                //    RecursivePath(local, dir);
+                //}
+                //else
+                //{ did not work at all
                 foreach (string mod in Directory.GetFiles(local, "*", SearchOption.AllDirectories))
                 {
                     File.Copy(mod, Path.Combine(dir, Path.GetFileName(mod)));
                 }
+                //}
 
                 i++;
             }
@@ -103,6 +110,19 @@ namespace ChorbyModManager
                 isLaunching = false;
             }
         }
+
+        //private void RecursivePath(string source, string target)
+        //{
+        //    foreach (string item in Directory.GetFiles(source))
+        //        File.Copy(item, Path.Combine(target, Path.GetFileName(item)));
+
+        //    foreach (string item in Directory.GetDirectories(source))
+        //    {
+        //        string to = Path.Combine(target, Path.GetFileName(item));
+        //        Directory.CreateDirectory(to);
+        //        RecursivePath(item, to);
+        //    }
+        //}
 
         private static async Task GameExit()
         {
@@ -142,9 +162,11 @@ namespace ChorbyModManager
 
             foreach (string path in Directory.GetDirectories(Helpers.pluginPath))
             {
-                if (!char.IsDigit(path[0]) && !char.IsDigit(path[path.Length - 1]))
+                string file = Path.GetFileName(path);
+
+                if (!char.IsDigit(file[0]) && !char.IsDigit(file[path.Length - 1]))
                 {
-                    Directory.Move(path, Path.Combine(Helpers.localPath, Path.GetFileName(path)));
+                    Directory.Move(path, Path.Combine(Helpers.localPath, file));
                 }
             }
 
