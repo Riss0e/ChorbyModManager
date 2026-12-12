@@ -1,3 +1,3 @@
 b# (Original description missing)
 
-Allows for playing crossplay players to join your modded lobby.
+Allows for crossplay players to join your modded lobby.

@@ -29,8 +29,6 @@ namespace ChorbyModManager.Core.Mods
                 mod.Favorite = mod.infoMod.IsLiked;
                 mod.Secret = ConfigHandler.config.SecretFavoriteStyle;
 
-                Logger.Log(mod.Secret.ToString());
-
                 displayedModsBrowse.Add(mod.id);
 
                 Logger.Log($"Displaying mod Browse: {mod.id}");
@@ -40,7 +38,7 @@ namespace ChorbyModManager.Core.Mods
 
         public static void TryDisplayModLibrary(ModItem mod)
         {
-            if (mod.infoMod.IsAdded || mod.infoMod.IsLiked)
+            if (mod.infoMod.IsAdded)
             {
                 mod.Enabled = mod.infoMod.IsActive;
                 mod.Favorite = mod.infoMod.IsLiked;

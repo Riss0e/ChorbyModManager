@@ -34,17 +34,15 @@ namespace ChorbyModManager.Core
             }
         }
 
-        public static void CopyMod(ModItem mod, string pathFrom, string pathTo, bool copyDesc = false)
+        public static void CopyMod(string pathFrom, string pathTo)
         {
             if (Directory.Exists(pathFrom) && !Directory.Exists(pathTo))
             {
                 Directory.CreateDirectory(pathTo);
 
-                List<Fetcher.FetchType> load = new List<Fetcher.FetchType>();
-                List<string> temp = Fetcher.fetchStrings.ToList();
                 foreach (string path in Directory.GetFiles(pathFrom))
                 {
-                    if (copyDesc || Path.GetFileName(path) != "about.txt")
+                    if (Path.GetFileName(path) != "about.txt")
                         File.Copy(path, Path.Combine(pathTo, Path.GetFileName(path)));
                 }
             }

@@ -1,7 +1,6 @@
 ﻿using ChorbyModManager.Core;
 using ChorbyModManager.Core.Mods;
 using ChorbyModManager.Views.View;
-using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Threading.Tasks;
@@ -62,6 +61,8 @@ namespace ChorbyModManager.Views.Model
         {
             if (item.infoMod.IsAdded) return;
 
+            string id = item.id.ToString();
+
             Logger.LogTime($"Started downloading {item.dataMod.title}");
             item.State = ModState.Loading;
             await Fetcher.instance.FetcherMod(new Fetcher.Request(item, true, Fetcher.FetchType.Mod));
@@ -70,7 +71,10 @@ namespace ChorbyModManager.Views.Model
                 ModInfoHandler.downloadedMods.Add(item.id, item);
             item.State = ModState.Installed;
             Logger.LogTime($"Finished downloading {item.dataMod.title}");
-            Helpers.CopyMod(item, Path.Combine(Helpers.tempPath, item.id.ToString()), Path.Combine(Helpers.cachePath, item.id.ToString()));
+            if (item.infoMod.IsLiked)
+                File.Copy(Path.Combine(Helpers.tempPath, id, "mod.dll"), Path.Combine(Helpers.cachePath, id, "mod.dll"));
+            else
+                Helpers.CopyMod(Path.Combine(Helpers.tempPath, id), Path.Combine(Helpers.cachePath, id));
             ModDisplayHandler.TryDisplayModLibrary(item);
         }
 
@@ -92,7 +96,7 @@ namespace ChorbyModManager.Views.Model
 
         private async Task Favorite(ModItem item)
         {
-            Helpers.CopyMod(item, Path.Combine(Helpers.tempPath, item.id.ToString()), Path.Combine(Helpers.cachePath, item.id.ToString()));
+            Helpers.CopyMod(Path.Combine(Helpers.tempPath, item.id.ToString()), Path.Combine(Helpers.cachePath, item.id.ToString()));
 
             item.infoMod.IsLiked = !item.infoMod.IsLiked;
             item.Favorite = item.infoMod.IsLiked;
@@ -101,6 +105,9 @@ namespace ChorbyModManager.Views.Model
             {
                 DisplayedMods.Remove(item);
                 DisplayedModsLiked.Add(item);
+
+                if (!ModInfoHandler.downloadedMods.ContainsKey(item.id))
+                    ModInfoHandler.downloadedMods.Add(item.id, item);
             }
             else
             {

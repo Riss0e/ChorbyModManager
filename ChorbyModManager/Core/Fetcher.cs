@@ -16,7 +16,7 @@ namespace ChorbyModManager.Core
     public class Fetcher
     {
         public static Dictionary<int, ModItem> fetchedModData = new Dictionary<int, ModItem>();
-        public static bool fetchedAll;
+        public static bool? fetchedAll;
 
         public enum FetchType
         {
@@ -41,17 +41,31 @@ namespace ChorbyModManager.Core
 
         public static void FetchInitial()
         {
-            if (instance == null || fetchedAll || Helpers.modNames == null) return;
+            if (instance == null || Helpers.modNames == null || (fetchedAll.HasValue && fetchedAll.Value)) return;
 
-            for (int i = instance.fetchedIndex; i < instance.fetchedIndex + 5; i++)
+            if (!fetchedAll.HasValue)
             {
-                if (fetchedModData.ContainsKey(i))
-                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], false, FetchType.Data, FetchType.Icon));
-                else
-                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { IdInfo = i } }, false, FetchType.Data, FetchType.Icon));
+                foreach (ModItem item in ModInfoHandler.downloadedMods.Values)
+                {
+                    instance.fetchQueueMod.Enqueue(new Request(item, false, FetchType.Data, FetchType.Icon));
+                }
+                fetchedAll = false;
             }
-                
-            instance.fetchedIndex += 5;
+            else
+            {
+                for (int i = instance.fetchedIndex; i < instance.fetchedIndex + 5; i++)
+                {
+                    if (ModInfoHandler.downloadedMods.ContainsKey(i)) continue;
+
+                    if (fetchedModData.ContainsKey(i))
+                        instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], false, FetchType.Data, FetchType.Icon));
+                    else
+                        instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { IdInfo = i } }, false, FetchType.Data, FetchType.Icon));
+                }
+
+                instance.fetchedIndex += 5;
+            }
+
             instance.FetchModQueue();
         }
 
@@ -111,7 +125,7 @@ namespace ChorbyModManager.Core
                 return;
             }
 
-            if (ModInfoHandler.downloadedMods.ContainsKey(request.mod.id))
+            if (ModInfoHandler.downloadedMods.ContainsKey(request.mod.id) && !request.types.Contains(FetchType.Mod))
             {
                 LoadData(request.mod, request.types);
                 ModDisplayHandler.TryDisplayModBrowse(request.mod);
@@ -119,9 +133,6 @@ namespace ChorbyModManager.Core
             }
 
             string id = request.mod.id.ToString();
-            bool isInstalled = request.mod.infoMod.IsAdded;
-            bool isLiked = request.mod.infoMod.IsLiked;
-
             string path = Path.Combine(Helpers.tempPath, id);
 
             if (!Directory.Exists(path))

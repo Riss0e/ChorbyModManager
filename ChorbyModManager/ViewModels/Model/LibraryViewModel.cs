@@ -105,32 +105,41 @@ namespace ChorbyModManager.Views.Model
 
         private void RemoveOrLike(ModItem item)
         {
+            string id = item.id.ToString();
+
             if (item.Info)
             {
                 item.infoMod.IsLiked = !item.infoMod.IsLiked;
                 item.Favorite = item.infoMod.IsLiked;
 
+                string pathC = Path.Combine(Helpers.cachePath, id, "about.txt");
+                string pathT = Path.Combine(Helpers.tempPath, id, "about.txt");
+
+                if (!File.Exists(pathT))
+                {
+                    _ = DelayAddDescription(item);
+                }
+
                 if (item.Favorite)
                 {
                     DisplayedMods.Remove(item);
                     DisplayedModsLiked.Add(item);
+
+                    File.Copy(pathT, pathC);
                 }
                 else
                 {
                     DisplayedModsLiked.Remove(item);
                     DisplayedMods.Add(item);
+
+                    if (File.Exists(pathC))
+                    {
+                        File.Delete(pathC);
+                    }
                 }
 
-                string pathFrom = Path.Combine(Helpers.tempPath, item.id.ToString(), "about.txt");
-
-                if (File.Exists(pathFrom))
-                {
-                    AddDescription(item, pathFrom);
-                }
-                else
-                {
-                    _ = DelayAddDescription(item, pathFrom);
-                }
+                if (!ModInfoHandler.downloadedMods.ContainsKey(item.id))
+                    ModInfoHandler.downloadedMods.Add(item.id, item);
 
                 ModDisplayHandler.RefreshMod(item, true);
             }
@@ -139,9 +148,9 @@ namespace ChorbyModManager.Views.Model
                 item.infoMod.IsAdded = false;
                 item.infoMod.IsActive = false;
                 if (item.Favorite)
-                    File.Delete(Path.Combine(Helpers.cachePath, item.id.ToString(), "mod.dll"));
+                    File.Delete(Path.Combine(Helpers.cachePath, id, "mod.dll"));
                 else
-                    Directory.Delete(Path.Combine(Helpers.cachePath, item.id.ToString()), true);
+                    Directory.Delete(Path.Combine(Helpers.cachePath, id), true);
                 ModInfoHandler.downloadedMods.Remove(item.id);
                 item.State = ModState.None;
 
@@ -149,21 +158,20 @@ namespace ChorbyModManager.Views.Model
             }
         }
 
-        private async Task DelayAddDescription(ModItem item, string source)
+        private async Task DelayAddDescription(ModItem item)
         {
             await Fetcher.instance.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
 
-            AddDescription(item, source);
-        }
+            string id = item.id.ToString();
 
-        private void AddDescription(ModItem item, string source)
-        {
-            string pathTo = Path.Combine(Helpers.cachePath, item.id.ToString(), "about.txt");
-
-            if (item.Favorite && File.Exists(source))
-                File.Copy(source, pathTo);
-            else if (!item.Favorite && File.Exists(pathTo))
-                File.Delete(pathTo);
+            if (item.infoMod.IsLiked)
+                File.Copy(Path.Combine(Helpers.tempPath, id, "about.txt"), Path.Combine(Helpers.cachePath, id, "about.txt"));
+            else
+            {
+                string cache = Path.Combine(Helpers.cachePath, id, "about.txt");
+                if (File.Exists(cache))
+                    File.Delete(cache);
+            }    
         }
     }
 }

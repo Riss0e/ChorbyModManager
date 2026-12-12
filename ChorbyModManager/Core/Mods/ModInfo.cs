@@ -39,21 +39,26 @@ namespace ChorbyModManager.Core.Mods
 
                         try
                         {
-                            string path = Path.Combine(Helpers.cachePath, item.id.ToString());
+                            string id = item.id.ToString();
+                            string path = Path.Combine(Helpers.cachePath, id);
+                            string path2 = Path.Combine(Helpers.tempPath, id);
 
                             if (info.IsAdded || info.IsLiked)
                             {
                                 item.dataMod = JsonSerializer.Deserialize<ModData>(File.ReadAllText(Path.Combine(path, "data.json")));
                                 item.dataIcon = Fetcher.LoadIcon(Path.Combine(path, "icon.png"));
 
+                                Helpers.CopyMod(path, path2);
+
                                 string desc = Path.Combine(path, "about.txt");
                                 if (File.Exists(desc))
+                                {
                                     item.Description = File.ReadAllText(desc);
+                                    File.Copy(desc, Path.Combine(path2, "about.txt"));
+                                }
 
                                 downloadedMods.Add(item.id, item);
                             }
-
-                            Helpers.CopyMod(item, Path.Combine(Helpers.cachePath, item.id.ToString()), Path.Combine(Helpers.tempPath, item.id.ToString()), item.infoMod.IsLiked);
 
                             ModDisplayHandler.TryDisplayModLibrary(item);
                         }

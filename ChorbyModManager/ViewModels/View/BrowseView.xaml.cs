@@ -20,11 +20,6 @@ namespace ChorbyModManager.Views.View
 
         }
 
-        private void ScrollViewer_Loaded(object sender, EventArgs e)
-        {
-            CooldownThenCheck(sender as ScrollViewer);
-        }
-
         private void ScrollViewer_Scroll(object sender, ScrollChangedEventArgs e)
         {
             if (cooldowned) return;
