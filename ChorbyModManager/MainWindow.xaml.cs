@@ -55,6 +55,7 @@ namespace ChorbyModManager
         private void Button_Click(object sender, RoutedEventArgs e) // PLAY
         {
             ConfigHandler.Save();
+            ModInfoHandler.Save();
 
             if (Helpers.pluginPath == null || !Directory.Exists(Helpers.pluginPath) || isLaunching) return;
 
