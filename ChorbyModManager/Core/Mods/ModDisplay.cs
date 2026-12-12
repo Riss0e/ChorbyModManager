@@ -10,8 +10,8 @@ namespace ChorbyModManager.Core.Mods
 {
     public static class ModDisplayHandler
     {
-        public static event Action<ModItem> onModReadyLibrary;
-        public static event Action<ModItem> onModReadyBrowse;
+        public static event Action<ModItem> OnModReadyLibrary;
+        public static event Action<ModItem> OnModReadyBrowse;
 
         public static HashSet<int> displayedModsLibrary = new HashSet<int>();
         public static HashSet<int> displayedModsBrowse = new HashSet<int>();
@@ -22,32 +22,36 @@ namespace ChorbyModManager.Core.Mods
             {
                 MainViewModel.OnPageSwitch += mod.PageSwitched;
 
-                if (mod.infoMod.isAdded)
+                if (mod.infoMod.IsAdded)
                     mod.State = ModState.Installed;
                 else
                     mod.State = ModState.None;
-                mod.Favorite = mod.infoMod.isLiked;
+                mod.Favorite = mod.infoMod.IsLiked;
+                mod.Secret = ConfigHandler.config.SecretFavoriteStyle;
+
+                Logger.Log(mod.Secret.ToString());
 
                 displayedModsBrowse.Add(mod.id);
 
                 Logger.Log($"Displaying mod Browse: {mod.id}");
-                onModReadyBrowse?.Invoke(mod);
+                OnModReadyBrowse?.Invoke(mod);
             }
         }
 
         public static void TryDisplayModLibrary(ModItem mod)
         {
-            if (mod.infoMod.isAdded || mod.infoMod.isLiked)
+            if (mod.infoMod.IsAdded || mod.infoMod.IsLiked)
             {
-                mod.Enabled = mod.infoMod.isActive;
-                mod.Favorite = mod.infoMod.isLiked;
+                mod.Enabled = mod.infoMod.IsActive;
+                mod.Favorite = mod.infoMod.IsLiked;
+                mod.Secret = ConfigHandler.config.SecretFavoriteStyle;
 
                 displayedModsLibrary.Add(mod.id);
 
                 MainViewModel.OnPageSwitch += mod.PageSwitched;
 
                 Logger.Log($"Displaying mod Library: {mod.id}");
-                onModReadyLibrary?.Invoke(mod);
+                OnModReadyLibrary?.Invoke(mod);
             }
         }
 
@@ -61,16 +65,16 @@ namespace ChorbyModManager.Core.Mods
                 MainViewModel.OnPageSwitch -= mod.PageSwitched;
 
                 Logger.Log($"Removing mod Library: {mod.id}");
-                onModReadyLibrary?.Invoke(mod);
+                OnModReadyLibrary?.Invoke(mod);
             }
         }
 
         internal static void RefreshMod(ModItem mod, bool browser)
         {
             if (browser)
-                onModReadyBrowse?.Invoke(mod);
+                OnModReadyBrowse?.Invoke(mod);
             else
-                onModReadyLibrary?.Invoke(mod);
+                OnModReadyLibrary?.Invoke(mod);
         }
     }
 
@@ -112,6 +116,14 @@ namespace ChorbyModManager.Core.Mods
         {
             get => (bool)GetValue(FavoriteProperty);
             set => SetValue(FavoriteProperty, value);
+        }
+
+        public static readonly DependencyProperty SecretProperty =
+            DependencyProperty.Register(nameof(Secret), typeof(bool), typeof(ModDisplay));
+        public bool Secret
+        {
+            get => (bool)GetValue(SecretProperty);
+            set => SetValue(SecretProperty, value);
         }
 
         public static readonly DependencyProperty InfoProperty =

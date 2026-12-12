@@ -22,32 +22,25 @@ namespace ChorbyModManager.Views.View
 
         private void ScrollViewer_Loaded(object sender, EventArgs e)
         {
-            ScrollViewer scroll = (ScrollViewer)sender;
-
-            if (scroll.ExtentHeight <= scroll.ViewportHeight)
-            {
-                Fetcher.FetchInitial();
-            }
+            CooldownThenCheck(sender as ScrollViewer);
         }
 
-        private void ScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        private void ScrollViewer_Scroll(object sender, ScrollChangedEventArgs e)
         {
             if (cooldowned) return;
 
-            ScrollViewer scroll = (ScrollViewer)sender;
-
-            if (scroll.VerticalOffset + scroll.ViewportHeight > scroll.ExtentHeight - 180.0)
-            {
-                Fetcher.FetchInitial();
-                Cooldown();
-            }
+            cooldowned = true;
+            CooldownThenCheck(sender as ScrollViewer);
         }
 
         private bool cooldowned;
-        private async void Cooldown()
+        private async void CooldownThenCheck(ScrollViewer scroller)
         {
-            cooldowned = true;
-            await Task.Delay(1000);
+            while (scroller.VerticalOffset + scroller.ViewportHeight > scroller.ExtentHeight / 1.5f)
+            {
+                Fetcher.FetchInitial();
+                await Task.Delay(1000);
+            }
             cooldowned = false;
         }
     }

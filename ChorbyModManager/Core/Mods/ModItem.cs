@@ -20,6 +20,9 @@ namespace ChorbyModManager.Core.Mods
         private bool favorite;
         public bool Favorite { get => favorite; set { favorite = value; OnPropertyChanged(); } }
 
+        private bool secret;
+        public bool Secret { get => secret; set { secret = value; OnPropertyChanged(); } }
+
         private bool info;
         public bool Info { get => info; set { info = value; OnPropertyChanged(); } }
 

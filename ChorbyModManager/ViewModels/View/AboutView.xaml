@@ -24,6 +24,10 @@
                 <TextBlock Text="Rissoe" FontWeight="Bold" Foreground="#2295FD" Grid.Row="3"/>
                 <TextBlock Text=". (Link to github)" Foreground="White"/>
             </StackPanel>
+            <TextBlock Text="Yes this is still work in progress how could you tell?" Foreground="White"/>
+            <TextBlock Text="Well, I'll try getting the author thing working sometime soon, collections after.. I should go sleep." Foreground="White"/>
+            <TextBlock Text="I guess this is my notes now, the favoriting without downloading the mod considers the cached data without a mod stale and deletes it after restart." Foreground="White"/>
+            <TextBlock Text="Also it does not add favorited non-installed mods to the ModInfo.json" Foreground="White"/>
         </StackPanel>
     </Grid>
 </UserControl>

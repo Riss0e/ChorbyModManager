@@ -119,10 +119,18 @@
                                 <Setter TargetName="InfoMod" Property="Visibility" Value="Visible"/>
                                 <Setter TargetName="MainMod" Property="Visibility" Value="Collapsed"/>
                             </Trigger>
+
                             <Trigger Property="Favorite" Value="True">
                                 <Setter TargetName="MainMod" Property="Background" Value="#333377"/>
                                 <Setter TargetName="FavoriteIcon" Property="Source" Value="/Assets/Images/favoriteOn.png"/>
                             </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="Favorite" Value="True"/>
+                                    <Condition Property="Secret" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="FavoriteIcon" Property="Source" Value="/Assets/Images/favoriteSecret.png"/>
+                            </MultiTrigger>
 
                             <Trigger SourceName="ButtonBackground" Property="IsMouseOver" Value="True">
                                 <Setter TargetName="ButtonBackground" Property="Opacity" Value="1"/>

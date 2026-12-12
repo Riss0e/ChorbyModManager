@@ -26,14 +26,14 @@ namespace ChorbyModManager.Core.Mods
                     foreach (ModInfo info in check)
                     {
                         ModItem item;
-                        if (Fetcher.fetchedModData.ContainsKey(info.idInfo))
+                        if (Fetcher.fetchedModData.ContainsKey(info.IdInfo))
                         {
-                            item = Fetcher.fetchedModData[info.idInfo];
+                            item = Fetcher.fetchedModData[info.IdInfo];
                             item.infoMod = info;
                         }
                         else
                         {
-                            item = new ModItem() { id = info.idInfo, infoMod = info };
+                            item = new ModItem() { id = info.IdInfo, infoMod = info };
                             Fetcher.fetchedModData.Add(item.id, item);
                         }
 
@@ -41,7 +41,7 @@ namespace ChorbyModManager.Core.Mods
                         {
                             string path = Path.Combine(Helpers.cachePath, item.id.ToString());
 
-                            if (info.isAdded || info.isLiked)
+                            if (info.IsAdded || info.IsLiked)
                             {
                                 item.dataMod = JsonSerializer.Deserialize<ModData>(File.ReadAllText(Path.Combine(path, "data.json")));
                                 item.dataIcon = Fetcher.LoadIcon(Path.Combine(path, "icon.png"));
@@ -53,7 +53,7 @@ namespace ChorbyModManager.Core.Mods
                                 downloadedMods.Add(item.id, item);
                             }
 
-                            Helpers.CopyMod(item, Path.Combine(Helpers.cachePath, item.id.ToString()), Path.Combine(Helpers.tempPath, item.id.ToString()), item.infoMod.isLiked);
+                            Helpers.CopyMod(item, Path.Combine(Helpers.cachePath, item.id.ToString()), Path.Combine(Helpers.tempPath, item.id.ToString()), item.infoMod.IsLiked);
 
                             ModDisplayHandler.TryDisplayModLibrary(item);
                         }
@@ -108,9 +108,9 @@ namespace ChorbyModManager.Core.Mods
 
     public class ModInfo
     {
-        public int idInfo { get; set; }
-        public bool isAdded { get; set; }
-        public bool isLiked { get; set; }
-        public bool isActive { get; set; }
+        public int IdInfo { get; set; }
+        public bool IsAdded { get; set; }
+        public bool IsLiked { get; set; }
+        public bool IsActive { get; set; }
     }
 }

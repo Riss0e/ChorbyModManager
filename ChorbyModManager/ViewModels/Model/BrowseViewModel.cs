@@ -1,5 +1,6 @@
 ﻿using ChorbyModManager.Core;
 using ChorbyModManager.Core.Mods;
+using ChorbyModManager.Views.View;
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -22,7 +23,8 @@ namespace ChorbyModManager.Views.Model
         {
             InfoText = new TextItem();
 
-            ModDisplayHandler.onModReadyBrowse += OnModReady;
+            ModDisplayHandler.OnModReadyBrowse += OnModReady;
+            OptionsView.RefreshLibrary += UpdateUnfavorite;
             DownloadCommand = new RelayCommand(async o => await Download(o as ModItem));
             InfoCommand = new RelayCommand(o => Info(o as ModItem));
             FavoriteCommand = new RelayCommand(async o => await Favorite(o as ModItem));
@@ -31,9 +33,18 @@ namespace ChorbyModManager.Views.Model
             Fetcher.FetchInitial();
         }
 
+        private void UpdateUnfavorite()
+        {
+            foreach (ModItem favorite in DisplayedModsLiked)
+            {
+                DisplayedMods.Add(favorite);
+            }
+            DisplayedModsLiked.Clear();
+        }
+
         private void OnModReady(ModItem item)
         {
-            if (item.infoMod.isLiked)
+            if (item.infoMod.IsLiked)
             {
                 DisplayedMods.Remove(item);
                 DisplayedModsLiked.Add(item);
@@ -49,12 +60,12 @@ namespace ChorbyModManager.Views.Model
 
         private async Task Download(ModItem item)
         {
-            if (item.infoMod.isAdded) return;
+            if (item.infoMod.IsAdded) return;
 
             Logger.LogTime($"Started downloading {item.dataMod.title}");
             item.State = ModState.Loading;
             await Fetcher.instance.FetcherMod(new Fetcher.Request(item, true, Fetcher.FetchType.Mod));
-            item.infoMod.isAdded = true;
+            item.infoMod.IsAdded = true;
             if (!ModInfoHandler.downloadedMods.ContainsKey(item.id))
                 ModInfoHandler.downloadedMods.Add(item.id, item);
             item.State = ModState.Installed;
@@ -83,8 +94,8 @@ namespace ChorbyModManager.Views.Model
         {
             Helpers.CopyMod(item, Path.Combine(Helpers.tempPath, item.id.ToString()), Path.Combine(Helpers.cachePath, item.id.ToString()));
 
-            item.infoMod.isLiked = !item.infoMod.isLiked;
-            item.Favorite = item.infoMod.isLiked;
+            item.infoMod.IsLiked = !item.infoMod.IsLiked;
+            item.Favorite = item.infoMod.IsLiked;
 
             if (item.Favorite)
             {

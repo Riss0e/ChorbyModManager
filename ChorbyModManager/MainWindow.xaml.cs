@@ -60,7 +60,7 @@ namespace ChorbyModManager
 
             isLaunching = true;
             Logger.LogTime("Launching game!");
-            foreach (ModItem item in ModInfoHandler.downloadedMods.Values.Where(x => x.infoMod.isActive))
+            foreach (ModItem item in ModInfoHandler.downloadedMods.Values.Where(x => x.infoMod.IsActive))
             {
                 string id = item.id.ToString();
 
@@ -116,7 +116,7 @@ namespace ChorbyModManager
                 if (game != null) break;
             }
 
-            isLaunching = false;
+            EnableAfterCooldown();
 
             if (game == null)
             {
@@ -128,6 +128,12 @@ namespace ChorbyModManager
 
             Logger.LogTime("Game closed!");
             ResetPlugins();
+        }
+
+        private static async void EnableAfterCooldown()
+        {
+            await Task.Delay(10000);
+            isLaunching = false;
         }
 
         public static void ResetPlugins()

@@ -12,7 +12,8 @@
         MinHeight="210"
         MinWidth="620"
         WindowState="Maximized"
-        PreviewMouseDown="ClearFocus">
+        PreviewMouseDown="ClearFocus"
+        Icon="/Assets/Icons/Chorby2.ico">
 
     <Window.DataContext>
         <viewModel:MainViewModel/>

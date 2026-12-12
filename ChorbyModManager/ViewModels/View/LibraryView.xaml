@@ -47,7 +47,7 @@
                         <DataTemplate>
                             <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}"
                                 Info="{Binding Info}" Desc="{Binding Description}"
-                                Enabled="{Binding Enabled}" Favorite="{Binding Favorite}"
+                                Enabled="{Binding Enabled}" Favorite="{Binding Favorite}" Secret="{Binding Secret}"
                                 Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                 Command1="{Binding DataContext.InfoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                 Command2="{Binding DataContext.RemoveLikeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
@@ -65,7 +65,7 @@
                         <DataTemplate>
                             <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}"
                                 Info="{Binding Info}" Desc="{Binding Description}"
-                                Enabled="{Binding Enabled}" Favorite="{Binding Favorite}"
+                                Enabled="{Binding Enabled}" Favorite="{Binding Favorite}" Secret="{Binding Secret}"
                                 Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                 Command1="{Binding DataContext.InfoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                 Command2="{Binding DataContext.RemoveLikeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"

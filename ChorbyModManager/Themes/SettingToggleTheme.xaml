@@ -14,7 +14,7 @@
                                 <Setter TargetName="ButtonBackground" Property="Opacity" Value="1"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="False">
-                                <Setter TargetName="ButtonBackground" Property="Background" Value="#CF5555"/>
+                                <Setter TargetName="ButtonBackground" Property="Background" Value="#CF5C5C"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

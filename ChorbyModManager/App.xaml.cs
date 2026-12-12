@@ -23,9 +23,7 @@ namespace ChorbyModManager
                 Directory.CreateDirectory(Helpers.cachePath);
 
             ConfigHandler.Initializer();
-
-            if (ConfigHandler.config.ShouldLog)
-                Logger.Initializer();
+            Logger.Initializer();
 
             SystemEvents.SessionEnding += (s, args) =>
             {

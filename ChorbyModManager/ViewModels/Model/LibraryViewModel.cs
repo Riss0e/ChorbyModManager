@@ -1,5 +1,6 @@
 ﻿using ChorbyModManager.Core;
 using ChorbyModManager.Core.Mods;
+using ChorbyModManager.Views.View;
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -26,7 +27,8 @@ namespace ChorbyModManager.Views.Model
         {
             InfoText = new TextItem();
 
-            ModDisplayHandler.onModReadyLibrary += OnModReady;
+            ModDisplayHandler.OnModReadyLibrary += OnModReady;
+            OptionsView.RefreshLibrary += UpdateUnfavorite;
             ToggleCommand = new RelayCommand(o => Toggle(o as ModItem));
             InfoCommand = new RelayCommand(o => Info(o as ModItem));
             RemoveLikeCommand = new RelayCommand(o => RemoveOrLike(o as ModItem));
@@ -34,11 +36,27 @@ namespace ChorbyModManager.Views.Model
             ModInfoHandler.Initializer();
         }
 
+        private void UpdateUnfavorite()
+        {
+            foreach (ModItem favorite in DisplayedModsLiked)
+            {
+                DisplayedMods.Add(favorite);
+            }
+            DisplayedModsLiked.Clear();
+
+            UpdateInfo();
+        }
+
         private void OnModReady(ModItem item)
         {
-            if (!item.infoMod.isAdded) return;
+            if (!item.infoMod.IsAdded)
+            {
+                DisplayedMods.Remove(item);
+                DisplayedModsLiked.Remove(item);
+                return;
+            }
 
-            if (item.infoMod.isLiked)
+            if (item.infoMod.IsLiked)
             {
                 DisplayedMods.Remove(item);
                 DisplayedModsLiked.Add(item);
@@ -54,17 +72,17 @@ namespace ChorbyModManager.Views.Model
 
         private void Toggle(ModItem item)
         {
-            item.infoMod.isActive = !item.infoMod.isActive;
-            item.Enabled = item.infoMod.isActive;
+            item.infoMod.IsActive = !item.infoMod.IsActive;
+            item.Enabled = item.infoMod.IsActive;
 
             UpdateInfo();
         }
 
         private void UpdateInfo()
         {
-            activeMods = DisplayedMods.Count(x => x.infoMod.isActive) + DisplayedModsLiked.Count(x => x.infoMod.isActive);
+            activeMods = DisplayedMods.Count(x => x.infoMod.IsActive) + DisplayedModsLiked.Count(x => x.infoMod.IsActive);
 
-            InfoText.Contents = $"{activeMods}/{DisplayedMods.Count} Enabled";
+            InfoText.Contents = $"{activeMods}/{DisplayedMods.Count + DisplayedModsLiked.Count} Enabled";
 
             UpdateMainProperties?.Invoke();
         }
@@ -89,8 +107,8 @@ namespace ChorbyModManager.Views.Model
         {
             if (item.Info)
             {
-                item.infoMod.isLiked = !item.infoMod.isLiked;
-                item.Favorite = item.infoMod.isLiked;
+                item.infoMod.IsLiked = !item.infoMod.IsLiked;
+                item.Favorite = item.infoMod.IsLiked;
 
                 if (item.Favorite)
                 {
@@ -118,13 +136,12 @@ namespace ChorbyModManager.Views.Model
             }
             else
             {
-                item.infoMod.isAdded = false;
-                item.infoMod.isActive = false;
-                if (item.Favorite || ModInfoHandler.downloadedMods.ContainsKey(item.id))
-                {
+                item.infoMod.IsAdded = false;
+                item.infoMod.IsActive = false;
+                if (item.Favorite)
                     File.Delete(Path.Combine(Helpers.cachePath, item.id.ToString(), "mod.dll"));
-                }
-                else Directory.Delete(Path.Combine(Helpers.cachePath, item.id.ToString()), true);
+                else
+                    Directory.Delete(Path.Combine(Helpers.cachePath, item.id.ToString()), true);
                 ModInfoHandler.downloadedMods.Remove(item.id);
                 item.State = ModState.None;
 

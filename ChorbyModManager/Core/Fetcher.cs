@@ -48,7 +48,7 @@ namespace ChorbyModManager.Core
                 if (fetchedModData.ContainsKey(i))
                     instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], false, FetchType.Data, FetchType.Icon));
                 else
-                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { idInfo = i } }, false, FetchType.Data, FetchType.Icon));
+                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { IdInfo = i } }, false, FetchType.Data, FetchType.Icon));
             }
                 
             instance.fetchedIndex += 5;
@@ -119,8 +119,8 @@ namespace ChorbyModManager.Core
             }
 
             string id = request.mod.id.ToString();
-            bool isInstalled = request.mod.infoMod.isAdded;
-            bool isLiked = request.mod.infoMod.isLiked;
+            bool isInstalled = request.mod.infoMod.IsAdded;
+            bool isLiked = request.mod.infoMod.IsLiked;
 
             string path = Path.Combine(Helpers.tempPath, id);
 

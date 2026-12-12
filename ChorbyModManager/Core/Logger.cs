@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ChorbyModManager.Core.Mods;
+using System;
 using System.IO;
 
 namespace ChorbyModManager.Core
@@ -9,7 +10,7 @@ namespace ChorbyModManager.Core
         public static string logFile2 = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "_logs", "last.log");
 
         private static StreamWriter logger;
-        private static object cleaner = new object();
+        private static readonly object cleaner = new object();
 
         public static void Initializer()
         {
@@ -41,33 +42,45 @@ namespace ChorbyModManager.Core
 
         public static void Log(string text)
         {
-            lock (cleaner)
+            if (ConfigHandler.config.EnableDebugLogging)
             {
-                logger?.WriteLine(text);
+                lock (cleaner)
+                {
+                    logger?.WriteLine(text);
+                }
             }
         }
 
         public static void LogTime(string text)
         {
-            lock (cleaner)
+            if (ConfigHandler.config.EnableDebugLogging)
             {
-                logger?.WriteLine($"[{DateTime.Now:HH:mm:ss}] {text}");
+                lock (cleaner)
+                {
+                    logger?.WriteLine($"[{DateTime.Now:HH:mm:ss}] {text}");
+                }
             }
         }
 
         public static void LogWarning(string text)
         {
-            lock (cleaner)
+            if (ConfigHandler.config.EnableDebugLogging)
             {
-                logger?.WriteLine($"[?] {text}");
+                lock (cleaner)
+                {
+                    logger?.WriteLine($"[?] {text}");
+                }
             }
         }
 
         public static void LogError(string text)
         {
-            lock (cleaner)
+            if (ConfigHandler.config.EnableDebugLogging)
             {
-                logger?.WriteLine($"[!!!] {text}");
+                lock (cleaner)
+                {
+                    logger?.WriteLine($"[!!!] {text}");
+                }
             }
         }
 

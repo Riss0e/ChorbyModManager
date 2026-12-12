@@ -20,7 +20,7 @@ namespace ChorbyModManager.Views.Model
         public static event Action OnPageSwitch;
 
         private object _currentView;
-
+        
         public object CurrentView
         {
             get { return _currentView; }

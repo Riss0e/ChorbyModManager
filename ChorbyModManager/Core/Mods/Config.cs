@@ -1,11 +1,14 @@
 ﻿using ChorbyModManager.Core.Mods;
 using Microsoft.Win32;
+using Ookii.Dialogs.Wpf;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Windows;
 
-namespace ChorbyModManager.Core
+namespace ChorbyModManager.Core.Mods
 {
     public static class ConfigHandler
     {
@@ -27,15 +30,44 @@ namespace ChorbyModManager.Core
                 config = new Config()
                 {
                     GamePath = FindGame(),
-                    ClearPluginsOnClose = true,
-                    ClearTempOnClose = true,
-                    ShouldLog = true
+                    EnableDebugLogging = true,
+                    SecretFavoriteStyle = false
                 };
+
+                if (config.GamePath == null)
+                {
+                    MessageBoxResult result = MessageBox.Show("Do you want to find it manually?", "Game path not found!", MessageBoxButton.YesNo);
+
+                    if (result == MessageBoxResult.Yes)
+                    {
+                        VistaFolderBrowserDialog dialog = new VistaFolderBrowserDialog
+                        {
+                            Description = "Select Content Warning .exe folder",
+                            UseDescriptionForTitle = true
+                        };
+
+                        bool? result2 = dialog.ShowDialog();
+
+                        if (result2.HasValue && result2.Value)
+                        {
+                            if (dialog.SelectedPath != null && File.Exists(Path.Combine(dialog.SelectedPath, "Content Warning.exe")))
+                            {
+                                ConfigHandler.config.GamePath = dialog.SelectedPath;
+
+                                MessageBox.Show("Successfully set game path!", "Set game path!");
+                            }
+                            else
+                            {
+                                MessageBox.Show("Failed to find game! Try again in the Options tab!", "Game path not found!");
+                            }
+                        }
+                    }
+                }
 
                 Save();
             }
 
-            if (config.GamePath != null && Directory.Exists(config.GamePath))
+            if (config.GamePath != null && Directory.Exists(config.GamePath) && File.Exists(Path.Combine(config.GamePath, "Content Warning.exe")))
             {
                 Helpers.pluginPath = Path.Combine(config.GamePath, "Plugins");
                 Helpers.localPath = Path.Combine(config.GamePath, "Locals");
@@ -164,8 +196,7 @@ namespace ChorbyModManager.Core
     public class Config
     {
         public string GamePath { get; set; }
-        public bool ClearTempOnClose { get; set; }
-        public bool ClearPluginsOnClose { get; set; }
-        public bool ShouldLog { get; set; }
+        public bool EnableDebugLogging { get; set; }
+        public bool SecretFavoriteStyle { get; set; }
     }
 }
