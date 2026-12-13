@@ -24,8 +24,7 @@
                 <TextBlock Text="Rissoe" FontWeight="Bold" Foreground="#2295FD" Grid.Row="3"/>
                 <TextBlock Text=". (Link to github)" Foreground="White"/>
             </StackPanel>
-            <TextBlock Text="Yes this is still work in progress how could you tell?" Foreground="White"/>
-            <TextBlock Text="Well, I'll try getting the author thing working sometime soon, collections after.." Foreground="White"/>
+            <TextBlock Text="Tomorrow this will finally be written, I hope" Foreground="White"/>
         </StackPanel>
     </Grid>
 </UserControl>

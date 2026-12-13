@@ -11,6 +11,8 @@ namespace ChorbyModManager.Views.Model
 {
     public class LibraryViewModel : ObservableObject
     {
+        public event Action UpdateMainProperties;
+
         public TextItem InfoText { get; set; }
         public ObservableCollection<ModItem> DisplayedModsLiked { get; set; } = new ObservableCollection<ModItem>();
         public ObservableCollection<ModItem> DisplayedMods { get; set; } = new ObservableCollection<ModItem>();
@@ -19,16 +21,16 @@ namespace ChorbyModManager.Views.Model
         public RelayCommand RemoveLikeCommand { get; set; }
 
         public int activeMods;
-        public event Action UpdateMainProperties;
 
         ModItem lastInteractedInfo;
 
         public LibraryViewModel()
         {
-            InfoText = new TextItem();
-
             ModDisplayHandler.OnModReadyLibrary += OnModReady;
             OptionsView.RefreshUnfavorite += UpdateUnfavorite;
+
+            InfoText = new TextItem();
+
             ToggleCommand = new RelayCommand(o => Toggle(o as ModItem));
             InfoCommand = new RelayCommand(o => Info(o as ModItem));
             RemoveLikeCommand = new RelayCommand(o => RemoveOrLike(o as ModItem));

@@ -121,7 +121,7 @@ namespace ChorbyModManager.Core
             Logger.LogTime("Started downloading Collection...");
             await Fetcher.FetchArray(ids);
 
-            if (action == 2)
+            if (action >= 2)
             {
                 foreach (ModItem item in ModInfoHandler.downloadedMods.Values)
                 {
@@ -130,27 +130,32 @@ namespace ChorbyModManager.Core
                 }
             }
 
-            if (action >= 2)
-            {
-                foreach (int id in ids)
-                {
-                    if (ModInfoHandler.downloadedMods.ContainsKey(id))
-                    {
-                        ModInfoHandler.downloadedMods[id].infoMod.IsActive = true;
-                        ModInfoHandler.downloadedMods[id].Enabled = true;
-                    }
-                }
-            }
-
             foreach (int id in ids)
             {
-                ModInfoHandler.downloadedMods[id].infoMod.IsAdded = true;
-                ModInfoHandler.downloadedMods[id].State = ModState.Installed;
+                ModItem item;
+                if (Fetcher.fetchedModData.ContainsKey(id))
+                {
+                    item = Fetcher.fetchedModData[id];
+                }
+                else
+                {
+                    item = new ModItem() { id = id, Enabled = action == 3, infoMod = new ModInfo() { IdInfo = id, IsAdded = true, IsActive = action == 3 } };
+                    Fetcher.fetchedModData.Add(id, item);
+                }
+
+                item.infoMod.IsAdded = true;
+                item.State = ModState.Installed;
                 string text = id.ToString();
-                if (ModInfoHandler.downloadedMods[id].infoMod.IsLiked)
+                if (item.infoMod.IsLiked)
                     File.Copy(Path.Combine(Helpers.tempPath, text, "mod.dll"), Path.Combine(Helpers.cachePath, text, "mod.dll"));
                 else
                     Helpers.CopyMod(Path.Combine(Helpers.tempPath, text), Path.Combine(Helpers.cachePath, text));
+
+                if (!ModInfoHandler.downloadedMods.ContainsKey(id))
+                    ModInfoHandler.downloadedMods.Add(id, item);
+
+                Fetcher.LoadData(item, Fetcher.FetchType.Data, Fetcher.FetchType.Icon);
+
                 ModDisplayHandler.TryDisplayModLibrary(ModInfoHandler.downloadedMods[id]);
             }
 

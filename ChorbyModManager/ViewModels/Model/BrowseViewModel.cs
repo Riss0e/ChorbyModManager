@@ -1,6 +1,7 @@
 ﻿using ChorbyModManager.Core;
 using ChorbyModManager.Core.Mods;
 using ChorbyModManager.Views.View;
+using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Threading.Tasks;
@@ -20,10 +21,11 @@ namespace ChorbyModManager.Views.Model
 
         public BrowseViewModel()
         {
-            InfoText = new TextItem();
-
             ModDisplayHandler.OnModReadyBrowse += OnModReady;
             OptionsView.RefreshUnfavorite += UpdateUnfavorite;
+
+            InfoText = new TextItem();
+
             DownloadCommand = new RelayCommand(async o => await Download(o as ModItem));
             InfoCommand = new RelayCommand(o => Info(o as ModItem));
             FavoriteCommand = new RelayCommand(async o => await Favorite(o as ModItem));
@@ -54,7 +56,7 @@ namespace ChorbyModManager.Views.Model
                 DisplayedMods.Add(item);
             }
 
-            InfoText.Contents = $"{DisplayedMods.Count + DisplayedModsLiked.Count} Results";
+            InfoText.Contents = $"{Fetcher.fetchedModData.Count} Results";
         }
 
         private async Task Download(ModItem item)
@@ -113,6 +115,9 @@ namespace ChorbyModManager.Views.Model
             {
                 DisplayedModsLiked.Remove(item);
                 DisplayedMods.Add(item);
+
+                if (!item.infoMod.IsAdded)
+                    ModInfoHandler.downloadedMods.Remove(item.id);
             }
 
             ModDisplayHandler.RefreshMod(item, false);

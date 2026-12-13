@@ -1,4 +1,5 @@
 ﻿using ChorbyModManager.Core;
+using ChorbyModManager.Views.Model;
 using System;
 using System.Threading.Tasks;
 using System.Windows.Controls;

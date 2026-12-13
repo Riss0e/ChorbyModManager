@@ -1,5 +1,8 @@
 ﻿using ChorbyModManager.Core;
+using ChorbyModManager.Core.Mods;
+using ChorbyModManager.Views.Model;
 using System;
+using System.Linq;
 using System.Windows.Controls;
 
 namespace ChorbyModManager.Views.View
@@ -16,7 +19,7 @@ namespace ChorbyModManager.Views.View
 
         private void Button_Click(object sender, System.Windows.RoutedEventArgs e)
         {
-
+            
         }
     }
 }

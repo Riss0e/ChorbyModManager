@@ -38,7 +38,7 @@ namespace ChorbyModManager.Core.Mods
 
         public static void TryDisplayModLibrary(ModItem mod)
         {
-            if (mod.infoMod.IsAdded)
+            if (!displayedModsLibrary.Contains(mod.id))
             {
                 mod.Enabled = mod.infoMod.IsActive;
                 mod.Favorite = mod.infoMod.IsLiked;

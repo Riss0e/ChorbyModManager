@@ -90,6 +90,7 @@ namespace ChorbyModManager.Core
         {
             if (isFetching) return;
 
+            Logger.LogTime("Started fetching mods queue");
             isFetching = true;
             while (fetchQueueMod.Count > 0)
             {
@@ -233,12 +234,10 @@ namespace ChorbyModManager.Core
                 }
             }
 
-            ModDisplayHandler.TryDisplayModBrowse(request.mod);
+            if (!fetchedModData.ContainsKey(request.mod.id))
+                fetchedModData.Add(request.mod.id, request.mod);
 
-            if (request.types.Length == 3 && request.types[2] == FetchType.Mod)
-            {
-                ModDisplayHandler.TryDisplayModLibrary(request.mod);
-            }
+            ModDisplayHandler.TryDisplayModBrowse(request.mod);
         }
 
         public static void LoadData(ModItem mod, params FetchType[] types)
