@@ -35,15 +35,15 @@ Some authors don't have proper crediting yet because it's hard to see who made a
 
 ## Credits
 [Content Warning](https://store.steampowered.com/app/2881650/Content_Warning/) made by [Landfall](https://landfall.se/)  
-Every mod creator that's included in this project <3  
-Chorby, for being a way too rare item
+Chorby, for being a way too rare item  
+Every mod creator that's included in this project <3
 
 ## Footnotes
 **How This Works**
 
-> If you have a folder called "Plugins" in your Content Warning game folder, the game loads any mods you put in it! This is mainly used to playtest mods as a developer, but here it is used to put the mods you download and enable in there.
+> If you have a folder called "Plugins" in your Content Warning game folder, the game loads any mods you put in it! This is mainly used to playtest mods as a developer, but here it is used to load downloaded mods. This has the downside of not supporting Content Loader mods. But I'm looking for a way to fix that.
 
-> Any mods that are already present in a Plugins folder, if you have one, will be moved to "Locals" in the same game directory. This folder gets loaded along your enabled mods when you launch the game!
+> Any mods that are already present in the Plugins folder, if you have one, will be moved to "Locals" in the same game directory. This folder gets loaded along your enabled mods when you launch the game!
 
 **AI Usage**
 
