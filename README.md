@@ -37,12 +37,13 @@ Some authors don't have proper crediting yet because it's hard to see who made a
 Every mod creator that's included in this project <3  
 Chorby, for being a way too rare item
 
-### Footnotes
+## Footnotes
 **AI Usage**
 
 > AI was used for guidance on how to make this. I have never designed anything using C# WPF before so whenever I got stuck and could not find a tutorial about my issue I asked AI for help. There are no AI generated code snippets in this project. And if there are, they are reviewed to remove unnecessary bloat and make the code function as intended. I hope you understand.
 
 > Also [this](https://youtu.be/PzP8mw7JUzI) tutorial carried me so hard in the early stages of this project, so special thanks to him!  
+
 **Donating**
 
 > This entire project is made by me in my free time, with mods by other authors as exceptions of course, over the span of about a month. This does not sound that impressive at first but I have never touched WPF's (The interface framework this project uses) in my life. The first few days were me trying to figure out how to make simple buttons show up and all that.
