@@ -3,7 +3,7 @@
 </picture>
 
 # Chorby Mod Manager - Content Warning Workshop Replacement
-About a month ago the Workshop for Content Warning got disabled due to malicious items that got uploaded. Since then a bunch of mods that were only available have become hardly accessible. This is an attempt at making those mods easier to get again.
+About 2 months ago the Steam Workshop for Content Warning got disabled due to malicious items getting uploaded. Since then a bunch of mods that were only available on there have become hardly accessible. This is an attempt at making those mods easier to get again.
 
 ## Features
 - Simple UI.
@@ -15,6 +15,7 @@ About a month ago the Workshop for Content Warning got disabled due to malicious
 - Collections, which are basically modpacks you can send to a friend so they can enable exactly the same mods enabled as you. (Supports sending of local mods too!)
 - Some mods on here are mods I never uploaded to the Steam Workshop! (Exclusives, Chromakey for example lets you recolor your player name so it shows up all colorful on screens)
 ### Planned Features
+- Better descriptions
 - Mod searching
 - Mod category search
 - Mod upload requesting
@@ -28,7 +29,7 @@ Go to the [releases](https://github.com/Riss0e/ChorbyModManager/releases) to get
   <img src="assets/PreviewLibrary.png" alt="Screenshot of the library tab">
 </picture>
 
-## Technical Info
+## Technical
 If you made one of these mods and you don't want your mod on this project, let me know. I'll make sure to remove the mod!  
 Some authors don't have proper crediting yet because it's hard to see who made a mod if the mod is inaccessible. If you know anyone who made a mod that has missing info let me know.
 
@@ -38,9 +39,15 @@ Every mod creator that's included in this project <3
 Chorby, for being a way too rare item
 
 ## Footnotes
+**How This Works**
+
+> If you have a folder called "Plugins" in your Content Warning game folder, the game loads any mods you put in it! This is mainly used to playtest mods as a developer, but here it is used to put the mods you download and enable in there.
+
+> Any mods that are already present in a Plugins folder, if you have one, will be moved to "Locals" in the same game directory. This folder gets loaded along your enabled mods when you launch the game!
+
 **AI Usage**
 
-> AI was used for guidance on how to make this. I have never designed anything using C# WPF before so whenever I got stuck and could not find a tutorial about my issue I asked AI for help. There are no AI generated code snippets in this project. And if there are, they are reviewed to remove unnecessary bloat and make the code function as intended. I hope you understand.
+> AI was used for guidance on how to make this. I have never designed anything using WPF before so whenever I got stuck and could not find a tutorial about my issue I asked AI for help. There are no AI generated code snippets in this project. And if there are, they are reviewed to remove unnecessary bloat and make the code function as intended. There are no AI-Generated assets, I hate generative AI. I hope you understand.
 
 > Also [this](https://youtu.be/PzP8mw7JUzI) tutorial carried me so hard in the early stages of this project, so special thanks to him!  
 
