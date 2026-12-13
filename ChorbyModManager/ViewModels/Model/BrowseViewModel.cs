@@ -23,7 +23,7 @@ namespace ChorbyModManager.Views.Model
             InfoText = new TextItem();
 
             ModDisplayHandler.OnModReadyBrowse += OnModReady;
-            OptionsView.RefreshLibrary += UpdateUnfavorite;
+            OptionsView.RefreshUnfavorite += UpdateUnfavorite;
             DownloadCommand = new RelayCommand(async o => await Download(o as ModItem));
             InfoCommand = new RelayCommand(o => Info(o as ModItem));
             FavoriteCommand = new RelayCommand(async o => await Favorite(o as ModItem));

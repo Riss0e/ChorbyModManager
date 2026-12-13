@@ -28,7 +28,7 @@ namespace ChorbyModManager.Views.Model
             InfoText = new TextItem();
 
             ModDisplayHandler.OnModReadyLibrary += OnModReady;
-            OptionsView.RefreshLibrary += UpdateUnfavorite;
+            OptionsView.RefreshUnfavorite += UpdateUnfavorite;
             ToggleCommand = new RelayCommand(o => Toggle(o as ModItem));
             InfoCommand = new RelayCommand(o => Info(o as ModItem));
             RemoveLikeCommand = new RelayCommand(o => RemoveOrLike(o as ModItem));
@@ -150,8 +150,10 @@ namespace ChorbyModManager.Views.Model
                 if (item.Favorite)
                     File.Delete(Path.Combine(Helpers.cachePath, id, "mod.dll"));
                 else
+                {
                     Directory.Delete(Path.Combine(Helpers.cachePath, id), true);
-                ModInfoHandler.downloadedMods.Remove(item.id);
+                    ModInfoHandler.downloadedMods.Remove(item.id);
+                }
                 item.State = ModState.None;
 
                 ModDisplayHandler.TryRemoveModLibrary(item);

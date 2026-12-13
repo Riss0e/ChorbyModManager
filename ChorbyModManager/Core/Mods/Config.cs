@@ -42,18 +42,15 @@ namespace ChorbyModManager.Core.Mods
                     {
                         VistaFolderBrowserDialog dialog = new VistaFolderBrowserDialog
                         {
-                            Description = "Select Content Warning .exe folder",
+                            Description = "Select the Content Warning.exe folder",
                             UseDescriptionForTitle = true
                         };
 
-                        bool? result2 = dialog.ShowDialog();
-
-                        if (result2.HasValue && result2.Value)
+                        if (dialog.ShowDialog() == true)
                         {
                             if (dialog.SelectedPath != null && File.Exists(Path.Combine(dialog.SelectedPath, "Content Warning.exe")))
                             {
-                                ConfigHandler.config.GamePath = dialog.SelectedPath;
-
+                                config.GamePath = dialog.SelectedPath;
                                 MessageBox.Show("Successfully set game path!", "Set game path!");
                             }
                             else

@@ -20,6 +20,8 @@ namespace ChorbyModManager.Core
         public static string pluginPath;
         public static string localPath;
 
+        internal static string workshopPath;
+
         public static string[] modNames;
         public static void InitializeModSearch()
         {

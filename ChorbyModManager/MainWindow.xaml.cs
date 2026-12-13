@@ -59,8 +59,8 @@ namespace ChorbyModManager
 
             if (Helpers.pluginPath == null || !Directory.Exists(Helpers.pluginPath) || isLaunching) return;
 
-            isLaunching = true;
             Logger.LogTime("Launching game!");
+            isLaunching = true;
             foreach (ModItem item in ModInfoHandler.downloadedMods.Values.Where(x => x.infoMod.IsActive))
             {
                 string id = item.id.ToString();
@@ -76,21 +76,9 @@ namespace ChorbyModManager
             int i = 0;
             foreach (string local in Directory.GetDirectories(Helpers.localPath))
             {
-                string dir = Path.Combine(Path.Combine(Helpers.pluginPath, $"0local_{i}"));
+                string dir = Path.Combine(Path.Combine(Helpers.pluginPath, $"1ocal_{i}"));
                 Directory.CreateDirectory(dir);
-
-                //if (local.EndsWith("_BEPINEX")) // temp contentloader code for loading bepinex mods. will be implemented for downloadable items too eventually without content loader (built-in)
-                //{
-                //    RecursivePath(local, dir);
-                //}
-                //else
-                //{ did not work at all
-                foreach (string mod in Directory.GetFiles(local, "*", SearchOption.AllDirectories))
-                {
-                    File.Copy(mod, Path.Combine(dir, Path.GetFileName(mod)));
-                }
-                //}
-
+                RecursivePath(local, dir);
                 i++;
             }
 
@@ -111,19 +99,6 @@ namespace ChorbyModManager
                 isLaunching = false;
             }
         }
-
-        //private void RecursivePath(string source, string target)
-        //{
-        //    foreach (string item in Directory.GetFiles(source))
-        //        File.Copy(item, Path.Combine(target, Path.GetFileName(item)));
-
-        //    foreach (string item in Directory.GetDirectories(source))
-        //    {
-        //        string to = Path.Combine(target, Path.GetFileName(item));
-        //        Directory.CreateDirectory(to);
-        //        RecursivePath(item, to);
-        //    }
-        //}
 
         private static async Task GameExit()
         {
@@ -148,13 +123,28 @@ namespace ChorbyModManager
             await Task.Run(() => game.WaitForExit());
 
             Logger.LogTime("Game closed!");
+            isLaunching = false;
             ResetPlugins();
         }
 
         private static async void EnableAfterCooldown()
         {
             await Task.Delay(10000);
-            isLaunching = false;
+            if (Process.GetProcessesByName("Content Warning").FirstOrDefault() != null)
+                isLaunching = false;
+        }
+
+        private void RecursivePath(string source, string target)
+        {
+            foreach (string item in Directory.GetFiles(source))
+                File.Copy(item, Path.Combine(target, Path.GetFileName(item)));
+
+            foreach (string item in Directory.GetDirectories(source))
+            {
+                string to = Path.Combine(target, Path.GetFileName(item));
+                Directory.CreateDirectory(to);
+                RecursivePath(item, to);
+            }
         }
 
         public static void ResetPlugins()

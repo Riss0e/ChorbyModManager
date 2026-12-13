@@ -8,14 +8,14 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Xml.Linq;
-using static ChorbyModManager.Core.Fetcher;
 
 namespace ChorbyModManager.Core
 {
     public class Fetcher
     {
         public static Dictionary<int, ModItem> fetchedModData = new Dictionary<int, ModItem>();
+
+        public static bool isFetching;
         public static bool? fetchedAll;
 
         public enum FetchType
@@ -66,16 +66,37 @@ namespace ChorbyModManager.Core
                 instance.fetchedIndex += 5;
             }
 
-            instance.FetchModQueue();
+            _ = instance.FetchModQueue();
         }
 
-        private async void FetchModQueue()
+        public static Task FetchArray(int[] mods)
         {
+            if (instance == null) return null;
+
+            foreach (int i in mods)
+            {
+                if (ModInfoHandler.downloadedMods.ContainsKey(i)) continue;
+
+                if (fetchedModData.ContainsKey(i))
+                    instance.fetchQueueMod.Enqueue(new Request(fetchedModData[i], false, FetchType.Data, FetchType.Icon, FetchType.Mod));
+                else
+                    instance.fetchQueueMod.Enqueue(new Request(new ModItem() { id = i, infoMod = new ModInfo() { IdInfo = i } }, false, FetchType.Data, FetchType.Icon, FetchType.Mod));
+            }
+
+            return instance.FetchModQueue();
+        }
+
+        private async Task FetchModQueue()
+        {
+            if (isFetching) return;
+
+            isFetching = true;
             while (fetchQueueMod.Count > 0)
             {
                 Request current = fetchQueueMod.Dequeue();
                 await FetcherMod(current);
             }
+            isFetching = false;
             Logger.LogTime("Done fetching mods queue");
         }
 
@@ -213,6 +234,11 @@ namespace ChorbyModManager.Core
             }
 
             ModDisplayHandler.TryDisplayModBrowse(request.mod);
+
+            if (request.types.Length == 3 && request.types[2] == FetchType.Mod)
+            {
+                ModDisplayHandler.TryDisplayModLibrary(request.mod);
+            }
         }
 
         public static void LoadData(ModItem mod, params FetchType[] types)
