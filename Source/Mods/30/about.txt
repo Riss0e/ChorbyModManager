@@ -1,0 +1,3 @@
+Organizes your saved recordings with timestamps, in-game day of recording, and if you are playing with for example ContentPOV, the recording number!
+
+You can also set the folder these get saved to (Default is on Desktop -> Content Warning Smart Recording Saver) in the settings, aswell as a setting to autosave the recording before it even starts playing! Never press replay instead of save again!

@@ -1,0 +1,16 @@
+Fixes 10+ bugs! Everyone needs the mod for it to properly work.
+
+These fixes only work if you have the mod:
+- Not being allowed to pick up items after dropping them
+- Getting revived Sending you to the void sometimes
+- Ending a ragdoll mid-air spiking you down
+- Weeping not spawning in multiplayer
+- Various sources of damage and healing becoming more powerful depending on player count
+- The house door opening instantly on restarts
+- Spectate breaking when the one being spectated disconnects
+- Enemies becoming really slow
+- Log spam because of the recording system
+
+These can only be used by the host as they can be toggled:
+- Self reviving with a defiblirator
+- Self reviving as the last player still ending the round

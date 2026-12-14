@@ -1,0 +1,1 @@
+Adds some settings for cancelling out noise! Finally get rid of that static in the background of your mic snitching on monsters because the game thinks you are talking!

@@ -1,4 +1,6 @@
-﻿using System.Windows.Controls;
+﻿using System.Diagnostics;
+using System.Windows.Controls;
+using System.Windows.Navigation;
 
 namespace ChorbyModManager.Views.View
 {
@@ -10,6 +12,12 @@ namespace ChorbyModManager.Views.View
         public AboutView()
         {
             InitializeComponent();
+        }
+
+        private void Hyperlink_Page(object sender, RequestNavigateEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            e.Handled = true;
         }
     }
 }

@@ -64,6 +64,7 @@
             <TextBlock Text="It is recommended to extract the mods first to keep them as a personal backup.&#x0a;Especially if one of the mods is not added to the mod manager!&#x0a;Deleted mods still show up but as am empty folder, do not remove the folder. The game does not like that." VerticalAlignment="Center" Margin="12,8,0,0" FontSize="20" Foreground="#858585" FontFamily="{DynamicResource LogoFont}"/>
             <TextBlock Text="Logging" VerticalAlignment="Center" Margin="12,0" Padding="0,12,0,0" FontSize="28" Foreground="#D7D7D7" FontFamily="{DynamicResource LogoFont}"/>
             <ToggleButton x:Name="LogButton" Click="Toggle_Logging" Height="42" HorizontalAlignment="Left" Content="Enable Debug Logging" Margin="12,0" Style="{StaticResource SettingToggleTheme}"/>
+            <TextBlock Margin="6"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

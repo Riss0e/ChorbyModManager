@@ -3,3 +3,5 @@ Lets you change your in-game name color! Supports gradients, custom color, or de
 This name will show up colored for other players, and on various places like the bell player list, pause menu, and some mods too! (Nametags for example)
 
 More explanation on how to apply colors in the settings tab
+
+(Mod does not work with Simple Nametags, but does work with Stylish Nametags. The coloring gets disabled by the first one, causing your name to show up as color tags without color)

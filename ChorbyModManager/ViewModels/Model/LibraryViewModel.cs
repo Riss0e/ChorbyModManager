@@ -160,6 +160,8 @@ namespace ChorbyModManager.Views.Model
 
                 ModDisplayHandler.TryRemoveModLibrary(item);
             }
+
+            UpdateInfo();
         }
 
         private async Task DelayAddDescription(ModItem item)

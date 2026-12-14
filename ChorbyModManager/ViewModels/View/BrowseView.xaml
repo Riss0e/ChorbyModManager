@@ -21,7 +21,7 @@
                 <ColumnDefinition Width="30*"/>
             </Grid.ColumnDefinitions>
 
-            <TextBox Text="" DataContext="Search Mods..." Style="{StaticResource SearchBoxTheme}" FontSize="16" Foreground="#EEEEEE" CaretBrush="#EEEEEE"/>
+            <TextBox Text="" DataContext="Search Mods... (WIP)" Style="{StaticResource SearchBoxTheme}" FontSize="16" Foreground="#EEEEEE" CaretBrush="#EEEEEE"/>
 
             <Border CornerRadius="4" Background="#FDD700" Grid.Column="2" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Margin="4">
                 <Grid>

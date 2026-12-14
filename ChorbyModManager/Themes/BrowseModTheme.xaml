@@ -36,7 +36,13 @@
                                             <ColumnDefinition Width="20*"/>
                                         </Grid.ColumnDefinitions>
 
-                                        <TextBlock Text="Author here"></TextBlock>
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Made by " Foreground="#C5C5C5" FontSize="14"></TextBlock>
+                                                <TextBlock Text="{TemplateBinding Author}" Foreground="#C5C5C5" FontSize="14"></TextBlock>
+                                            </StackPanel>
+                                            <TextBlock Text="(More Author Info WIP)" Foreground="#C5C5C5" FontSize="12"></TextBlock>
+                                        </StackPanel>
 
                                         <Border x:Name="ButtonInfo2" Grid.Column="1" CornerRadius="4" Background="#FDD700" HorizontalAlignment="Center" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Opacity="0.85">
                                             <Button Command="{TemplateBinding Command1}" CommandParameter="{TemplateBinding CommandParameter}">

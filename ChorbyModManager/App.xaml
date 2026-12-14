@@ -16,7 +16,9 @@
                 <ResourceDictionary Source="/Themes/LibraryModTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/BrowseModTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/ScrollBarTheme.xaml"/>
+                <ResourceDictionary Source="/Themes/SecretTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/TextTheme.xaml"/>
+                <ResourceDictionary Source="/Themes/LinkTheme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <FontFamily x:Key="LogoFont">/Assets/Fonts/#Bebas Neue Regular</FontFamily>

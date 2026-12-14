@@ -8,23 +8,35 @@
              d:DesignHeight="370" d:DesignWidth="860">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="13*"/>
-            <RowDefinition Height="4*"/>
-            <RowDefinition Height="3*"/>
-            <RowDefinition Height="50*"/>
-            <RowDefinition Height="30*"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="25"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Chorby Mod Manager" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="51" FontFamily="{DynamicResource LogoFont}" Height="61"/>
-        <TextBlock Text="Content Warning Workshop Alternative" Grid.Row="1" Foreground="#727272" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" FontFamily="{DynamicResource LogoFont}" Height="18"/>
-        <Border Background="#444444" Grid.Row="2" Margin="0,4"/>
-        <StackPanel Grid.Row="3">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Made by " Foreground="White"/>
-                <TextBlock Text="Rissoe" FontWeight="Bold" Foreground="#2295FD" Grid.Row="3"/>
-                <TextBlock Text=". (Link to github)" Foreground="White"/>
+        <TextBlock Text="Chorby Mod Manager" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="62" FontFamily="{DynamicResource LogoFont}"/>
+        <TextBlock Text="Content Warning Workshop Replacement" Grid.Row="1" Foreground="#7A7A7A" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="25" FontFamily="{DynamicResource LogoFont}"/>
+        <Border Background="#444444" Grid.Row="2" Margin="-20,0"/>
+        <StackPanel Grid.Row="3" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="Made with passion by " Foreground="White" FontSize="19"/>
+                <TextBlock FontWeight="Bold" Grid.Row="3" FontSize="19">
+                    <Hyperlink NavigateUri="https://github.com/Riss0e" RequestNavigate="Hyperlink_Page">Rissoe</Hyperlink>
+                </TextBlock>
+                <TextBlock Text="." Foreground="White" FontSize="19"/>
             </StackPanel>
-            <TextBlock Text="Tomorrow this will finally be written, I hope" Foreground="White"/>
+            <TextBlock Margin="0,8,0,0" Text="Special Thanks" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="32" FontFamily="{DynamicResource LogoFont}"/>
+            <TextBlock TextAlignment="Center" Text="My friends for being very supportive of this project." Foreground="White" FontSize="16"/>
+            <TextBlock TextAlignment="Center" Text="The Content Warning community for enjoying my mods." Foreground="White" FontSize="16"/>
+            <TextBlock TextAlignment="Center" Text="Landfall for making this incredibly wonky mess of a game, which got me into modding." Foreground="White" FontSize="16"/>
+            <TextBlock TextAlignment="Center" Text="Most other mod creators for also making incredible mods." Foreground="White" FontSize="16"/>
+            <Image Source="/Assets/Images/ChorbyTransparent.png" Height="125" Margin="16"/>
+            <TextBlock TextAlignment="Center" Text="V1.0.0" Foreground="#999999" FontSize="18"/>
+        </StackPanel>
+        <StackPanel Grid.Row="3" VerticalAlignment="Bottom" Style="{StaticResource SecretTheme}">
+            <TextBlock Text="Not Thanks" Foreground="#FF9595" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" FontFamily="{DynamicResource LogoFont}"/>
+            <TextBlock TextAlignment="Center" Text="The guy that made 100% Achievement Unlocker." Foreground="White" FontSize="12"/>
+            <TextBlock TextAlignment="Center" Text="I would not have added this if you didn't fight every comment criticizing your mod." Foreground="White" FontSize="12"/>
         </StackPanel>
     </Grid>
 </UserControl>
