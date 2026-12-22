@@ -1,0 +1,1 @@
+Adds cameras to the shop so you can buy extra cameras for your dives. Price is configurable in the settings (default 0$).

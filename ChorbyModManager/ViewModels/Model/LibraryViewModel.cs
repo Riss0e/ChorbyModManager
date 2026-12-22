@@ -101,7 +101,7 @@ namespace ChorbyModManager.Views.Model
 
             if (item.Description == "Loading...")
             {
-                _ = Fetcher.instance.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
+                _ = Fetcher.instance?.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
             }
         }
 
@@ -166,7 +166,7 @@ namespace ChorbyModManager.Views.Model
 
         private async Task DelayAddDescription(ModItem item)
         {
-            await Fetcher.instance.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
+            await Fetcher.instance?.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
 
             string id = item.id.ToString();
 

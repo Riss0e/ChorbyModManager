@@ -67,7 +67,7 @@ namespace ChorbyModManager.Views.Model
 
             Logger.LogTime($"Started downloading {item.dataMod.title}");
             item.State = ModState.Loading;
-            await Fetcher.instance.FetcherMod(new Fetcher.Request(item, true, Fetcher.FetchType.Mod));
+            await Fetcher.instance?.FetcherMod(new Fetcher.Request(item, true, Fetcher.FetchType.Mod));
             item.infoMod.IsAdded = true;
             if (!ModInfoHandler.downloadedMods.ContainsKey(item.id))
                 ModInfoHandler.downloadedMods.Add(item.id, item);
@@ -92,7 +92,7 @@ namespace ChorbyModManager.Views.Model
 
             if (item.Description == "Loading...")
             {
-                _ = Fetcher.instance.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
+                _ = Fetcher.instance?.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
             }
         }
 
@@ -127,7 +127,7 @@ namespace ChorbyModManager.Views.Model
 
             if (!File.Exists(pathFrom))
             {
-                await Fetcher.instance.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
+                await Fetcher.instance?.FetcherMod(new Fetcher.Request(item, false, Fetcher.FetchType.About));
             }
 
             if (item.Favorite)

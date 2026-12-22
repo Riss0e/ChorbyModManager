@@ -10,9 +10,9 @@ namespace ChorbyModManager.Core.Mods
 
         public ModData dataMod { get; set; } = new ModData();
         public ModInfo infoMod { get; set; } = new ModInfo();
-        public AuthorData dataAuthor { get; set; } = new AuthorData();
 
         public ImageSource dataIcon { get; set; }
+        public ImageSource userIcon { get; set; }
 
         private string description = "Loading...";
         public string Description { get => description; set { description = value; OnPropertyChanged(); } }

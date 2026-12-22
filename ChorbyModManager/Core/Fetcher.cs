@@ -1,19 +1,23 @@
 ﻿using ChorbyModManager.Core.Mods;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Xml.Linq;
 
 namespace ChorbyModManager.Core
 {
     public class Fetcher
     {
         public static Dictionary<int, ModItem> fetchedModData = new Dictionary<int, ModItem>();
+        public static Dictionary<string, ImageSource> loadedUsers = new Dictionary<string, ImageSource>();
 
         public static bool isFetching;
         public static bool? fetchedAll;
@@ -36,7 +40,53 @@ namespace ChorbyModManager.Core
         public static void Initialize()
         {
             if (instance == null)
-                instance = new Fetcher();
+                CheckServerVersion();
+        }
+
+        private static async void CheckServerVersion()
+        {
+            string infoLocal = File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "AppVersion.txt"));
+
+            try
+            {
+                string infoServer = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, "ServerVersion.txt"));
+
+                if (VersionToBuild(infoServer) > VersionToBuild(infoLocal))
+                {
+                    if (MessageBox.Show($"New version: {infoServer}\nDo you want to update?", $"App version out of date! ({infoLocal})", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                    {
+                        try
+                        {
+                            Process.Start(new ProcessStartInfo
+                            {
+                                FileName = $"https://github.com/Riss0e/ChorbyModManager/releases/tag/v.{infoServer}",
+                                UseShellExecute = true
+                            });
+                        }
+                        catch (Exception e)
+                        {
+                            MessageBox.Show($"Failed to open release page.\n{e}", "Browser error!");
+                            Logger.LogError($"Release {infoServer} does not exist!");
+                        }
+                    }
+                    else
+                    {
+                        Logger.LogTime($"App Launched: v.{infoLocal[0]} (Server: v.{infoServer})");
+                        instance = new Fetcher();
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Logger.LogError($"User failed to connect to server!\n{e}");
+                MessageBox.Show("Failed to get server info, expect issues!", "Server connection failed!");
+            }
+        }
+
+        static int VersionToBuild(string version)
+        {
+            string[] ver = version.Split('.');
+            return int.Parse(ver[0]) * 10000 + int.Parse(ver[1]) * 100 + int.Parse(ver[2]);
         }
 
         public static void FetchInitial()
@@ -92,13 +142,34 @@ namespace ChorbyModManager.Core
 
             Logger.LogTime("Started fetching mods queue");
             isFetching = true;
-            while (fetchQueueMod.Count > 0)
+            while (fetchQueueMod.Count > 0 && fetchedAll != true)
             {
                 Request current = fetchQueueMod.Dequeue();
                 await FetcherMod(current);
             }
             isFetching = false;
             Logger.LogTime("Done fetching mods queue");
+        }
+
+        public async void LoadGitProfile(ModItem mod, string user)
+        {
+            string destination = Path.Combine(Helpers.cachePath, user);
+            if (!File.Exists(destination))
+            {
+                byte[] content = await webRequest.GetByteArrayAsync($"https://github.com/{user}.png");
+                File.WriteAllBytes(destination, content);
+            }
+
+            if (loadedUsers.TryGetValue(user, out ImageSource icon))
+            {
+                mod.userIcon = icon;
+            }
+            else
+            {
+                ImageSource generated = LoadIcon(destination);
+                loadedUsers.Add(user, generated);
+                mod.userIcon = generated;
+            }
         }
 
         public class Request
@@ -177,10 +248,14 @@ namespace ChorbyModManager.Core
                             continue;
                         }
 
-                        string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, id, name));
+                        try
+                        {
+                            string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, id, name));
 
-                        File.WriteAllText(fullPath, content);
-                        Logger.Log($"{item} fetched");
+                            File.WriteAllText(fullPath, content);
+                            Logger.Log($"{item} fetched");
+                        }
+                        catch { Logger.LogError($"Failed to get {item}! {id}"); }
                     }
                     else
                     {
@@ -190,7 +265,7 @@ namespace ChorbyModManager.Core
                             continue;
                         }
 
-                        byte[] content;
+                        byte[] content = null;
                         if (request.load)
                         {
                             using (HttpResponseMessage response = await webRequest.GetAsync(Path.Combine(Helpers.storageModsLink, id, name), HttpCompletionOption.ResponseHeadersRead))
@@ -205,25 +280,37 @@ namespace ChorbyModManager.Core
                                     long total = 0;
                                     int amount;
 
-                                    while ((amount = await stream.ReadAsync(buffer, 0, buffer.Length)) > 0)
+                                    try
                                     {
-                                        await memory.WriteAsync(buffer, 0, amount);
-                                        total += amount;
+                                        while ((amount = await stream.ReadAsync(buffer, 0, buffer.Length)) > 0)
+                                        {
+                                            await memory.WriteAsync(buffer, 0, amount);
+                                            total += amount;
 
-                                        request.mod.Progress = (int)(total * 100 / bytes.Value);
+                                            request.mod.Progress = (int)(total * 100 / bytes.Value);
+                                        }
+
+                                        content = memory.ToArray();
                                     }
-
-                                    content = memory.ToArray();
+                                    catch { Logger.LogError($"Failed to get {item}! {id}"); }
                                 }
                             }
                         }
                         else
                         {
-                            content = await webRequest.GetByteArrayAsync(Path.Combine(Helpers.storageModsLink, id, name));
+                            try
+                            {
+                                content = await webRequest.GetByteArrayAsync(Path.Combine(Helpers.storageModsLink, id, name));
+                            }
+                            catch { Logger.LogError($"Failed to get {item}! {id}"); }
+
                         }
 
-                        File.WriteAllBytes(fullPath, content);
-                        Logger.Log($"{item} fetched");
+                        if (content != null)
+                        {
+                            File.WriteAllBytes(fullPath, content);
+                            Logger.Log($"{item} fetched");
+                        }
                     }
 
                     LoadData(request.mod, request.types);
@@ -256,21 +343,6 @@ namespace ChorbyModManager.Core
                     }
                 }
             }
-        }
-
-        private async Task FetcherAuthor(string author)
-        {
-            string json = $"{author}.json";
-            string full = Path.Combine(Helpers.tempPath, json);
-
-            if (File.Exists(full)) return;
-
-            string content = await webRequest.GetStringAsync(Path.Combine(Helpers.storageAuthorsLink, json));
-
-            if (content == string.Empty) return;
-
-            File.WriteAllText(full, content);
-            // TBA: Author profile picture fetching
         }
 
         internal static ImageSource LoadIcon(string path)

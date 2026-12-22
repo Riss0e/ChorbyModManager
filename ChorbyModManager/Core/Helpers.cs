@@ -10,8 +10,7 @@ namespace ChorbyModManager.Core
     public static class Helpers
     {
 
-        public static readonly string storageModsLink = "https://raw.githubusercontent.com/Riss0e/ChorbyModManager/main/Source/Mods";
-        public static readonly string storageAuthorsLink = "https://raw.githubusercontent.com/Riss0e/ChorbyModManager/main/Source/Authors";
+        public static readonly string storageModsLink = "https://raw.githubusercontent.com/Riss0e/ChorbyModManager/main/Mods";
 
         public static readonly string tempPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "temp");
         public static readonly string cachePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cache");

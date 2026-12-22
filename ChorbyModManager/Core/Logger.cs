@@ -14,6 +14,12 @@ namespace ChorbyModManager.Core
 
         public static void Initializer()
         {
+            string directory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "_logs");
+            if (!Directory.Exists(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
             if (File.Exists(logFile1))
             {
                 if (File.Exists(logFile2))
@@ -22,14 +28,6 @@ namespace ChorbyModManager.Core
                 }
 
                 File.Move(logFile1, logFile2);
-            }
-            else
-            {
-                string directory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "_logs");
-                if (!Directory.Exists(directory))
-                {
-                    Directory.CreateDirectory(directory);
-                }
             }
 
             logger = new StreamWriter(logFile1, true)
