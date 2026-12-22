@@ -62,7 +62,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <display:ModDisplay Title="{Binding dataMod.title}" Author="{Binding dataMod.author}" Icon="{Binding dataIcon}"
-                                State="{Binding State}" Progress="{Binding Progress}"
+                                State="{Binding State}" Progress="{Binding Progress}" Version="{Binding dataMod.version}"
                                 Info="{Binding Info}" Desc="{Binding Description}" Favorite="{Binding Favorite}" Secret="{Binding Secret}"
                                 Command="{Binding DataContext.DownloadCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                 Command1="{Binding DataContext.InfoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"

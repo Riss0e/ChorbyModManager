@@ -68,13 +68,13 @@ namespace ChorbyModManager.Core
                             MessageBox.Show($"Failed to open release page.\n{e}", "Browser error!");
                             Logger.LogError($"Release {infoServer} does not exist!");
                         }
-                    }
-                    else
-                    {
-                        Logger.LogTime($"App Launched: v.{infoLocal[0]} (Server: v.{infoServer})");
-                        instance = new Fetcher();
+                        Environment.Exit(0);
+                        return;
                     }
                 }
+
+                Logger.LogTime($"App Launched: v.{infoLocal[0]} (Server: v.{infoServer})");
+                instance = new Fetcher();
             }
             catch (Exception e)
             {
