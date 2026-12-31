@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Xml.Linq;
 
 namespace ChorbyModManager.Core
 {
@@ -19,6 +18,7 @@ namespace ChorbyModManager.Core
         public static Dictionary<int, ModItem> fetchedModData = new Dictionary<int, ModItem>();
         public static Dictionary<string, ImageSource> loadedUsers = new Dictionary<string, ImageSource>();
 
+        public static int maxID;
         public static bool isFetching;
         public static bool? fetchedAll;
 
@@ -49,9 +49,11 @@ namespace ChorbyModManager.Core
 
             try
             {
-                string infoServer = await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, "ServerVersion.txt"));
+                string[] info = (await webRequest.GetStringAsync(Path.Combine(Helpers.storageModsLink, "ServerVersion.txt"))).Split('_');
+                string infoServer = info[0];
+                maxID = int.Parse(info[1]);
 
-                if (VersionToBuild(infoServer) > VersionToBuild(infoLocal))
+                if (VersionToBuild(infoServer.Split('_')[0]) > VersionToBuild(infoLocal))
                 {
                     if (MessageBox.Show($"New version: {infoServer}\nDo you want to update?", $"App version out of date! ({infoLocal})", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                     {
@@ -188,7 +190,7 @@ namespace ChorbyModManager.Core
 
         public async Task FetcherMod(Request request)
         {
-            if (request.mod.id < 0 || (Helpers.modNames != null && request.mod.id >= Helpers.modNames.Length))
+            if (request.mod.id < 0 || request.mod.id > maxID)
             {
                 Logger.LogWarning("Mod id out of range!");
                 fetchedAll = true;
