@@ -1,0 +1,5 @@
+Enhances the graphics, mainly on the surface. Adds things like a day/night cycle, dynamic lighting, a bunch of different lights, terrain around the island that can be explored, and some fun settings!
+
+Time syncs with the host, and the vanilla Shadow Quality setting does nothing, instead use the mods "Graphics Quality" setting, which also has a disabled shadows option.
+
+There is no way to return after launching yourself to the mountains with the button, have fun walking back!
